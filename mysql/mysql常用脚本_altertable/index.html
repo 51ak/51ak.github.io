@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL常用脚本_AlterTable</span></h1>
@@ -96,52 +81,52 @@
 <ul>
 <li>增加列(单列)</li>
 </ul>
-<pre><code>ALTER TABLE t1 ADD col-name col-type comment 'xxx';
+<pre tabindex="0"><code>ALTER TABLE t1 ADD col-name col-type comment &#39;xxx&#39;;
 </code></pre><ul>
 <li>增加列(多列)</li>
 </ul>
-<pre><code>ALTER TABLE t1 ADD col-name col-type comment 'xxx', ADD col-name col-type(col-length) comment 'xxx';
+<pre tabindex="0"><code>ALTER TABLE t1 ADD col-name col-type comment &#39;xxx&#39;, ADD col-name col-type(col-length) comment &#39;xxx&#39;;
 </code></pre><ul>
 <li>增加表字段并指明字段放置为第一列</li>
 </ul>
-<pre><code>ALTER TABLE t1 add col-name col-type COMMENT 'sss' FIRST;
+<pre tabindex="0"><code>ALTER TABLE t1 add col-name col-type COMMENT &#39;sss&#39; FIRST;
 </code></pre><ul>
 <li>增加表字段并指明字段放置为特定列后面</li>
 </ul>
-<pre><code>ALTER TABLE t1 add col-name col-type after col-name-1;
+<pre tabindex="0"><code>ALTER TABLE t1 add col-name col-type after col-name-1;
 </code></pre><h2 id="删">删</h2>
 <ul>
 <li>删除列</li>
 </ul>
-<pre><code>ALTER TABLE t1  DROP col-name;
+<pre tabindex="0"><code>ALTER TABLE t1  DROP col-name;
 </code></pre><ul>
 <li>删除表中主键</li>
 </ul>
-<pre><code>Alter TABLE t1】 drop primary key
+<pre tabindex="0"><code>Alter TABLE t1】 drop primary key
 </code></pre><h2 id="改">改</h2>
 <ul>
 <li>修改字段类型</li>
 </ul>
-<pre><code>- 使用MODIFY修改字段类型
+<pre tabindex="0"><code>- 使用MODIFY修改字段类型
 ALTER TABLE t1 modify column col-name col-type;
 - 使用CHANGE修改字段类型
 ALTER TABLE t1 change col-name col-name col-type;
 </code></pre><ul>
 <li>修改列名</li>
 </ul>
-<pre><code>使用CHANGE修改字段名称
+<pre tabindex="0"><code>使用CHANGE修改字段名称
 ALTER TABLE t1 change old-col-name new-col-name col-type;
 </code></pre><ul>
 <li>修改表名</li>
 </ul>
-<pre><code>- 重命名表1
+<pre tabindex="0"><code>- 重命名表1
 ALTER TABLE t1 RENAME 【表新名字】
 - 重命名表2
 RENAME TABLE t1 to new-table-name;
 </code></pre><ul>
 <li>修改默认值</li>
 </ul>
-<pre><code>- 为字段设置NULL和DEFAULT
+<pre tabindex="0"><code>- 为字段设置NULL和DEFAULT
 ALTER TABLE t1 modify col-name col-type not null default 100;
 
 - 修改字段的默认值
@@ -149,7 +134,6 @@ ALTER TABLE t1 alter col-name set default 10000;
 
 -字段删除默认值 
 ALTER TABLE t1 alter col-name drop default;
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -170,9 +154,8 @@ ALTER TABLE t1 alter col-name drop default;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

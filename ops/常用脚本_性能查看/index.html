@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">常用脚本_linux性能</span></h1>
@@ -89,35 +74,35 @@
 
   <main>
     <h2 id="system_info">System_info</h2>
-<pre><code>wget https://www.dboop.com/download/System_info.sh   &amp;&amp; sh  System_info.sh
+<pre tabindex="0"><code>wget https://www.dboop.com/download/System_info.sh   &amp;&amp; sh  System_info.sh
 </code></pre><h2 id="cpu">cpu</h2>
-<pre><code>wget https://www.dboop.com/download/cpu.sh   &amp;&amp; sh  cpu.sh
+<pre tabindex="0"><code>wget https://www.dboop.com/download/cpu.sh   &amp;&amp; sh  cpu.sh
 </code></pre><h2 id="disk">disk</h2>
-<pre><code>wget https://www.dboop.com/download/disk.sh   &amp;&amp; sh  disk.sh
+<pre tabindex="0"><code>wget https://www.dboop.com/download/disk.sh   &amp;&amp; sh  disk.sh
 </code></pre><h2 id="iostat">iostat</h2>
-<pre><code> wget https://www.dboop.com/download/iostat.sh   &amp;&amp; sh  iostat.sh
+<pre tabindex="0"><code> wget https://www.dboop.com/download/iostat.sh   &amp;&amp; sh  iostat.sh
 </code></pre><h2 id="loadavg">loadavg</h2>
-<pre><code> wget https://www.dboop.com/download/loadavg.sh   &amp;&amp; sh  loadavg.sh
+<pre tabindex="0"><code> wget https://www.dboop.com/download/loadavg.sh   &amp;&amp; sh  loadavg.sh
 </code></pre><h2 id="memory">memory</h2>
-<pre><code>wget https://www.dboop.com/download/memory.sh   &amp;&amp; sh  memory.sh
+<pre tabindex="0"><code>wget https://www.dboop.com/download/memory.sh   &amp;&amp; sh  memory.sh
 </code></pre><h2 id="show_disks">show_disks</h2>
-<pre><code> wget https://www.dboop.com/download/show_disks.sh   &amp;&amp; sh  show_disks.sh
+<pre tabindex="0"><code> wget https://www.dboop.com/download/show_disks.sh   &amp;&amp; sh  show_disks.sh
 </code></pre><h2 id="swap">swap</h2>
-<pre><code> wget https://www.dboop.com/download/swap.sh   &amp;&amp; sh  swap.sh
+<pre tabindex="0"><code> wget https://www.dboop.com/download/swap.sh   &amp;&amp; sh  swap.sh
 </code></pre><h2 id="vmstat">vmstat</h2>
-<pre><code>wget https://www.dboop.com/download/vmstat.sh   &amp;&amp; sh  vmstat.sh
+<pre tabindex="0"><code>wget https://www.dboop.com/download/vmstat.sh   &amp;&amp; sh  vmstat.sh
 </code></pre><h2 id="内存">内存</h2>
-<pre><code># 查内存占用情况
-ps -e -o 'pid,comm,args,pcpu,rsz,vsz,stime,user,uid'
+<pre tabindex="0"><code># 查内存占用情况
+ps -e -o &#39;pid,comm,args,pcpu,rsz,vsz,stime,user,uid&#39;
 # 其中rsz是是实际内存
-ps -e -o 'pid,comm,args,pcpu,rsz,vsz,stime,user,uid' | grep java | sort -nrk5
+ps -e -o &#39;pid,comm,args,pcpu,rsz,vsz,stime,user,uid&#39; | grep java | sort -nrk5
 # 其中rsz为实际内存，上例实现按内存排序，由大到小
 
 # 查内存占用情况
 ps -aux | sort -k4nr | head -n 10
 
 # 使用指令查看占用的物理内存，
-ps aux|awk '{sum+=$6} END {print sum/1024}'
+ps aux|awk &#39;{sum+=$6} END {print sum/1024}&#39;
 
 # 使用指令，核实进程的最大使用内存量
 ps -eo pid,rss,pmem,pcpu,vsz,args --sort=rss
@@ -140,7 +125,7 @@ pmap -d 14596
 # 常用
 free -m
 </code></pre><h2 id="swap-1">swap</h2>
-<pre><code>#注释：of=/home/swap,放置swap的空间; count的大小就是增加的swap空间的大小，1024就是块大小，这里是1K，所以总共空间就是bs*count=1000M
+<pre tabindex="0"><code>#注释：of=/home/swap,放置swap的空间; count的大小就是增加的swap空间的大小，1024就是块大小，这里是1K，所以总共空间就是bs*count=1000M
 dd if=/dev/zero of=/root/swap bs=1024 count=1000000
 
 #注释：把刚才空间格式化成swap各式
@@ -152,7 +137,7 @@ swapon /root/swap
 #关闭swap
 #swapoff
 </code></pre><h2 id="iftop">iftop</h2>
-<pre><code>
+<pre tabindex="0"><code>
 ##安装库文件，需要 libpcap 及 libcurses
 yum install -y flex byacc libpcap ncurses ncurses-devel libpcap-devel
 
@@ -235,7 +220,6 @@ make: *** [grammar.c] Error 127
 Consider installing ncurses.
 解决方法：apt-get install libncurses5-dev  /    yum  install ncurses-devel
 fi
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -256,9 +240,8 @@ fi
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

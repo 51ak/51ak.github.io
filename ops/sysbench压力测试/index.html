@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">Sysbench做压力测试</span></h1>
@@ -79,14 +64,13 @@
   <main>
     <h1 id="0环境">0.环境</h1>
 <h1 id="1安装sysbench">1.安装sysbench</h1>
-<pre><code>
+<pre tabindex="0"><code>
 
 curl -s https://packagecloud.io/install/repositories/akopytov/sysbench/script.rpm.sh | sudo bash
 yum -y install sysbench
-
 </code></pre><h1 id="2执行压测">2.执行压测</h1>
 <h2 id="101001-上执行">10.10.0.1 上执行</h2>
-<pre><code>sysbench /usr/share/sysbench/oltp_read_write.lua --tables=5 --table_size=2000000 --mysql-user=dba --mysql-password******* --mysql-host=127.0.0.1 --mysql-port=3308 --mysql-db=dbatest prepare
+<pre tabindex="0"><code>sysbench /usr/share/sysbench/oltp_read_write.lua --tables=5 --table_size=2000000 --mysql-user=dba --mysql-password******* --mysql-host=127.0.0.1 --mysql-port=3308 --mysql-db=dbatest prepare
 sysbench /usr/share/sysbench/oltp_read_write.lua --mysql-user=dba --mysql-password=****** --mysql-host=127.0.0.1 --mysql-port=3308 --mysql-db=dbatest --tables=5 --table_size=2000000 --threads=300 --time=120 --report-interval=60 run &gt;&gt; /root/sb/proxy300.log
 sysbench /usr/share/sysbench/oltp_read_write.lua --mysql-user=dba --mysql-password=****** --mysql-host=127.0.0.1 --mysql-port=3308 --mysql-db=dbatest --tables=5 --table_size=2000000 --threads=20 --time=120 --report-interval=10 run 
 sysbench /usr/share/sysbench/oltp_read_write.lua --mysql-user=dba --mysql-password=****** --mysql-host=127.0.0.1 --mysql-port=3308 --mysql-db=dbatest --tables=5 --table_size=2000000 --threads=20 --time=120 --report-interval=10 run 
@@ -114,9 +98,8 @@ sysbench /usr/share/sysbench/oltp_read_write.lua --mysql-user=dba --mysql-passwo
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

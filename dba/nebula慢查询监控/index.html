@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">图数据库nebula实时慢日志收集和展示</span></h1>
@@ -103,25 +88,24 @@
 <li></li>
 </ul>
 <h2 id="1建一张表每隔1分钟时间可调但我们的场景1分钟足够了">1.建一张表，每隔1分钟（时间可调，但我们的场景1分钟足够了）</h2>
-<pre><code>CREATE TABLE `monitor_nebula_slow` (
+<pre tabindex="0"><code>CREATE TABLE `monitor_nebula_slow` (
   `logid` int unsigned NOT NULL AUTO_INCREMENT,
-  `SessionID` varchar(50) NOT NULL DEFAULT '',
-  `ExecutionPlanID` varchar(50) NOT NULL DEFAULT '',
-  `User` varchar(50) NOT NULL DEFAULT '',
-  `Host` varchar(50) NOT NULL DEFAULT '',
+  `SessionID` varchar(50) NOT NULL DEFAULT &#39;&#39;,
+  `ExecutionPlanID` varchar(50) NOT NULL DEFAULT &#39;&#39;,
+  `User` varchar(50) NOT NULL DEFAULT &#39;&#39;,
+  `Host` varchar(50) NOT NULL DEFAULT &#39;&#39;,
   `StartTime` datetime DEFAULT NULL,
-  `DurationInUSec` int unsigned NOT NULL DEFAULT '0',
-  `Status` varchar(50) NOT NULL DEFAULT '',
-  `Query` varchar(5000) NOT NULL DEFAULT '',
+  `DurationInUSec` int unsigned NOT NULL DEFAULT &#39;0&#39;,
+  `Status` varchar(50) NOT NULL DEFAULT &#39;&#39;,
+  `Query` varchar(5000) NOT NULL DEFAULT &#39;&#39;,
   `_timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  `md5id` varchar(64) NOT NULL DEFAULT '',
+  `md5id` varchar(64) NOT NULL DEFAULT &#39;&#39;,
   PRIMARY KEY (`logid`),
   KEY `ix_monitor_nebula_slow` (`_timestamp`)
 ) ENGINE=InnoDB AUTO_INCREMENT=13231 DEFAULT CHARSET=utf8mb3
-
 </code></pre><h2 id="2收集到的信息做个dashboard页实时展示出来">2.收集到的信息，做个dashboard页，实时展示出来</h2>
 <p>源码如下：</p>
-<pre><code>&lt;para&gt;
+<pre tabindex="0"><code>&lt;para&gt;
   &lt;name&gt;btime&lt;/name&gt;
   &lt;title&gt;开始时间&lt;/title&gt;
   &lt;type&gt;datetime&lt;/type&gt;
@@ -163,25 +147,25 @@
 
 &lt;page&gt;
   &lt;viewtype&gt;mutibar&lt;/viewtype&gt;
-     &lt;chart_title&gt;title : {text: 'Nebula实时慢日志(节点)',x:'center',y:20},&lt;/chart_title&gt;
-    &lt;chart_legendstyle2&gt;x: 'right',y: '200',borderWidth: 0,orient:'vertical'&lt;/chart_legendstyle2&gt;
-  &lt;chart_legendstyle&gt;x: 'right',y:0,borderWidth: 0,orient:'vertical'&lt;/chart_legendstyle&gt;
+     &lt;chart_title&gt;title : {text: &#39;Nebula实时慢日志(节点)&#39;,x:&#39;center&#39;,y:20},&lt;/chart_title&gt;
+    &lt;chart_legendstyle2&gt;x: &#39;right&#39;,y: &#39;200&#39;,borderWidth: 0,orient:&#39;vertical&#39;&lt;/chart_legendstyle2&gt;
+  &lt;chart_legendstyle&gt;x: &#39;right&#39;,y:0,borderWidth: 0,orient:&#39;vertical&#39;&lt;/chart_legendstyle&gt;
    &lt;chart_addin&gt;grid:{width:880,y:10},&lt;/chart_addin&gt;
   &lt;connstr&gt;link:dboop_nebula_slow&lt;/connstr&gt;
   &lt;sqlstr&gt;&lt;![CDATA[
 select 
-date_format(aa.ftime, '%%m-%%d %%H:%%i') as ftime
-,ifnull(bb.DBOwner,'') as sqlstr
+date_format(aa.ftime, &#39;%%m-%%d %%H:%%i&#39;) as ftime
+,ifnull(bb.DBOwner,&#39;&#39;) as sqlstr
 ,ifnull(bb.counts,0)  as counts 
 from dba_report_datetime1  aa 
 left join (
-SELECT  date_format(a._timestamp, '%%Y-%%m-%%d %%H:%%i') as ftime,
-replace(Host,':9669','')  as 'DBOwner',
+SELECT  date_format(a._timestamp, &#39;%%Y-%%m-%%d %%H:%%i&#39;) as ftime,
+replace(Host,&#39;:9669&#39;,&#39;&#39;)  as &#39;DBOwner&#39;,
 count(*)  as counts
 from  `monitor_nebula_slow`  a 
 where a._timestamp between %s AND %s
-and (a.Query like concat('%%',%s,'%%') or %s='')
-and (a.Host=%s or %s='all')
+and (a.Query like concat(&#39;%%&#39;,%s,&#39;%%&#39;) or %s=&#39;&#39;)
+and (a.Host=%s or %s=&#39;all&#39;)
 group by ftime, DBOwner
 )bb on aa.ftime=bb.ftime
 where aa.ftime between %s AND %s and aa.ftime&lt;curtime()
@@ -205,25 +189,25 @@ order by ftime,counts desc
 
 &lt;page&gt;
   &lt;viewtype&gt;mutibar&lt;/viewtype&gt;
-     &lt;chart_title&gt;title : {text: 'Nebula实时慢日志(NQL)',x:'center',y:20},&lt;/chart_title&gt;
-    &lt;chart_legendstyle2&gt;x: 'right',y: '200',borderWidth: 0,orient:'vertical'&lt;/chart_legendstyle2&gt;
-  &lt;chart_legendstyle&gt;x: 'right',y:0,borderWidth: 0,orient:'vertical'&lt;/chart_legendstyle&gt;
+     &lt;chart_title&gt;title : {text: &#39;Nebula实时慢日志(NQL)&#39;,x:&#39;center&#39;,y:20},&lt;/chart_title&gt;
+    &lt;chart_legendstyle2&gt;x: &#39;right&#39;,y: &#39;200&#39;,borderWidth: 0,orient:&#39;vertical&#39;&lt;/chart_legendstyle2&gt;
+  &lt;chart_legendstyle&gt;x: &#39;right&#39;,y:0,borderWidth: 0,orient:&#39;vertical&#39;&lt;/chart_legendstyle&gt;
    &lt;chart_addin&gt;grid:{width:880,y:10},&lt;/chart_addin&gt;
   &lt;connstr&gt;link:dboop_nebula_slow&lt;/connstr&gt;
   &lt;sqlstr&gt;&lt;![CDATA[
 select 
-date_format(aa.ftime, '%%m-%%d %%H:%%i') as ftime
-,ifnull(bb.DBOwner,'') as sqlstr
+date_format(aa.ftime, &#39;%%m-%%d %%H:%%i&#39;) as ftime
+,ifnull(bb.DBOwner,&#39;&#39;) as sqlstr
 ,ifnull(bb.counts,0)  as counts 
 from dba_report_datetime1  aa 
 left join (
-SELECT  date_format(a._timestamp, '%%Y-%%m-%%d %%H:%%i') as ftime,
-left(md5id,15)  as 'DBOwner',
+SELECT  date_format(a._timestamp, &#39;%%Y-%%m-%%d %%H:%%i&#39;) as ftime,
+left(md5id,15)  as &#39;DBOwner&#39;,
 count(*)  as counts
 from  `monitor_nebula_slow`  a 
 where a._timestamp between %s AND %s
-and (a.Query like concat('%%',%s,'%%') or %s='')
-and (a.Host=%s or %s='all')
+and (a.Query like concat(&#39;%%&#39;,%s,&#39;%%&#39;) or %s=&#39;&#39;)
+and (a.Host=%s or %s=&#39;all&#39;)
 group by ftime, DBOwner
 )bb on aa.ftime=bb.ftime
 where aa.ftime between %s AND %s and aa.ftime&lt;curtime()
@@ -252,17 +236,17 @@ order by ftime,counts desc
   &lt;title2&gt;时间段内最频繁慢NQLTop50&lt;/title2&gt;
   &lt;sqlstr&gt;&lt;![CDATA[
 SELECT 
-concat('&lt;a href=&quot;view.html?action=v&amp;report_action=v&amp;report_ptname=dvjtlec9pqgza1782rx4wb0hyk&amp;sqlid=',a.md5id,'&quot; target=&quot;_blank&quot;&gt;',left(a.md5id,10),'&lt;/a&gt;' )
+concat(&#39;&lt;a href=&#34;view.html?action=v&amp;report_action=v&amp;report_ptname=dvjtlec9pqgza1782rx4wb0hyk&amp;sqlid=&#39;,a.md5id,&#39;&#34; target=&#34;_blank&#34;&gt;&#39;,left(a.md5id,10),&#39;&lt;/a&gt;&#39; )
  as md5,
-concat(max(left(a.Query,120)),'...') as nqlstr,
-case when count(*)&gt;10 then concat('&lt;span class=&quot;f_red f_bold&quot;&gt;',count(*),'&lt;/span&gt;') else concat(count(*)) end as  '累计次数',
-case when sum(DurationInUSec)&gt;1000000000 then concat('&lt;span class=&quot;f_red &quot;&gt;',format(sum(DurationInUSec)/1000000,2),'秒&lt;/span&gt;') else concat(format(sum(DurationInUSec)/1000000,2),'秒') end as '累计耗时',
-case when avg(DurationInUSec)&gt;100000000 then concat('&lt;span class=&quot;f_red &quot;&gt;',format(avg(DurationInUSec)/1000000,2),'秒&lt;/span&gt;') else concat(format(avg(DurationInUSec)/1000000,2),'秒') end as '平均耗时',
-case when max(DurationInUSec)&gt;100000000 then concat('&lt;span class=&quot;f_red &quot;&gt;',format(max(DurationInUSec)/1000000,2),'秒&lt;/span&gt;') else concat(format(max(DurationInUSec)/1000000,2),'秒') end as '最慢耗时'
+concat(max(left(a.Query,120)),&#39;...&#39;) as nqlstr,
+case when count(*)&gt;10 then concat(&#39;&lt;span class=&#34;f_red f_bold&#34;&gt;&#39;,count(*),&#39;&lt;/span&gt;&#39;) else concat(count(*)) end as  &#39;累计次数&#39;,
+case when sum(DurationInUSec)&gt;1000000000 then concat(&#39;&lt;span class=&#34;f_red &#34;&gt;&#39;,format(sum(DurationInUSec)/1000000,2),&#39;秒&lt;/span&gt;&#39;) else concat(format(sum(DurationInUSec)/1000000,2),&#39;秒&#39;) end as &#39;累计耗时&#39;,
+case when avg(DurationInUSec)&gt;100000000 then concat(&#39;&lt;span class=&#34;f_red &#34;&gt;&#39;,format(avg(DurationInUSec)/1000000,2),&#39;秒&lt;/span&gt;&#39;) else concat(format(avg(DurationInUSec)/1000000,2),&#39;秒&#39;) end as &#39;平均耗时&#39;,
+case when max(DurationInUSec)&gt;100000000 then concat(&#39;&lt;span class=&#34;f_red &#34;&gt;&#39;,format(max(DurationInUSec)/1000000,2),&#39;秒&lt;/span&gt;&#39;) else concat(format(max(DurationInUSec)/1000000,2),&#39;秒&#39;) end as &#39;最慢耗时&#39;
 from  `monitor_nebula_slow`  a 
 where a._timestamp between %s AND %s
-and (a.Query like concat('%%',%s,'%%') or %s='')
-and (a.Host=%s or %s='all')
+and (a.Query like concat(&#39;%%&#39;,%s,&#39;%%&#39;) or %s=&#39;&#39;)
+and (a.Host=%s or %s=&#39;all&#39;)
 group  by a.md5id 
 order by sum(DurationInUSec) desc
 limit 50
@@ -278,19 +262,17 @@ limit 50
 
 
 &lt;debug&gt;true&lt;/debug&gt;
-
-
 </code></pre><p>页面展示效果如下：</p>
 <p><img src="/img/2022/nebula_slowlog_view.png" alt="nebula慢查询实时展示页" title="nebula慢查询实时展示页"></p>
 <h2 id="3对于每个慢查询做个子页面看到详细的nql和每次执行用时等详细信息">3.对于每个慢查询，做个子页面，看到详细的NQL和每次执行用时等详细信息。</h2>
 <p>子页面源代码：</p>
-<pre><code>&lt;page&gt;
+<pre tabindex="0"><code>&lt;page&gt;
   &lt;viewtype&gt;table&lt;/viewtype&gt;
    &lt;tableheader&gt;&lt;![CDATA[
-&lt;tr style=&quot;height:25px;&quot;&gt;
+&lt;tr style=&#34;height:25px;&#34;&gt;
 
-&lt;th width=&quot;100&quot;&gt;&lt;h3&gt;发生时间&lt;/h3&gt;&lt;/th&gt;
-&lt;th width=&quot;50&quot;&gt;&lt;h3&gt;用时&lt;/h3&gt;&lt;/th&gt;
+&lt;th width=&#34;100&#34;&gt;&lt;h3&gt;发生时间&lt;/h3&gt;&lt;/th&gt;
+&lt;th width=&#34;50&#34;&gt;&lt;h3&gt;用时&lt;/h3&gt;&lt;/th&gt;
 &lt;th&gt;&lt;h3&gt;NQL&lt;/h3&gt;&lt;/th&gt;
 &lt;/tr&gt;
 
@@ -302,25 +284,25 @@ limit 50
   
   &lt;connstr&gt;link:dboop_nebula_slow&lt;/connstr&gt;
   &lt;sqlstr&gt;&lt;![CDATA[
-select date_format(StartTime, '%%m-%%d %%H:%%i:%%s') as ftime
+select date_format(StartTime, &#39;%%m-%%d %%H:%%i:%%s&#39;) as ftime
 ,case when max(DurationInUSec)/1000000&gt;5 then 
 
-concat('&lt;span class=&quot;f_red&quot;&gt;',format(max(DurationInUSec)/1000000,2),'&lt;/span&gt;秒')
+concat(&#39;&lt;span class=&#34;f_red&#34;&gt;&#39;,format(max(DurationInUSec)/1000000,2),&#39;&lt;/span&gt;秒&#39;)
  else
-concat('&lt;span&gt;',format(max(DurationInUSec)/1000000,2),'&lt;/span&gt;秒')
+concat(&#39;&lt;span&gt;&#39;,format(max(DurationInUSec)/1000000,2),&#39;&lt;/span&gt;秒&#39;)
 end
 as costtime
 ,
-concat('',a.`Query`
-,' &lt;br&gt;'
-,' &lt;b&gt;SessionID: &lt;/b&gt;&lt;span class=&quot;f_666&quot;&gt;',a.SessionID,'&lt;/span&gt;'
-,' &lt;b&gt;状态:&lt;/b&gt;&lt;span class=&quot;f_red&quot;&gt;'
+concat(&#39;&#39;,a.`Query`
+,&#39; &lt;br&gt;&#39;
+,&#39; &lt;b&gt;SessionID: &lt;/b&gt;&lt;span class=&#34;f_666&#34;&gt;&#39;,a.SessionID,&#39;&lt;/span&gt;&#39;
+,&#39; &lt;b&gt;状态:&lt;/b&gt;&lt;span class=&#34;f_red&#34;&gt;&#39;
 ,case 
-when Status='RUNNING'   then '&lt;span class=&quot;f_666&quot;&gt;RUNNING&lt;/span&gt;' 
-else Status  end,'&lt;/span&gt;'
-,' &lt;b&gt;User:&lt;/b&gt;&lt;span class=&quot;f_666&quot;&gt;',a.User,'@',a.Host,'&lt;/span&gt;'
-,''
-) as 'NSQL' from 
+when Status=&#39;RUNNING&#39;   then &#39;&lt;span class=&#34;f_666&#34;&gt;RUNNING&lt;/span&gt;&#39; 
+else Status  end,&#39;&lt;/span&gt;&#39;
+,&#39; &lt;b&gt;User:&lt;/b&gt;&lt;span class=&#34;f_666&#34;&gt;&#39;,a.User,&#39;@&#39;,a.Host,&#39;&lt;/span&gt;&#39;
+,&#39;&#39;
+) as &#39;NSQL&#39; from 
  monitor_nebula_slow a
 where _timestamp  between %s and %s
  and md5id=%s 
@@ -359,8 +341,6 @@ order by StartTime desc
   &lt;type&gt;string&lt;/type&gt;
   &lt;defaultvalue&gt;&lt;/defaultvalue&gt;
   &lt;/para&gt;
-
-
 </code></pre><p>子页面效果如下：
 <img src="/img/2022/nebula_slowlog_detail.png" alt="nebula慢查询实时展示页" title="nebula慢查询实时展示页"></p>
 <h2 id="4总结">4.总结</h2>
@@ -386,9 +366,8 @@ order by StartTime desc
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

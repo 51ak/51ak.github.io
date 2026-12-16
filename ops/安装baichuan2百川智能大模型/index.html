@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">安装Baichuan2百川智能大模型</span></h1>
@@ -72,7 +57,7 @@
 
   <main>
     <h2 id="下载模型和预安装">下载模型和预安装</h2>
-<pre><code>git clone https://github.com/baichuan-inc/Baichuan2
+<pre tabindex="0"><code>git clone https://github.com/baichuan-inc/Baichuan2
 
 
 
@@ -92,21 +77,20 @@ pip install -r requirements.txt  -i https://mirrors.aliyun.com/pypi/simple/
 
 
 vim cli_demo.py 
-
 </code></pre><h2 id="运行和报错处理">运行和报错处理</h2>
 <blockquote>
 <p>执行<code>python3.9 cli_demo.py </code></p>
 </blockquote>
 <h3 id="报错urllib3-v20-only-supports-openssl-111">报错:urllib3 v2.0 only supports OpenSSL 1.1.1+</h3>
-<pre><code>ImportError: urllib3 v2.0 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'OpenSSL 1.0.2k-fips  26 Jan 2017'. See: https://github.com/urllib3/urllib3/issues/2168
+<pre tabindex="0"><code>ImportError: urllib3 v2.0 only supports OpenSSL 1.1.1+, currently the &#39;ssl&#39; module is compiled with &#39;OpenSSL 1.0.2k-fips  26 Jan 2017&#39;. See: https://github.com/urllib3/urllib3/issues/2168
 </code></pre><h4 id="排查">排查：</h4>
 <ul>
 <li>进python环境</li>
 </ul>
-<pre><code>python3.9 
+<pre tabindex="0"><code>python3.9 
 Python 3.9.15 (main, Mar 22 2023, 18:27:52) 
 [GCC 4.8.5 20150623 (Red Hat 4.8.5-44)] on linux
-Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+Type &#34;help&#34;, &#34;copyright&#34;, &#34;credits&#34; or &#34;license&#34; for more information.
 &gt;&gt;&gt; import ssl
 &gt;&gt;&gt; print(ssl.OPENSSL_VERSION)
 OpenSSL 1.0.2k-fips  26 Jan 2017
@@ -118,24 +102,23 @@ OpenSSL 1.0.2k-fips  26 Jan 2017
 <li>方法二：降urllib3</li>
 <li>这里选择方法2:</li>
 </ul>
-<pre><code>echo &quot;urllib3&gt;=1.26.6,&lt;2.0&quot; &gt; r.txt
+<pre tabindex="0"><code>echo &#34;urllib3&gt;=1.26.6,&lt;2.0&#34; &gt; r.txt
 
 pip install -r r.txt  -i https://mirrors.aliyun.com/pypi/simple/
-
 </code></pre><blockquote>
 <p>执行<code>python3.9 cli_demo.py </code></p>
 </blockquote>
 <h3 id="报错-hostname-huggingfaceco-doesnt-match-apitwittercom">报错: hostname &lsquo;huggingface.co&rsquo; doesn&rsquo;t match &lsquo;api.twitter.com&rsquo;</h3>
-<pre><code>init model ...
+<pre tabindex="0"><code>init model ...
 报错：
-    raise CertificateError(&quot;hostname %r doesn't match %r&quot; % (hostname, dnsnames[0]))
-urllib3.util.ssl_match_hostname.CertificateError: hostname 'huggingface.co' doesn't match 'api.twitter.com'
+    raise CertificateError(&#34;hostname %r doesn&#39;t match %r&#34; % (hostname, dnsnames[0]))
+urllib3.util.ssl_match_hostname.CertificateError: hostname &#39;huggingface.co&#39; doesn&#39;t match &#39;api.twitter.com&#39;
 
 ....
 
-urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /baichuan-inc/Baichuan2-7B-Chat/resolve/main/config.json (Caused by SSLError(CertificateError(&quot;hostname 'huggingface.co' doesn't match 'api.twitter.com'&quot;)))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host=&#39;huggingface.co&#39;, port=443): Max retries exceeded with url: /baichuan-inc/Baichuan2-7B-Chat/resolve/main/config.json (Caused by SSLError(CertificateError(&#34;hostname &#39;huggingface.co&#39; doesn&#39;t match &#39;api.twitter.com&#39;&#34;)))
 </code></pre><h4 id="排查-1">排查：</h4>
-<pre><code> wget &quot;https://huggingface.co/&quot;
+<pre tabindex="0"><code> wget &#34;https://huggingface.co/&#34;
 Connecting to huggingface.co (huggingface.co)|75.126.124.162|:443... ^C
 </code></pre><h4 id="处理">处理：</h4>
 <ul>
@@ -145,40 +128,40 @@ Connecting to huggingface.co (huggingface.co)|75.126.124.162|:443... ^C
 <p>执行<code>python3.9 cli_demo.py </code></p>
 </blockquote>
 <h3 id="报错this-modeling-file-requires-the-following-packages-that-were-not-found-in-your-environment-bitsandbytes">报错:This modeling file requires the following packages that were not found in your environment: bitsandbytes</h3>
-<pre><code>init model ...
+<pre tabindex="0"><code>init model ...
 
-dynamic_module_utils.py&quot;, line 179, in check_imports
+dynamic_module_utils.py&#34;, line 179, in check_imports
     raise ImportError(
 ImportError: This modeling file requires the following packages that were not found in your environment: bitsandbytes. Run `pip install bitsandbytes`
 </code></pre><h4 id="排查-2">排查：</h4>
-<pre><code>pip3.9 install bitsandbytes 
+<pre tabindex="0"><code>pip3.9 install bitsandbytes 
 Requirement already satisfied: bitsandbytes in ./baichuan2/lib/python3.9/
 </code></pre><ul>
 <li>python3.9 终端：</li>
 </ul>
-<pre><code>Python 3.9.15 (main, Mar 22 2023, 18:27:52) 
+<pre tabindex="0"><code>Python 3.9.15 (main, Mar 22 2023, 18:27:52) 
 [GCC 4.8.5 20150623 (Red Hat 4.8.5-44)] on linux
-Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+Type &#34;help&#34;, &#34;copyright&#34;, &#34;credits&#34; or &#34;license&#34; for more information.
 &gt;&gt;&gt; import bitsandbytes
   ...
-  File &quot;/data/Baichuan2/baichuan2/lib/python3.9/site-packages/bitsandbytes/functional.py&quot;, line 12, in &lt;module&gt;
+  File &#34;/data/Baichuan2/baichuan2/lib/python3.9/site-packages/bitsandbytes/functional.py&#34;, line 12, in &lt;module&gt;
     from scipy.stats import norm
-ModuleNotFoundError: No module named 'scipy'
+ModuleNotFoundError: No module named &#39;scipy&#39;
 &gt;&gt;&gt; import scipy
 Traceback (most recent call last):
-  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
-ModuleNotFoundError: No module named 'scipy'
+  File &#34;&lt;stdin&gt;&#34;, line 1, in &lt;module&gt;
+ModuleNotFoundError: No module named &#39;scipy&#39;
 &gt;&gt;&gt; exit()
 </code></pre><h4 id="确认问题缺少scipy库">确认问题，缺少scipy库</h4>
 <h4 id="处理-1">处理：</h4>
-<pre><code> pip3.9 install scipy
+<pre tabindex="0"><code> pip3.9 install scipy
 
 Successfully installed scipy-1.11.2
 </code></pre><blockquote>
 <p>执行<code>python3.9 cli_demo.py </code></p>
 </blockquote>
 <h2 id="克隆项目">克隆项目</h2>
-<pre><code># 安装 git-lfs
+<pre tabindex="0"><code># 安装 git-lfs
 curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.rpm.sh | sudo bash
 yum install git-lfs
 
@@ -188,7 +171,7 @@ git clone https://github.com/Vision-CAIR/MiniGPT-4.git
 git clone https://huggingface.co/lmsys/vicuna-13b-delta-v0
 mv vicuna-13b-delta-v0 /data/MiniGPT-4/vicuna_weights
 </code></pre><h2 id="安装补丁">安装补丁</h2>
-<pre><code>cd /data/MiniGPT-4/
+<pre tabindex="0"><code>cd /data/MiniGPT-4/
 cd ckp/
 #https://drive.google.com/file/d/1a4zLvaiDBr-36pasffmgpvH5P7CKmpze/view
 #https://drive.google.com/u/0/uc?id=1a4zLvaiDBr-36pasffmgpvH5P7CKmpze&amp;export=download
@@ -197,12 +180,12 @@ wget https://doc-0s-08-docs.googleusercontent.com/docs/securesc/dbq4d7c2ha9354fq
 
 ## 修改配置
 vim /data/MiniGPT-4/eval_configs/minigpt4_eval.yaml
- ckpt: '/data/MiniGPT-4/ckp/'
+ ckpt: &#39;/data/MiniGPT-4/ckp/&#39;
 
 vim /data/MiniGPT-4/minigpt4/configs/models/minigpt4.yaml 
-  llama_model: &quot;/data/MiniGPT-4/vicuna_weights/&quot;
+  llama_model: &#34;/data/MiniGPT-4/vicuna_weights/&#34;
 </code></pre><h2 id="安装依赖">安装依赖</h2>
-<pre><code>pip3.9 install omegaconf
+<pre tabindex="0"><code>pip3.9 install omegaconf
 #1681803684
 yum install xz-devel -y
 yum install python-backports-lzma -y
@@ -224,7 +207,7 @@ pip3.9 install webdataset  -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 pip3.9 install sentencepiece #  -i https://pypi.tuna.tsinghua.edu.cn/simple
 pip3.9 install  transformers
-python3.9  -c &quot;from transformers import pipeline; print(pipeline('sentiment-analysis')('we love you'))&quot;
+python3.9  -c &#34;from transformers import pipeline; print(pipeline(&#39;sentiment-analysis&#39;)(&#39;we love you&#39;))&#34;
 conda install -c huggingface transformers
 
 cd ..
@@ -237,9 +220,8 @@ pip3.9 install decord
 pip3.9 install decord  -i https://pypi.tuna.tsinghua.edu.cn/simple
 pip3.9 install accelerate
 pip3.9 install  bitsandbytes  -i https://pypi.tuna.tsinghua.edu.cn/simple
-
-</code></pre><h2 id="修复-lib64libstdcso6-version-glibcxx_3421-not-found--报错">修复 /lib64/libstdc++.so.6: version `GLIBCXX_3.4.21' not found  报错</h2>
-<pre><code>strings /usr/lib64/libstdc++.so.6 | grep GLIBCXX 
+</code></pre><h2 id="修复-lib64libstdcso6-version-glibcxx_3421-not-found--报错">修复 /lib64/libstdc++.so.6: version `GLIBCXX_3.4.21&rsquo; not found  报错</h2>
+<pre tabindex="0"><code>strings /usr/lib64/libstdc++.so.6 | grep GLIBCXX 
 GLIBCXX_3.4
 GLIBCXX_3.4.1
 GLIBCXX_3.4.2
@@ -307,9 +289,8 @@ rm -f libstdc++.so.6
 ln -s libstdc++.so.6.0.21 libstdc++.so.6
 
 ll libstdc*
-
 </code></pre><h2 id="补充">补充</h2>
-<pre><code>pip3.9 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+<pre tabindex="0"><code>pip3.9 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
 
 vim  /data/MiniGPT-4/minigpt4/models/mini_gpt4.py:92                                     │
 │                                                                                                  │
@@ -355,9 +336,8 @@ python demo.py --cfg-path eval_configs/minigpt4_eval.yaml
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

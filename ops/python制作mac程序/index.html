@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">vscode在mac上用PyQt5制作窗口应用</span></h1>
@@ -106,9 +91,8 @@
 <li>python3 (我用的是python3.9)</li>
 </ul>
 <h3 id="安装pyqt5">安装PyQt5</h3>
-<pre><code>pip3 install PyQt5
+<pre tabindex="0"><code>pip3 install PyQt5
 pip3 install PyQt5-tools
-
 </code></pre><h3 id="vscode中安装和配置pyqt插件">VSCode中安装和配置pyqt插件</h3>
 <p><img src="/img/2022auto/2022-09-20-15-24-37.png" alt="vscode在mac上用PyQt5制作窗口应用"></p>
 <p>安装了后点设置</p>
@@ -128,7 +112,7 @@ pip3 install PyQt5-tools
 <p><img src="/img/2022auto/2022-09-20-15-32-09.png" alt="编译form1.ui到py文件"></p>
 <p>这里还可以继续调整生成py文件（如果有需要的话）</p>
 <h3 id="新建一个启动文件-mainpy">新建一个启动文件 main.py</h3>
-<pre><code>import sys
+<pre tabindex="0"><code>import sys
 from PyQt5.QtWidgets import QMainWindow,QApplication,QWidget
 from Ui_form1 import Ui_Dialog  #导入你写的界面类
  
@@ -138,7 +122,7 @@ class MyMainWindow(QMainWindow,Ui_Dialog): #这里也要记得改
         super(MyMainWindow,self).__init__(parent)
         self.setupUi(self)
  
-if __name__ == &quot;__main__&quot;:
+if __name__ == &#34;__main__&#34;:
     app = QApplication(sys.argv)
     myWin = MyMainWindow()
     myWin.show()
@@ -148,9 +132,9 @@ if __name__ == &quot;__main__&quot;:
 <p>用pyton单应用启动调试main.py ，顺利的话会出现刚刚设计好的窗体。
 如果有报错的话，解决它</p>
 <h3 id="安装pyinstall">安装pyinstall</h3>
-<pre><code> pip3 install pyinstaller
+<pre tabindex="0"><code> pip3 install pyinstaller
 </code></pre><h3 id="编译和生成一个可执行文件">编译和生成一个可执行文件</h3>
-<pre><code> sudo pyinstaller --windowed --onefile --clean --noconfirm main.py --name form1
+<pre tabindex="0"><code> sudo pyinstaller --windowed --onefile --clean --noconfirm main.py --name form1
  sudo pyinstaller  form1.spec
 
  
@@ -203,9 +187,8 @@ if __name__ == &quot;__main__&quot;:
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

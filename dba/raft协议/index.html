@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">分布式一致性协议:raft协议</span></h1>
@@ -128,7 +113,7 @@
 <h2 id="名词一-复制状态机replicated-state-machines">名词一： 复制状态机(Replicated state machines)</h2>
 <ul>
 <li>为了简化和便于理解，raft协议提出了复制状态机的概念，将集群中的节点都当成一个复制状态机，每个状态机只有三种状态。</li>
-<li>复制状态机(Replicated state machines) ： 将集群中的每个服务器看做一个状态机, 它们接收外部的指令, 进行状态的改变, 
+<li>复制状态机(Replicated state machines) ： 将集群中的每个服务器看做一个状态机, 它们接收外部的指令, 进行状态的改变,
 所谓保持分布式一致性即是保证集群中所有状态机的状态一致性。</li>
 <li>在任何时候，每个服务器都处于以下三种状态中的一种:</li>
 <li>领导人(leader): 处理所有客户端的交互，日志复制同步，任何时候最多有一个领导人</li>
@@ -325,7 +310,7 @@ S1是term2时期的leader，刚把日志4复制到S2、S3成功，立马宣布�
 <blockquote>
 <p>任期（term)，回顾一下名词二，任期在这里可以防止旧领导者提交日志</p>
 </blockquote>
-<pre><code> 为了判断过时的信息，过时的leader，raft协议提出了任期(term)的概念
+<pre tabindex="0"><code> 为了判断过时的信息，过时的leader，raft协议提出了任期(term)的概念
 - 时序被分割为多个领导者任期
 - 每个任期最多1个领导者
 - 有些任期没有领导者（如：上图上的第2个阶段选举失败，但是任期值还是会加1）
@@ -384,9 +369,8 @@ S1是term2时期的leader，刚把日志4复制到S2、S3成功，立马宣布�
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

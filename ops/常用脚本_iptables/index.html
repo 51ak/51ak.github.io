@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">常用脚本_iptables</span></h1>
@@ -81,7 +66,7 @@
 
   <main>
     <h2 id="安装和启动">安装和启动</h2>
-<pre><code>systemctl status iptables
+<pre tabindex="0"><code>systemctl status iptables
 
 yum install iptables-services
 
@@ -96,9 +81,8 @@ systemctl stop iptables.service #停止
 systemctl enable iptables.service #设置开机启动
 
 systemctl disable iptables.service #禁止开机启动
-
 </code></pre><h2 id="常用命令">常用命令</h2>
-<pre><code>iptables -h #查询帮助
+<pre tabindex="0"><code>iptables -h #查询帮助
 
 iptables -L -n #列出（filter表）所有规则
 
@@ -125,7 +109,7 @@ iptables -t nat -A POSTROUTING -p tcp -d 127.0.2.24 --dport 1521 -j SNAT --to-so
 
 iptables -t nat -A PREROUTING   --dport 1521 -j DNAT --to-destination 127.0.2.24:1521
 </code></pre><h2 id="路由转发">路由转发：</h2>
-<pre><code>vim /etc/sysctl.conf
+<pre tabindex="0"><code>vim /etc/sysctl.conf
  
 添加如下：
 net.ipv4.ip_forward = 1 (永久开启转发功能)
@@ -147,9 +131,8 @@ systemctl restart iptables.service #重启
 
 
 iptables -t nat -A POSTROUTING -j MASQUERADE
-
 </code></pre><h2 id="封端口">封端口</h2>
-<pre><code>想禁掉一台机器的指定端口范围，帮我看下这样写可以吗？
+<pre tabindex="0"><code>想禁掉一台机器的指定端口范围，帮我看下这样写可以吗？
 iptables -A INPUT -p tcp --dport  3000:10000 -j DROP #禁掉其他机器对端口的访问权限
 iptables -A INPUT -p tcp --dport 3000:10000 -s 127.0.2.98 -j ACCEPT #开放2.98对端口的访问权限
 iptables -A INPUT -p tcp --dport 3000:10000 -s 127.0.2.99 -j ACCEPT  #开放2.99对端口的访问权限 （这个能不能和上面的合并）
@@ -161,7 +144,6 @@ iptables -D INPUT -p tcp --dport  3000:10000 -j DROP
 
 
 iptables -A INPUT -p tcp --dport 3000:10000 -s 127.0.2.98 -j ACCEPT
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -182,9 +164,8 @@ iptables -A INPUT -p tcp --dport 3000:10000 -s 127.0.2.98 -j ACCEPT
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

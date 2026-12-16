@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL8.0即时在线加字段instant-add-column</span></h1>
@@ -118,7 +103,7 @@
 <li>MySQL 8.0.12 由腾讯游戏数据库管理员团队提供的instant-add-column被官方集成认可</li>
 <li>新的加字段语法,通过指定<code>ALGORITHM=INSTANT</code>来代替原来的加字段方式，SQL如下：</li>
 </ul>
-<pre><code>ALTER TABLE table_name [alter_specification], ALGORITHM=INSTANT;
+<pre tabindex="0"><code>ALTER TABLE table_name [alter_specification], ALGORITHM=INSTANT;
 </code></pre><ul>
 <li>MySQL 8.0.29开始，扩展了对<code>ALTER TABLE … ALGORITHM=INSTANT</code>的支持：用户可以在表的任何位置即时添加列、即时删除列、添加列时评估行大小限制。</li>
 <li>MySQL 8.0.29开始，添加列时会检查行大小限制。如果超出限制，则会报错。</li>
@@ -136,7 +121,7 @@
 <li>简单的说：只修改了表定义元数据，并没有修改真正的数据</li>
 <li>翻译官方的原理是：</li>
 </ul>
-<pre><code>我们面临的问题是，在立即添加列后元数据发生更改后，如何解析页面上的物理记录？
+<pre tabindex="0"><code>我们面临的问题是，在立即添加列后元数据发生更改后，如何解析页面上的物理记录？
 请注意，此处的物理记录是指存储在聚集索引的叶页中的记录。聚簇索引的现有二级索引甚至非叶页（B树的内部节点）都不会受到影响。
  
 InnoDB有两种主要的行格式，即冗余行和紧凑行格式。行格式动态是compact的一个较小变体。压缩及其派生的行格式从冗余行格式中删除了一些元数据，以节省空间。
@@ -205,9 +190,8 @@ InnoDB有两种主要的行格式，即冗余行和紧凑行格式。行格式�
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

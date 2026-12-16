@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL的7种日志(四):BinLog</span></h1>
@@ -164,7 +149,7 @@ redolog 是物理日志，记录的是在某个数据页做了什么修改，比
 <li>最后一个Event用于说明下一个binlog文件；</li>
 </ul>
 <h3 id="binlog日志物理存储">binlog日志物理存储</h3>
-<pre><code>+=====================================+
+<pre tabindex="0"><code>+=====================================+
 | event  | timestamp         0 : 4    |
 | header +----------------------------+
 |        | type_code         4 : 1    | 
@@ -201,126 +186,126 @@ redolog 是物理日志，记录的是在某个数据页做了什么修改，比
 </ul>
 <p>现在一般不会使用MySQL5.0以下版本，所以下面仅介绍v4版本的binlog事件类型。binlog 的事件类型较多，本文在此做一些简单的汇总</p>
 <table>
-<thead>
-<tr>
-<th style="text-align:left">事件类型</th>
-<th style="text-align:left">说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">UNKNOWN_EVENT</td>
-<td style="text-align:left">此事件从不会被触发，也不会被写入binlog中；发生在当读取binlog时，不能被识别其他任何事件，那被视为UNKNOWN_EVENT</td>
-</tr>
-<tr>
-<td style="text-align:left">START_EVENT_V3</td>
-<td style="text-align:left">每个binlog文件开始的时候写入的事件，此事件被用在MySQL3.23 – 4.1，MYSQL5.0以后已经被 FORMAT_DESCRIPTION_EVENT 取代</td>
-</tr>
-<tr>
-<td style="text-align:left">QUERY_EVENT</td>
-<td style="text-align:left">执行更新语句时会生成此事件，包括：create，insert，update，delete；</td>
-</tr>
-<tr>
-<td style="text-align:left">STOP_EVENT</td>
-<td style="text-align:left">当mysqld停止时生成此事件</td>
-</tr>
-<tr>
-<td style="text-align:left">ROTATE_EVENT</td>
-<td style="text-align:left">当mysqld切换到新的binlog文件生成此事件，切换到新的binlog文件可以通过执行flush logs命令或者binlog文件大于 <code>max_binlog_size</code> 参数配置的大小；</td>
-</tr>
-<tr>
-<td style="text-align:left">INTVAR_EVENT</td>
-<td style="text-align:left">当sql语句中使用了AUTO_INCREMENT的字段或者LAST_INSERT_ID()函数；此事件没有被用在binlog_format为ROW模式的情况下</td>
-</tr>
-<tr>
-<td style="text-align:left">LOAD_EVENT</td>
-<td style="text-align:left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL 3.23版本中使用</td>
-</tr>
-<tr>
-<td style="text-align:left">SLAVE_EVENT</td>
-<td style="text-align:left">未使用</td>
-</tr>
-<tr>
-<td style="text-align:left">CREATE_FILE_EVENT</td>
-<td style="text-align:left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL4.0和4.1版本中使用</td>
-</tr>
-<tr>
-<td style="text-align:left">APPEND_BLOCK_EVENT</td>
-<td style="text-align:left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL4.0版本中使用</td>
-</tr>
-<tr>
-<td style="text-align:left">EXEC_LOAD_EVENT</td>
-<td style="text-align:left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL4.0和4.1版本中使用</td>
-</tr>
-<tr>
-<td style="text-align:left">DELETE_FILE_EVENT</td>
-<td style="text-align:left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL4.0版本中使用</td>
-</tr>
-<tr>
-<td style="text-align:left">NEW_LOAD_EVENT</td>
-<td style="text-align:left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL4.0和4.1版本中使用</td>
-</tr>
-<tr>
-<td style="text-align:left">RAND_EVENT</td>
-<td style="text-align:left">执行包含RAND()函数的语句产生此事件，此事件没有被用在binlog_format为ROW模式的情况下</td>
-</tr>
-<tr>
-<td style="text-align:left">USER_VAR_EVENT</td>
-<td style="text-align:left">执行包含了用户变量的语句产生此事件，此事件没有被用在binlog_format为ROW模式的情况下</td>
-</tr>
-<tr>
-<td style="text-align:left">FORMAT_DESCRIPTION_EVENT</td>
-<td style="text-align:left">描述事件，被写在每个binlog文件的开始位置，用在MySQL5.0以后的版本中，代替了START_EVENT_V3</td>
-</tr>
-<tr>
-<td style="text-align:left">XID_EVENT</td>
-<td style="text-align:left">支持XA的存储引擎才有，本地测试的数据库存储引擎是innodb，所有上面出现了XID_EVENT；innodb事务提交产生了QUERY_EVENT的BEGIN声明，QUERY_EVENT以及COMMIT声明，如果是myIsam存储引擎也会有BEGIN和COMMIT声明，只是COMMIT类型不是XID_EVENT</td>
-</tr>
-<tr>
-<td style="text-align:left">BEGIN_LOAD_QUERY_EVENT</td>
-<td style="text-align:left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL5.0版本中使用</td>
-</tr>
-<tr>
-<td style="text-align:left">EXECUTE_LOAD_QUERY_EVENT</td>
-<td style="text-align:left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL5.0版本中使用</td>
-</tr>
-<tr>
-<td style="text-align:left">TABLE_MAP_EVENT</td>
-<td style="text-align:left">用在binlog_format为ROW模式下，将表的定义映射到一个数字，在行操作事件之前记录（包括：WRITE_ROWS_EVENT，UPDATE_ROWS_EVENT，DELETE_ROWS_EVENT）</td>
-</tr>
-<tr>
-<td style="text-align:left">PRE_GA_WRITE_ROWS_EVENT</td>
-<td style="text-align:left">已过期，被 WRITE_ROWS_EVENT 代替</td>
-</tr>
-<tr>
-<td style="text-align:left">PRE_GA_UPDATE_ROWS_EVENT</td>
-<td style="text-align:left">已过期，被 UPDATE_ROWS_EVENT 代替</td>
-</tr>
-<tr>
-<td style="text-align:left">PRE_GA_DELETE_ROWS_EVENT</td>
-<td style="text-align:left">已过期，被 DELETE_ROWS_EVENT 代替</td>
-</tr>
-<tr>
-<td style="text-align:left">WRITE_ROWS_EVENT</td>
-<td style="text-align:left">用在binlog_format为ROW模式下，对应 insert 操作</td>
-</tr>
-<tr>
-<td style="text-align:left">UPDATE_ROWS_EVENT</td>
-<td style="text-align:left">用在binlog_format为ROW模式下，对应 update 操作</td>
-</tr>
-<tr>
-<td style="text-align:left">DELETE_ROWS_EVENT</td>
-<td style="text-align:left">用在binlog_format为ROW模式下，对应 delete 操作</td>
-</tr>
-<tr>
-<td style="text-align:left">INCIDENT_EVENT</td>
-<td style="text-align:left">主服务器发生了不正常的事件，通知从服务器并告知可能会导致数据处于不一致的状态</td>
-</tr>
-<tr>
-<td style="text-align:left">HEARTBEAT_LOG_EVENT</td>
-<td style="text-align:left">主服务器告诉从服务器，主服务器还活着，不写入到日志文件中</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th style="text-align: left">事件类型</th>
+					<th style="text-align: left">说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">UNKNOWN_EVENT</td>
+					<td style="text-align: left">此事件从不会被触发，也不会被写入binlog中；发生在当读取binlog时，不能被识别其他任何事件，那被视为UNKNOWN_EVENT</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">START_EVENT_V3</td>
+					<td style="text-align: left">每个binlog文件开始的时候写入的事件，此事件被用在MySQL3.23 – 4.1，MYSQL5.0以后已经被 FORMAT_DESCRIPTION_EVENT 取代</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">QUERY_EVENT</td>
+					<td style="text-align: left">执行更新语句时会生成此事件，包括：create，insert，update，delete；</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">STOP_EVENT</td>
+					<td style="text-align: left">当mysqld停止时生成此事件</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">ROTATE_EVENT</td>
+					<td style="text-align: left">当mysqld切换到新的binlog文件生成此事件，切换到新的binlog文件可以通过执行flush logs命令或者binlog文件大于 <code>max_binlog_size</code> 参数配置的大小；</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">INTVAR_EVENT</td>
+					<td style="text-align: left">当sql语句中使用了AUTO_INCREMENT的字段或者LAST_INSERT_ID()函数；此事件没有被用在binlog_format为ROW模式的情况下</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">LOAD_EVENT</td>
+					<td style="text-align: left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL 3.23版本中使用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">SLAVE_EVENT</td>
+					<td style="text-align: left">未使用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">CREATE_FILE_EVENT</td>
+					<td style="text-align: left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL4.0和4.1版本中使用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">APPEND_BLOCK_EVENT</td>
+					<td style="text-align: left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL4.0版本中使用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">EXEC_LOAD_EVENT</td>
+					<td style="text-align: left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL4.0和4.1版本中使用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">DELETE_FILE_EVENT</td>
+					<td style="text-align: left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL4.0版本中使用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">NEW_LOAD_EVENT</td>
+					<td style="text-align: left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL4.0和4.1版本中使用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">RAND_EVENT</td>
+					<td style="text-align: left">执行包含RAND()函数的语句产生此事件，此事件没有被用在binlog_format为ROW模式的情况下</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">USER_VAR_EVENT</td>
+					<td style="text-align: left">执行包含了用户变量的语句产生此事件，此事件没有被用在binlog_format为ROW模式的情况下</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">FORMAT_DESCRIPTION_EVENT</td>
+					<td style="text-align: left">描述事件，被写在每个binlog文件的开始位置，用在MySQL5.0以后的版本中，代替了START_EVENT_V3</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">XID_EVENT</td>
+					<td style="text-align: left">支持XA的存储引擎才有，本地测试的数据库存储引擎是innodb，所有上面出现了XID_EVENT；innodb事务提交产生了QUERY_EVENT的BEGIN声明，QUERY_EVENT以及COMMIT声明，如果是myIsam存储引擎也会有BEGIN和COMMIT声明，只是COMMIT类型不是XID_EVENT</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">BEGIN_LOAD_QUERY_EVENT</td>
+					<td style="text-align: left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL5.0版本中使用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">EXECUTE_LOAD_QUERY_EVENT</td>
+					<td style="text-align: left">执行LOAD DATA INFILE 语句时产生此事件，在MySQL5.0版本中使用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">TABLE_MAP_EVENT</td>
+					<td style="text-align: left">用在binlog_format为ROW模式下，将表的定义映射到一个数字，在行操作事件之前记录（包括：WRITE_ROWS_EVENT，UPDATE_ROWS_EVENT，DELETE_ROWS_EVENT）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">PRE_GA_WRITE_ROWS_EVENT</td>
+					<td style="text-align: left">已过期，被 WRITE_ROWS_EVENT 代替</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">PRE_GA_UPDATE_ROWS_EVENT</td>
+					<td style="text-align: left">已过期，被 UPDATE_ROWS_EVENT 代替</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">PRE_GA_DELETE_ROWS_EVENT</td>
+					<td style="text-align: left">已过期，被 DELETE_ROWS_EVENT 代替</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">WRITE_ROWS_EVENT</td>
+					<td style="text-align: left">用在binlog_format为ROW模式下，对应 insert 操作</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">UPDATE_ROWS_EVENT</td>
+					<td style="text-align: left">用在binlog_format为ROW模式下，对应 update 操作</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">DELETE_ROWS_EVENT</td>
+					<td style="text-align: left">用在binlog_format为ROW模式下，对应 delete 操作</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">INCIDENT_EVENT</td>
+					<td style="text-align: left">主服务器发生了不正常的事件，通知从服务器并告知可能会导致数据处于不一致的状态</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">HEARTBEAT_LOG_EVENT</td>
+					<td style="text-align: left">主服务器告诉从服务器，主服务器还活着，不写入到日志文件中</td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="6binlog解析和反解">6.binlog解析和反解</h2>
 <p>参见:</p>
@@ -351,9 +336,8 @@ redolog 是物理日志，记录的是在某个数据页做了什么修改，比
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

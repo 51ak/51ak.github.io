@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL常用脚本_免密登录login-path设置</span></h1>
@@ -79,21 +64,20 @@
 
   <main>
     <h2 id="保存账号信息">保存账号信息</h2>
-<pre><code>mysql_config_editor set --login-path=dba --user=root  --host=127.0.0.1  --password
-
+<pre tabindex="0"><code>mysql_config_editor set --login-path=dba --user=root  --host=127.0.0.1  --password
 </code></pre><p>其中可配置项</p>
-<pre><code>-h,–host=name 添加host到登陆文件中
+<pre tabindex="0"><code>-h,–host=name 添加host到登陆文件中
 -G,–login-path=name 在登录文件中为login path添加名字（默认为client）
 -p,–password 在登陆文件中添加密码（该密码会被mysql_config_editor自动加密）
 -u,–user 添加用户名到登陆文件中
 -S,–socket=name 添加sock文件路径到登陆文件中
 -P,–port=name 添加登陆端口到登陆文件中
 </code></pre><h2 id="查看配置">查看配置</h2>
-<pre><code>mysql_config_editor print -all
+<pre tabindex="0"><code>mysql_config_editor print -all
 </code></pre><p>删除配置</p>
-<pre><code>mysql_config_editor remove --login-path=dba
+<pre tabindex="0"><code>mysql_config_editor remove --login-path=dba
 </code></pre><p>登陆数据库</p>
-<pre><code>mysql --login-path=dba
+<pre tabindex="0"><code>mysql --login-path=dba
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -114,9 +98,8 @@
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

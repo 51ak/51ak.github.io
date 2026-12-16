@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">将没有parentid的二维表转换成json的树状结构(python版)</span></h1>
@@ -75,78 +60,78 @@
 <ul>
 <li>数据库里有这样的二维表</li>
 </ul>
-<pre><code>(id,country,province,city)
-(1,&quot;a&quot;,&quot;aa&quot;,&quot;aa1&quot;),
-(&quot;2&quot;,&quot;a&quot;,&quot;aa&quot;,&quot;aa2&quot;),
-(&quot;3&quot;,&quot;b&quot;,&quot;bb&quot;,&quot;bb1&quot;),
-(&quot;4&quot;,&quot;b&quot;,&quot;bb&quot;,&quot;bb2&quot;),
-(&quot;5&quot;,&quot;b&quot;,&quot;bb&quot;,&quot;bb3&quot;),
-(&quot;6&quot;,&quot;c&quot;,&quot;cc&quot;,&quot;cc1&quot;),
+<pre tabindex="0"><code>(id,country,province,city)
+(1,&#34;a&#34;,&#34;aa&#34;,&#34;aa1&#34;),
+(&#34;2&#34;,&#34;a&#34;,&#34;aa&#34;,&#34;aa2&#34;),
+(&#34;3&#34;,&#34;b&#34;,&#34;bb&#34;,&#34;bb1&#34;),
+(&#34;4&#34;,&#34;b&#34;,&#34;bb&#34;,&#34;bb2&#34;),
+(&#34;5&#34;,&#34;b&#34;,&#34;bb&#34;,&#34;bb3&#34;),
+(&#34;6&#34;,&#34;c&#34;,&#34;cc&#34;,&#34;cc1&#34;),
 </code></pre><p>转换成在json中可用的树状结构</p>
-<pre><code>[{
-	&quot;id&quot;: &quot;a&quot;,
-	&quot;parent_id&quot;: &quot;&quot;,
-	&quot;text&quot;: &quot;a&quot;,
-	&quot;leaf&quot;: false,
-	&quot;children&quot;: [{
-		&quot;id&quot;: &quot;a|aa&quot;,
-		&quot;parent_id&quot;: &quot;a&quot;,
-		&quot;text&quot;: &quot;aa&quot;,
-		&quot;leaf&quot;: false,
-		&quot;children&quot;: [{
-			&quot;id&quot;: 1,
-			&quot;parent_id&quot;: &quot;a|aa&quot;,
-			&quot;text&quot;: &quot;aa1&quot;,
-			&quot;leaf&quot;: true
+<pre tabindex="0"><code>[{
+	&#34;id&#34;: &#34;a&#34;,
+	&#34;parent_id&#34;: &#34;&#34;,
+	&#34;text&#34;: &#34;a&#34;,
+	&#34;leaf&#34;: false,
+	&#34;children&#34;: [{
+		&#34;id&#34;: &#34;a|aa&#34;,
+		&#34;parent_id&#34;: &#34;a&#34;,
+		&#34;text&#34;: &#34;aa&#34;,
+		&#34;leaf&#34;: false,
+		&#34;children&#34;: [{
+			&#34;id&#34;: 1,
+			&#34;parent_id&#34;: &#34;a|aa&#34;,
+			&#34;text&#34;: &#34;aa1&#34;,
+			&#34;leaf&#34;: true
 		}, {
-			&quot;id&quot;: &quot;2&quot;,
-			&quot;parent_id&quot;: &quot;a|aa&quot;,
-			&quot;text&quot;: &quot;aa2&quot;,
-			&quot;leaf&quot;: true
+			&#34;id&#34;: &#34;2&#34;,
+			&#34;parent_id&#34;: &#34;a|aa&#34;,
+			&#34;text&#34;: &#34;aa2&#34;,
+			&#34;leaf&#34;: true
 		}]
 	}]
 }, {
-	&quot;id&quot;: &quot;b&quot;,
-	&quot;parent_id&quot;: &quot;&quot;,
-	&quot;text&quot;: &quot;b&quot;,
-	&quot;leaf&quot;: false,
-	&quot;children&quot;: [{
-		&quot;id&quot;: &quot;b|bb&quot;,
-		&quot;parent_id&quot;: &quot;b&quot;,
-		&quot;text&quot;: &quot;bb&quot;,
-		&quot;leaf&quot;: false,
-		&quot;children&quot;: [{
-			&quot;id&quot;: &quot;3&quot;,
-			&quot;parent_id&quot;: &quot;b|bb&quot;,
-			&quot;text&quot;: &quot;bb1&quot;,
-			&quot;leaf&quot;: true
+	&#34;id&#34;: &#34;b&#34;,
+	&#34;parent_id&#34;: &#34;&#34;,
+	&#34;text&#34;: &#34;b&#34;,
+	&#34;leaf&#34;: false,
+	&#34;children&#34;: [{
+		&#34;id&#34;: &#34;b|bb&#34;,
+		&#34;parent_id&#34;: &#34;b&#34;,
+		&#34;text&#34;: &#34;bb&#34;,
+		&#34;leaf&#34;: false,
+		&#34;children&#34;: [{
+			&#34;id&#34;: &#34;3&#34;,
+			&#34;parent_id&#34;: &#34;b|bb&#34;,
+			&#34;text&#34;: &#34;bb1&#34;,
+			&#34;leaf&#34;: true
 		}, {
-			&quot;id&quot;: &quot;4&quot;,
-			&quot;parent_id&quot;: &quot;b|bb&quot;,
-			&quot;text&quot;: &quot;bb2&quot;,
-			&quot;leaf&quot;: true
+			&#34;id&#34;: &#34;4&#34;,
+			&#34;parent_id&#34;: &#34;b|bb&#34;,
+			&#34;text&#34;: &#34;bb2&#34;,
+			&#34;leaf&#34;: true
 		}, {
-			&quot;id&quot;: &quot;5&quot;,
-			&quot;parent_id&quot;: &quot;b|bb&quot;,
-			&quot;text&quot;: &quot;bb3&quot;,
-			&quot;leaf&quot;: true
+			&#34;id&#34;: &#34;5&#34;,
+			&#34;parent_id&#34;: &#34;b|bb&#34;,
+			&#34;text&#34;: &#34;bb3&#34;,
+			&#34;leaf&#34;: true
 		}]
 	}]
 }, {
-	&quot;id&quot;: &quot;c&quot;,
-	&quot;parent_id&quot;: &quot;&quot;,
-	&quot;text&quot;: &quot;c&quot;,
-	&quot;leaf&quot;: false,
-	&quot;children&quot;: [{
-		&quot;id&quot;: &quot;c|cc&quot;,
-		&quot;parent_id&quot;: &quot;c&quot;,
-		&quot;text&quot;: &quot;cc&quot;,
-		&quot;leaf&quot;: false,
-		&quot;children&quot;: [{
-			&quot;id&quot;: &quot;6&quot;,
-			&quot;parent_id&quot;: &quot;c|cc&quot;,
-			&quot;text&quot;: &quot;cc1&quot;,
-			&quot;leaf&quot;: true
+	&#34;id&#34;: &#34;c&#34;,
+	&#34;parent_id&#34;: &#34;&#34;,
+	&#34;text&#34;: &#34;c&#34;,
+	&#34;leaf&#34;: false,
+	&#34;children&#34;: [{
+		&#34;id&#34;: &#34;c|cc&#34;,
+		&#34;parent_id&#34;: &#34;c&#34;,
+		&#34;text&#34;: &#34;cc&#34;,
+		&#34;leaf&#34;: false,
+		&#34;children&#34;: [{
+			&#34;id&#34;: &#34;6&#34;,
+			&#34;parent_id&#34;: &#34;c|cc&#34;,
+			&#34;text&#34;: &#34;cc1&#34;,
+			&#34;leaf&#34;: true
 		}]
 	}]
 }]
@@ -161,7 +146,7 @@
 <ul>
 <li>我写了一个python版的实现</li>
 </ul>
-<pre><code>
+<pre tabindex="0"><code>
 class jsontree_str_():
     def __init__(self) -&gt; None:
         pass
@@ -173,33 +158,33 @@ class jsontree_str_():
         dict_ids={}
         for row in rows:
             for i in range(1,columnsi):
-                idstr=&quot;|&quot;.join('%s' %id for id in row[1:i+1]) if i &lt;columnsi-1  else row[0]
+                idstr=&#34;|&#34;.join(&#39;%s&#39; %id for id in row[1:i+1]) if i &lt;columnsi-1  else row[0]
                 if idstr  in dict_ids:
                     continue
                 else:
                     dict_ids[idstr]=True
                     sb_rows.append({
-                        &quot;id&quot;:idstr,
-                        &quot;parent_id&quot;:&quot;|&quot;.join('%s' %id for id in row[1:i]) if i &gt; 1 else &quot;&quot;,
-                        &quot;text&quot;:str(row[i]),
-                        &quot;leaf&quot;:i == columnsi - 1})        
+                        &#34;id&#34;:idstr,
+                        &#34;parent_id&#34;:&#34;|&#34;.join(&#39;%s&#39; %id for id in row[1:i]) if i &gt; 1 else &#34;&#34;,
+                        &#34;text&#34;:str(row[i]),
+                        &#34;leaf&#34;:i == columnsi - 1})        
         return  sb_rows
     
 
     def get_jsonstr_tree(self,data: list) -&gt; list:
-        mapping: dict = dict(zip([i['id'] for i in data], data))    
+        mapping: dict = dict(zip([i[&#39;id&#39;] for i in data], data))    
         resultlist: list = [] 
         for d in data:
             # 如果找不到父级项，则是根节点
-            parent: dict = mapping.get(d['parent_id'])
+            parent: dict = mapping.get(d[&#39;parent_id&#39;])
             if parent is None:
                 resultlist.append(d)
             else:
-                children: list = parent.get('children')
+                children: list = parent.get(&#39;children&#39;)
                 if not children:
                     children = []
                 children.append(d)
-                parent.update({'children': children})
+                parent.update({&#39;children&#39;: children})
         return resultlist
 
     def remove_dict_node(self,listobj,remotekeys=[]):
@@ -209,8 +194,8 @@ class jsontree_str_():
             for delkey in remotekeys:
                 if delkey in dict_list:
                     dict_list.pop(delkey)
-            if &quot;children&quot; in dict_list:
-                self.remove_dict_node(dict_list[&quot;children&quot;])
+            if &#34;children&#34; in dict_list:
+                self.remove_dict_node(dict_list[&#34;children&#34;])
 
     def make_treejson(self,rows,columns,remotekeys=[]):
         sb_rows=self.get_jsonstr_parentid(rows,columns)
@@ -221,21 +206,20 @@ class jsontree_str_():
 
     def test(self,):
         rows=[
-        (1,&quot;a&quot;,&quot;aa&quot;,&quot;aa1&quot;),
-        (&quot;2&quot;,&quot;a&quot;,&quot;aa&quot;,&quot;aa2&quot;),
-        (&quot;3&quot;,&quot;b&quot;,&quot;bb&quot;,&quot;bb1&quot;),
-        (&quot;4&quot;,&quot;b&quot;,&quot;bb&quot;,&quot;bb2&quot;),
-        (&quot;5&quot;,&quot;b&quot;,&quot;bb&quot;,&quot;bb3&quot;),
-        (&quot;6&quot;,&quot;c&quot;,&quot;cc&quot;,&quot;cc1&quot;),
+        (1,&#34;a&#34;,&#34;aa&#34;,&#34;aa1&#34;),
+        (&#34;2&#34;,&#34;a&#34;,&#34;aa&#34;,&#34;aa2&#34;),
+        (&#34;3&#34;,&#34;b&#34;,&#34;bb&#34;,&#34;bb1&#34;),
+        (&#34;4&#34;,&#34;b&#34;,&#34;bb&#34;,&#34;bb2&#34;),
+        (&#34;5&#34;,&#34;b&#34;,&#34;bb&#34;,&#34;bb3&#34;),
+        (&#34;6&#34;,&#34;c&#34;,&#34;cc&#34;,&#34;cc1&#34;),
         ]
-        columns=(&quot;id&quot;,&quot;text&quot;,&quot;text1&quot;,&quot;text2&quot;)
+        columns=(&#34;id&#34;,&#34;text&#34;,&#34;text1&#34;,&#34;text2&#34;)
         jsonstr=self.make_treejson(rows,columns)
         return jsonstr
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == &#34;__main__&#34;:
     oostr=jsontree_str_()
     print(oostr.test())
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -256,9 +240,8 @@ if __name__ == &quot;__main__&quot;:
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

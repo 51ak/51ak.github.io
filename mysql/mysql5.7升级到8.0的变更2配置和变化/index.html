@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL5.7升级到8.0(二):配置和参数</span></h1>
@@ -121,14 +106,14 @@
 </blockquote>
 <h2 id="1配置文件cnf变化">1.配置文件.cnf变化</h2>
 <h3 id="以下参数变化">以下参数变化</h3>
-<pre><code>expire-logs-days  =&gt;  binlog_expire_logs_seconds # 替换 expire-logs-days
+<pre tabindex="0"><code>expire-logs-days  =&gt;  binlog_expire_logs_seconds # 替换 expire-logs-days
 tx_isolation      =&gt;  transaction_isolation
 tx_read_only      =&gt;  transaction_read_only
 innodb_undo_logs  =&gt;  innodb_rollback_segments
 have_query_cache  = no      # 永远为 NO
 expire-logs-days 后续可能废弃, 使用 binlog_expire_logs_seconds  (目前还支持)
 </code></pre><h3 id="以下参数不再支持">以下参数不再支持</h3>
-<pre><code>innodb_stats_sample_pages
+<pre tabindex="0"><code>innodb_stats_sample_pages
 innodb_locks_unsafe_for_binlog
 innodb_file_format   
 innodb_file_format_check
@@ -146,19 +131,19 @@ datetime_format
 time_format
 max_tmp_tables
 </code></pre><h2 id="2系统表变化">2.系统表变化</h2>
-<pre><code>INNODB_LOCKS      =&gt; data_locks
+<pre tabindex="0"><code>INNODB_LOCKS      =&gt; data_locks
 INNODB_LOCK_WAITS =&gt; data_lock_waits
 </code></pre><h2 id="3binlog变化">3.binlog变化</h2>
 <h4 id="binlog命令">binlog命令</h4>
 <ul>
 <li>通过 mysqlbinlog 工具查看, 额外指定 <code>--base64-output</code> 参数避免解析乱码:</li>
 </ul>
-<pre><code>mysqlbinlog --verbose --base64-output=decode-rows mysql-bin.0000xx
+<pre tabindex="0"><code>mysqlbinlog --verbose --base64-output=decode-rows mysql-bin.0000xx
 </code></pre><h4 id="binlog格式">binlog格式</h4>
 <ul>
 <li>binlog 头信息中增加了一些时间及版本信息:</li>
 </ul>
-<pre><code># original_commit_timestamp=1587435300248124 (2020-04-21 10:15:00.248124 CST)
+<pre tabindex="0"><code># original_commit_timestamp=1587435300248124 (2020-04-21 10:15:00.248124 CST)
 # immediate_commit_timestamp=1587435300248124 (2020-04-21 10:15:00.248124 CST)
 /*!80001 SET @@session.original_commit_timestamp=1587435300248124*//*!*/;
 /*!80014 SET @@session.original_server_version=80019*//*!*/;
@@ -183,24 +168,24 @@ INNODB_LOCK_WAITS =&gt; data_lock_waits
 <ul>
 <li>8.0 中默认的密码以 caching_sha2_password 插件加密, 不兼容 8.0 以下的版本. 各编程语言的驱动需要查看官方信息确定. 可以对单个用户指定以前的 <code>mysql_native_password</code> 认证插件.</li>
 </ul>
-<pre><code>mysql &gt; show global variables like '%auth%plugin%';                            
+<pre tabindex="0"><code>mysql &gt; show global variables like &#39;%auth%plugin%&#39;;                            
 +-------------------------------+-----------------------+
 | Variable_name                 | Value                 |
 +-------------------------------+-----------------------+
 | default_authentication_plugin | caching_sha2_password |
 +-------------------------------+-----------------------+
 
-mysql &gt; alter user 'user'@'xxx' identified with mysql_native_password by 'pass';
+mysql &gt; alter user &#39;user&#39;@&#39;xxx&#39; identified with mysql_native_password by &#39;pass&#39;;
 </code></pre><ul>
 <li>如下所示, 默认低版本连接出现的错误:</li>
 </ul>
-<pre><code># mysql -h infodb6 -P 3397 -u root -p
+<pre tabindex="0"><code># mysql -h infodb6 -P 3397 -u root -p
 Enter password: 
-ERROR 2059 (HY000): Authentication plugin 'caching_sha2_password' cannot be loaded: /usr/local/mysql/lib/mysql/plugin/caching_sha2_password.so: cannot open shared object file: No such file or directory
+ERROR 2059 (HY000): Authentication plugin &#39;caching_sha2_password&#39; cannot be loaded: /usr/local/mysql/lib/mysql/plugin/caching_sha2_password.so: cannot open shared object file: No such file or directory
 </code></pre><ul>
 <li>低版本的驱动, 可以通过修改默认的加密插件来连接 DB:</li>
 </ul>
-<pre><code>[mysqld]
+<pre tabindex="0"><code>[mysqld]
 default_authentication_plugin = mysql_native_password
 </code></pre><ul>
 <li><strong>说明:</strong> 如果编程语言的驱动还不支持 <code>caching_sha2_password</code> 方式, 建议修改默认的验证为 <code>mysql_native_password</code>;</li>
@@ -221,7 +206,7 @@ default_authentication_plugin = mysql_native_password
 <ul>
 <li>表结构中去掉了整数类型宽度的声明, 只能看到类型:</li>
 </ul>
-<pre><code>mysql root@[localhost:s3397 percona] &gt; show warnings\G
+<pre tabindex="0"><code>mysql root@[localhost:s3397 percona] &gt; show warnings\G
 *************************** 1. row ***************************
   Level: Warning
    Code: 1681
@@ -233,9 +218,9 @@ mysql root@[localhost:s3397 percona] &gt; show create table tests\G
 Create Table: CREATE TABLE `tests` (
   `id` int NOT NULL AUTO_INCREMENT,
   `host` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
-  `port` smallint NOT NULL DEFAULT '3306',
-  `tag` varchar(100) COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
-  `location` varchar(50) COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
+  `port` smallint NOT NULL DEFAULT &#39;3306&#39;,
+  `tag` varchar(100) COLLATE utf8mb4_general_ci NOT NULL DEFAULT &#39;&#39;,
+  `location` varchar(50) COLLATE utf8mb4_general_ci NOT NULL DEFAULT &#39;&#39;,
   PRIMARY KEY (`id`),
   UNIQUE KEY `unq_hostmark` (`host`,`port`,`tag`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
@@ -278,9 +263,9 @@ Create Table: CREATE TABLE `tests` (
 <ul>
 <li>1.1 登陆5.7.26数据库执行如下sql。确保数据刷到硬盘</li>
 </ul>
-<pre><code>/data/mysql5.7/bin/mysql -h {} -P {} -u {} -p
+<pre tabindex="0"><code>/data/mysql5.7/bin/mysql -h {} -P {} -u {} -p
 
-show variables like 'innodb_fast_shutdown';
+show variables like &#39;innodb_fast_shutdown&#39;;
 
 set global innodb_fast_shutdown=0;
 
@@ -296,12 +281,12 @@ exit;
 <li>2.1配置文件信息(重要)</li>
 <li>主要注意sql_mode、basedir、密码认证插件及字符集设置，标注为#的表示8.0取消的参数。配置会有报错。</li>
 </ul>
-<pre><code>basedir = /data/mysql3308
+<pre tabindex="0"><code>basedir = /data/mysql3308
 skip_ssl
 default_authentication_plugin=mysql_native_password
 #query_cache_limit = 1M
 #sql_mode = NO_AUTO_CREATE_USER
-#default-time_zone = '+8:00'
+#default-time_zone = &#39;+8:00&#39;
 #innodb_support_xa = 1
 #query_cache_min_res_unit = 4096
 #query_cache_size = 0 #query_cache_type = 0
@@ -314,11 +299,11 @@ mysqlx_socket = /data/mysql3308/mysqlx.sock
 <li>2.2 &ndash;lc-messages报错</li>
 </ul>
 <p>更改完配置以后。mysql启动正常，但是检查日志。有 &ndash;lc-messages报错。</p>
-<pre><code>[ERROR] [MY-010338] [Server] Can't find error-message file '/data/mysql3308/share/errmsg.sys'. Check error-message file location and 'lc-messages-dir' configuration directive.
+<pre tabindex="0"><code>[ERROR] [MY-010338] [Server] Can&#39;t find error-message file &#39;/data/mysql3308/share/errmsg.sys&#39;. Check error-message file location and &#39;lc-messages-dir&#39; configuration directive.
 </code></pre><ul>
 <li>启动脚本指定定&ndash;lc-messages-dir=/usr/local/mysql3307/share &ndash;lc-messages=en_US后正常</li>
 </ul>
-<pre><code>/usr/local/mysql3307/bin/mysqld_safe --defaults-file=/data/mysql3308/conf/my.cnf --user=mysql --lc-messages-dir=/usr/local/mysql3307/share --lc-messages=en_US &amp;
+<pre tabindex="0"><code>/usr/local/mysql3307/bin/mysqld_safe --defaults-file=/data/mysql3308/conf/my.cnf --user=mysql --lc-messages-dir=/usr/local/mysql3307/share --lc-messages=en_US &amp;
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -339,9 +324,8 @@ mysqlx_socket = /data/mysql3308/mysqlx.sock
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

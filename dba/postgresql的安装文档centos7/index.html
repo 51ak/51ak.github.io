@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">postgreSQL的安装和初始化(centos7)</span></h1>
@@ -86,7 +71,7 @@
 
   <main>
     <h2 id="安装">安装</h2>
-<pre><code># Install the repository RPM:
+<pre tabindex="0"><code># Install the repository RPM:
 sudo yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 
 
@@ -109,28 +94,27 @@ sudo systemctl start postgresql-15
 
 安装exten
 yum install pgvector_15
-
 </code></pre><h2 id="配置">配置</h2>
 <h3 id="修改监听">修改监听</h3>
 <h4 id="修改监听地址为任意地址">修改监听地址为任意地址</h4>
 <ul>
 <li><code>vi /var/lib/pgsql/15/data/postgresql.conf</code> 在第60行处增加</li>
 </ul>
-<pre><code> 54 #------------------------------------------------------------------------------
+<pre tabindex="0"><code> 54 #------------------------------------------------------------------------------
  55 # CONNECTIONS AND AUTHENTICATION
  56 #------------------------------------------------------------------------------
  57 
  58 # - Connection Settings -
  59 
- 60 listen_addresses = '*'
- 61 #listen_addresses = 'localhost'         # what IP address(es) to listen on;
+ 60 listen_addresses = &#39;*&#39;
+ 61 #listen_addresses = &#39;localhost&#39;         # what IP address(es) to listen on;
  62                                         # comma-separated list of addresses;
- 63                                         # defaults to 'localhost'; use '*' for all
+ 63                                         # defaults to &#39;localhost&#39;; use &#39;*&#39; for all
 </code></pre><h4 id="允许所有ip访问">允许所有IP访问</h4>
 <ul>
 <li><code>vi /var/lib/pgsql/15/data/pg_hba.conf</code> 在第90行处增加一行</li>
 </ul>
-<pre><code> 84 # &quot;local&quot; is for Unix domain socket connections only
+<pre tabindex="0"><code> 84 # &#34;local&#34; is for Unix domain socket connections only
  85 local   all             all                                     peer
  86 # IPv4 local connections:
  87 host    all             all             127.0.0.1/32            scram-sha-256
@@ -139,16 +123,16 @@ yum install pgvector_15
  90 # add by dba 
  91 host    all             all             0.0.0.0/0               scram-sha-256
 </code></pre><h4 id="保存重启服务">保存，重启服务</h4>
-<pre><code>systemctl restart postgresql-15
+<pre tabindex="0"><code>systemctl restart postgresql-15
 </code></pre><h3 id="修改默认密码">修改默认密码</h3>
-<pre><code>su - postgres
+<pre tabindex="0"><code>su - postgres
 psql
 // 修改密码
-alter user postgres with password 'dboop.com';
+alter user postgres with password &#39;dboop.com&#39;;
 </code></pre><h2 id="测试安装结果">测试安装结果</h2>
-<pre><code>-bash-4.2$ psql
+<pre tabindex="0"><code>-bash-4.2$ psql
 psql (15.2)
-Type &quot;help&quot; for help.
+Type &#34;help&#34; for help.
 
 postgres=# \l
                                                  List of databases
@@ -176,12 +160,12 @@ postgres=# \l
            |          |          |             |             |            |                 | postgres=CTc/postgres
 (4 rows)
 
-postgres=# create user test_1 with password 'dboop.com';
+postgres=# create user test_1 with password &#39;dboop.com&#39;;
 CREATE ROLE
 postgres=# grant all privileges on database dbtest to test_1;
 GRANT
 postgres=# \c dbtest
-You are now connected to database &quot;dbtest&quot; as user &quot;postgres&quot;.
+You are now connected to database &#34;dbtest&#34; as user &#34;postgres&#34;.
 dbtest=# create table orderuser(id int not null primary key ,username varchar(50));
 CREATE TABLE
 dbtest=# select * from orderuser;
@@ -189,7 +173,7 @@ dbtest=# select * from orderuser;
 ----+----------
 (0 rows)
 
-dbtest=# insert  into orderuser (id,username) values (1,'张三');
+dbtest=# insert  into orderuser (id,username) values (1,&#39;张三&#39;);
 INSERT 0 1
 dbtest=# select * from orderuser;
  id | username 
@@ -205,19 +189,19 @@ dbtest=# \dt
 (1 row)
 
 dbtest=# \d orderuser
-                     Table &quot;public.orderuser&quot;
+                     Table &#34;public.orderuser&#34;
   Column  |         Type          | Collation | Nullable | Default 
 ----------+-----------------------+-----------+----------+---------
  id       | integer               |           | not null | 
  username | character varying(50) |           |          | 
 Indexes:
-    &quot;orderuser_pkey&quot; PRIMARY KEY, btree (id)
+    &#34;orderuser_pkey&#34; PRIMARY KEY, btree (id)
 
 dbtest=# drop database dbtest;
 ERROR:  cannot drop the currently open database
 
 dbtest-# \c postgres
-You are now connected to database &quot;postgres&quot; as user &quot;postgres&quot;.
+You are now connected to database &#34;postgres&#34; as user &#34;postgres&#34;.
 postgres-# drop database dbtest
 postgres-# \l 
                                                  List of databases
@@ -234,7 +218,7 @@ postgres-# \l
 (4 rows)
 </code></pre><p>以上是centos7上安装postgreSQL的步骤</p>
 <h2 id="附常用命令">附：常用命令</h2>
-<pre><code>1 连接数据库：psql -U postgres  （psql -U username -d databse_name -h host -W）
+<pre tabindex="0"><code>1 连接数据库：psql -U postgres  （psql -U username -d databse_name -h host -W）
 
 -U 指定用户  -d 指定数据库 -h 要链接的主机 -W 提示输入密码
 
@@ -301,7 +285,6 @@ postgres-# \l
 参考格式：psql -U postgres(用户名)  -d 数据库名(缺省时同用户名) &lt; C:\fulldb.sql
 
 示例：psql -U postgres -d rtic_jam_analysis  &lt; /tmp/t_rtic_gs.sql
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -322,9 +305,8 @@ postgres-# \l
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

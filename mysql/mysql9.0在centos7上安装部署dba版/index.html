@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL9.0在centos7上安装部署DBA版</span></h1>
@@ -94,7 +79,7 @@
   <main>
     <h2 id="方法一rpm安装方式">方法一：RPM安装方式</h2>
 <h3 id="下载">下载：</h3>
-<pre><code>wget https://dev.mysql.com/get/Downloads/MySQL-9.0/mysql-9.0.1-1.el7.x86_64.rpm-bundle.tar
+<pre tabindex="0"><code>wget https://dev.mysql.com/get/Downloads/MySQL-9.0/mysql-9.0.1-1.el7.x86_64.rpm-bundle.tar
 tar -xvf  mysql-9.0.1-1.el7.x86_64.rpm-bundle.tar 
 
 ll
@@ -115,7 +100,7 @@ ll
 <ul>
 <li>注意顺序</li>
 </ul>
-<pre><code>yum -y remove mariadb-libs*
+<pre tabindex="0"><code>yum -y remove mariadb-libs*
 rpm -ivh mysql-community-common-9.0.1-1.el7.x86_64.rpm
 rpm -ivh mysql-community-client-plugins-9.0.1-1.el7.x86_64.rpm
 rpm -ivh mysql-community-libs-9.0.1-1.el7.x86_64.rpm
@@ -123,18 +108,16 @@ rpm -ivh mysql-community-libs-compat-9.0.1-1.el7.x86_64.rpm
 rpm -ivh mysql-community-client-9.0.1-1.el7.x86_64.rpm
 rpm -ivh mysql-community-icu-data-files-9.0.1-1.el7.x86_64.rpm
 rpm -ivh mysql-community-server-9.0.1-1.el7.x86_64.rpm
-
 </code></pre><ul>
 <li>验证：</li>
 </ul>
-<pre><code> rpm -qa |grep mysql
-
+<pre tabindex="0"><code> rpm -qa |grep mysql
 </code></pre><h2 id="方法二编译好的方法">方法二：编译好的方法</h2>
 <h3 id="查看glibc版本">查看glibc版本</h3>
 <ul>
 <li>ldd &ndash;version</li>
 </ul>
-<pre><code>ldd (GNU libc) 2.17
+<pre tabindex="0"><code>ldd (GNU libc) 2.17
 Copyright (C) 2012 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -147,14 +130,14 @@ Written by Roland McGrath and Ulrich Drepper.
 <li>这里演示的是glibc2.17</li>
 </ul>
 <h3 id="安装-1">安装</h3>
-<pre><code>tar xvf mysql-9.0.1-linux-glibc2.17-x86_64.tar.xz
+<pre tabindex="0"><code>tar xvf mysql-9.0.1-linux-glibc2.17-x86_64.tar.xz
 mv mysql-9.0.1-linux-glibc2.17-x86_64 /usr/local/mysql9
 chown -R mysql:mysql /usr/local/mysql9
 </code></pre><h3 id="自动化安装脚本">自动化安装脚本</h3>
 <ul>
 <li>为了简化操作，这里提供一下9.0的安装脚本</li>
 </ul>
-<pre><code>#!/bin/bash
+<pre tabindex="0"><code>#!/bin/bash
 # install mysql Multi-instance
 # version: 0.1
 # author: 51ak
@@ -162,125 +145,124 @@ chown -R mysql:mysql /usr/local/mysql9
 # 示例：安装6343端口，serid:1652,4G内存/data/mysql6343目录下
 # sh install_ins.sh 6343 1652 4 /data
 
-root_admin_pass=&quot;这里写root用户的密码&quot;
-dba_admin_pass=&quot;这里写dba用户的密码，用于自动化平台&quot;
+root_admin_pass=&#34;这里写root用户的密码&#34;
+dba_admin_pass=&#34;这里写dba用户的密码，用于自动化平台&#34;
 #运行权限检查
-CurrentUser=$(env | grep -w &quot;USER&quot; | cut -d &quot;=&quot; -f 2)
-if [ &quot;$CurrentUser&quot; != 'root' ];
+CurrentUser=$(env | grep -w &#34;USER&#34; | cut -d &#34;=&#34; -f 2)
+if [ &#34;$CurrentUser&#34; != &#39;root&#39; ];
 then
-	echo &quot;install_ins.sh script requires root privileges to execute normally, Please switch to root user and try again!&quot;;
+	echo &#34;install_ins.sh script requires root privileges to execute normally, Please switch to root user and try again!&#34;;
 	exit 2
 fi
 
 #配置安装根目录
-install_base_dir=&quot;$4&quot;
+install_base_dir=&#34;$4&#34;
 
 #各类安装参数校验
 port=$1;
-if [ -z &quot;${port}&quot; ];
+if [ -z &#34;${port}&#34; ];
 then
-	echo -n &quot;Please enter MySQL port:&quot;;
+	echo -n &#34;Please enter MySQL port:&#34;;
 	read port;
 fi
 
 #安装数据库端口范围校验
-if [[ &quot;${port}&quot; -lt 1 || &quot;${port}&quot; -gt 65535 ]]
+if [[ &#34;${port}&#34; -lt 1 || &#34;${port}&#34; -gt 65535 ]]
 then
-	echo &quot;Please enter install MySQL port between 1-65535!&quot;;
+	echo &#34;Please enter install MySQL port between 1-65535!&#34;;
 	exit 2
 fi
 
 #安装数据库目录校验，避免覆盖安装数据库实例造成故障
-install_path=&quot;${install_base_dir}/mysql${port}&quot;
-if [[ -d &quot;${install_path}&quot; ]];
+install_path=&#34;${install_base_dir}/mysql${port}&#34;
+if [[ -d &#34;${install_path}&#34; ]];
 then
-	echo &quot;The Installation path '${install_path}' already exists, No allow overwriting installation!&quot;;
+	echo &#34;The Installation path &#39;${install_path}&#39; already exists, No allow overwriting installation!&#34;;
 	exit 2
 fi
 
 serverid=$2
-if [ -z &quot;${serverid}&quot; ];
+if [ -z &#34;${serverid}&#34; ];
 then
-	echo -n &quot;Please enter install MySQL server id:&quot;;
+	echo -n &#34;Please enter install MySQL server id:&#34;;
 	read serverid;
 fi
 
 innodb_buffer_pool_size=$3
-if [ -z &quot;${innodb_buffer_pool_size}&quot; ];
+if [ -z &#34;${innodb_buffer_pool_size}&#34; ];
 then
 	innodb_buffer_pool_size=8
 fi
 
-if [[ &quot;${innodb_buffer_pool_size}&quot; -lt 1 || &quot;${innodb_buffer_pool_size}&quot; -gt 512 ]]
+if [[ &#34;${innodb_buffer_pool_size}&#34; -lt 1 || &#34;${innodb_buffer_pool_size}&#34; -gt 512 ]]
 then
-	echo &quot;Please enter install MySQL innodb_buffer_pool_size between 1-512 !&quot;;
+	echo &#34;Please enter install MySQL innodb_buffer_pool_size between 1-512 !&#34;;
 	exit 2
 fi
 
 
 #输出具体安装配置信息
-echo &quot;Installing mysql instance port:${port}, serverid:${serverid}, innodb_buffer_pool_size:${innodb_buffer_pool_size}G&quot;
+echo &#34;Installing mysql instance port:${port}, serverid:${serverid}, innodb_buffer_pool_size:${innodb_buffer_pool_size}G&#34;
 
 #初始化目录和指定端口的启动脚本
-cp -r mysql0000 &quot;${install_path}&quot;
-cp mysqld0000 &quot;/etc/init.d/mysqld${port}&quot;
-cp mysqld0000 &quot;/etc/init.d/mysqld${port}&quot;
-cp mysqld0000.service  &quot;/lib/systemd/system/mysqld${port}.service&quot;
+cp -r mysql0000 &#34;${install_path}&#34;
+cp mysqld0000 &#34;/etc/init.d/mysqld${port}&#34;
+cp mysqld0000 &#34;/etc/init.d/mysqld${port}&#34;
+cp mysqld0000.service  &#34;/lib/systemd/system/mysqld${port}.service&#34;
 
 #mysql配置文件动态参数替换，第一行%为自定义分隔符为了避免和变量里路径的/产生冲突
-sed -i &quot;s%{install_base_dir}%${install_base_dir}%g&quot; &quot;${install_path}/my.cnf&quot;
-sed -i &quot;s/{dbport}/${port}/g&quot; &quot;${install_path}/my.cnf&quot;
-sed -i &quot;s/{id}/${serverid}/g&quot; &quot;${install_path}/my.cnf&quot;
-sed -i &quot;s/{innodb_buffer_pool_size}/${innodb_buffer_pool_size}G/g&quot; &quot;${install_path}/my.cnf&quot;
+sed -i &#34;s%{install_base_dir}%${install_base_dir}%g&#34; &#34;${install_path}/my.cnf&#34;
+sed -i &#34;s/{dbport}/${port}/g&#34; &#34;${install_path}/my.cnf&#34;
+sed -i &#34;s/{id}/${serverid}/g&#34; &#34;${install_path}/my.cnf&#34;
+sed -i &#34;s/{innodb_buffer_pool_size}/${innodb_buffer_pool_size}G/g&#34; &#34;${install_path}/my.cnf&#34;
 
 #替换生成指定端口的启动脚本
-sed -i &quot;s%{install_base_dir}%${install_base_dir}%g&quot; &quot;/etc/init.d/mysqld${port}&quot;
-sed -i &quot;s/{dbport}/${port}/g&quot; &quot;/etc/init.d/mysqld${port}&quot;
-sed -i &quot;s/0000/${port}/g&quot; &quot;/lib/systemd/system/mysqld${port}.service&quot;
+sed -i &#34;s%{install_base_dir}%${install_base_dir}%g&#34; &#34;/etc/init.d/mysqld${port}&#34;
+sed -i &#34;s/{dbport}/${port}/g&#34; &#34;/etc/init.d/mysqld${port}&#34;
+sed -i &#34;s/0000/${port}/g&#34; &#34;/lib/systemd/system/mysqld${port}.service&#34;
 
 #设置数据库目录属主为mysql
-chown -R mysql:mysql &quot;${install_path}&quot;
+chown -R mysql:mysql &#34;${install_path}&#34;
 
-echo &quot;chown ok&quot;
+echo &#34;chown ok&#34;
 #添加新安装mysql实例随系统自动启动
-#/sbin/chkconfig  &quot;mysqld${port}&quot; on
+#/sbin/chkconfig  &#34;mysqld${port}&#34; on
 systemctl enable mysqld${port}.service
-echo &quot;systemctl enable mysqld${port}.service&quot;
+echo &#34;systemctl enable mysqld${port}.service&#34;
 
 #初始化mysql
-/usr/local/mysql9/bin/mysqld --defaults-file=&quot;${install_path}/my.cnf&quot; --initialize --user=mysql
+/usr/local/mysql9/bin/mysqld --defaults-file=&#34;${install_path}/my.cnf&#34; --initialize --user=mysql
 
-echo &quot;initialize ok&quot;
+echo &#34;initialize ok&#34;
 
 #启动实例
-service &quot;mysqld${port}&quot; start
+service &#34;mysqld${port}&#34; start
 
-echo &quot;service start ok&quot;
+echo &#34;service start ok&#34;
 
 #获取初始化后临时root账号
-temp_pass=$(grep 'A temporary password is generated for root@localhost:' &quot;${install_path}/log/mysql-error.log&quot; | awk '{print $13}')
+temp_pass=$(grep &#39;A temporary password is generated for root@localhost:&#39; &#34;${install_path}/log/mysql-error.log&#34; | awk &#39;{print $13}&#39;)
 
-echo &quot;rootpassword:&quot;
+echo &#34;rootpassword:&#34;
 echo $temp_pass
 
 
 #初始化管理员账号密码：
-/usr/local/mysql9/bin/mysql -hlocalhost -P&quot;${port}&quot;  --connect-expired-password  -uroot -p&quot;${temp_pass}&quot;  -S&quot;/data/mysql${port}/mysql.sock&quot; -e &quot;ALTER USER 'root'@'localhost' IDENTIFIED  BY  '${root_admin_pass}';&quot;
-/usr/local/mysql9/bin/mysql -hlocalhost -P&quot;${port}&quot; -uroot -p&quot;${root_admin_pass}&quot;  -S&quot;/data/mysql${port}/mysql.sock&quot; -e &quot;show databases&quot;
-echo   &quot;${root_admin_pass}&quot;  
+/usr/local/mysql9/bin/mysql -hlocalhost -P&#34;${port}&#34;  --connect-expired-password  -uroot -p&#34;${temp_pass}&#34;  -S&#34;/data/mysql${port}/mysql.sock&#34; -e &#34;ALTER USER &#39;root&#39;@&#39;localhost&#39; IDENTIFIED  BY  &#39;${root_admin_pass}&#39;;&#34;
+/usr/local/mysql9/bin/mysql -hlocalhost -P&#34;${port}&#34; -uroot -p&#34;${root_admin_pass}&#34;  -S&#34;/data/mysql${port}/mysql.sock&#34; -e &#34;show databases&#34;
+echo   &#34;${root_admin_pass}&#34;  
 
-/usr/local/mysql9/bin/mysql  -hlocalhost -P&quot;${port}&quot; -uroot -p&quot;${root_admin_pass}&quot;  -S&quot;/data/mysql${port}/mysql.sock&quot; -e &quot;create user 'dba'@'%' identified by '${dba_admin_pass}';grant all privileges  on *.*  to dba WITH GRANT OPTION;flush privileges;&quot;
+/usr/local/mysql9/bin/mysql  -hlocalhost -P&#34;${port}&#34; -uroot -p&#34;${root_admin_pass}&#34;  -S&#34;/data/mysql${port}/mysql.sock&#34; -e &#34;create user &#39;dba&#39;@&#39;%&#39; identified by &#39;${dba_admin_pass}&#39;;grant all privileges  on *.*  to dba WITH GRANT OPTION;flush privileges;&#34;
 
 
 #初始化授权信息(包括管理账户和复制账号授权。注意：里边包括忽略binlog语句需要每个实例执行)
 
 #输出安装完毕信息
-echo &quot;MySQL ${port} instance installed！&quot;
-
+echo &#34;MySQL ${port} instance installed！&#34;
 </code></pre><ul>
 <li>当需要安装一个4G的 3380 端口的实例时，命令如下：</li>
 </ul>
-<pre><code> sh install_ins.sh 3380 292  4 /data
+<pre tabindex="0"><code> sh install_ins.sh 3380 292  4 /data
 
 Installing mysql instance port:3380, serverid:292, innodb_buffer_pool_size:4G
 chown ok
@@ -301,7 +283,6 @@ mysql: [Warning] Using a password on the command line interface can be insecure.
 +--------------------+
 mysql: [Warning] Using a password on the command line interface can be insecure.
 MySQL 3380 instance installed！
-
 </code></pre><h2 id="方法三源码编译">方法三：源码编译</h2>
 <ul>
 <li>前面需要configure,make,make install</li>
@@ -311,7 +292,7 @@ MySQL 3380 instance installed！
 <ul>
 <li>列一下MySQL9.0用的my.cnf</li>
 </ul>
-<pre><code>client]
+<pre tabindex="0"><code>client]
 port = 3380
 socket =/data/mysql3380/mysql.sock
 default-character-set = utf8mb4
@@ -320,7 +301,7 @@ default-character-set = utf8mb4
 default-character-set = utf8mb4
 
 [mysqld]
-default-time_zone = '+8:00'
+default-time_zone = &#39;+8:00&#39;
 character_set_server = utf8mb4
 collation_server = utf8mb4_unicode_ci
 user = mysql
@@ -391,7 +372,7 @@ replica_net_timeout = 60
 relay_log_recovery=ON
 
 # Multi-threaded replication #
-#slave_parallel_type='logical_clock'                               
+#slave_parallel_type=&#39;logical_clock&#39;                               
 #slave_parallel_workers=8                                    
 #slave_preserve_commit_order=ON    
 
@@ -459,8 +440,6 @@ slow_query_log = 1
 log_timestamps  = 1                                 
 innodb_print_all_deadlocks =1                              
 log_error_verbosity=2                                        
-
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -481,9 +460,8 @@ log_error_verbosity=2
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

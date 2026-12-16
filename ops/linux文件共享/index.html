@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">Linux服务器共享目录Centos7</span></h1>
@@ -89,7 +74,7 @@
 </ul>
 <p>三台机器共享写入 /data/www/dboop/static/download目录</p>
 <h1 id="1安装nfs">1.安装nfs</h1>
-<pre><code>yum -y install nfs-utils rpcbind
+<pre tabindex="0"><code>yum -y install nfs-utils rpcbind
 # 开机启动
 systemctl enable rpcbind.service
 systemctl enable nfs-server.service
@@ -99,7 +84,7 @@ systemctl restart rpcbind.service
 systemctl restart nfs-server.service
 </code></pre><h1 id="2共享设置">2.共享设置</h1>
 <h2 id="101001-上执行">10.10.0.1 上执行</h2>
-<pre><code>mkdir /public/downloadnew
+<pre tabindex="0"><code>mkdir /public/downloadnew
 ln -s /public/downloadnew /data/www/dboop/static/download -f
 
 
@@ -109,7 +94,7 @@ vim /etc/exports
 
 exportfs -rv
 </code></pre><h2 id="1010023-上执行">10.10.0.2/3 上执行</h2>
-<pre><code>vim /etc/fstab 
+<pre tabindex="0"><code>vim /etc/fstab 
 #输入
 10.10.0.1:/public  /mnt/public       nfs    defaults 0 0
 mkdir /mnt/public
@@ -119,7 +104,6 @@ df -h
 
 
 ln -s /mnt/public/downloadnew /data/www/dboop/static/download -f
-
 </code></pre><p>到此 10.10.0.1/2/3 三台机器共同写入读取 /data/www/dboop/static/download</p>
 
     <a href="/"> >> Home</a>
@@ -141,9 +125,8 @@ ln -s /mnt/public/downloadnew /data/www/dboop/static/download -f
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

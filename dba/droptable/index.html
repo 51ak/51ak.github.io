@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL的drop/truncate Table影响分析和最佳实践</span></h1>
@@ -101,9 +86,9 @@
       <ul>
         <li><a href="#1入口函数mysql_rm_table">1.入口函数:mysql_rm_table</a></li>
         <li><a href="#2mysql_rm_table_no_locks">2.mysql_rm_table_no_locks</a></li>
-        <li><a href="#3ha_delete_table---ha_innobasedelete_table">3.ha_delete_table &ndash;&gt;ha_innobase::delete_table</a></li>
+        <li><a href="#3ha_delete_table-ha_innobasedelete_table">3.ha_delete_table &ndash;&gt;ha_innobase::delete_table</a></li>
         <li><a href="#4row_drop_table_for_mysql-一个625行的大函数">4.row_drop_table_for_mysql 一个625行的大函数</a></li>
-        <li><a href="#5buf_lru_flush_or_remove_pages--buf_lru_drop_page_hash_for_tablespace">5.buf_LRU_flush_or_remove_pages&ndash;&gt;buf_LRU_drop_page_hash_for_tablespace</a></li>
+        <li><a href="#5buf_lru_flush_or_remove_pagesbuf_lru_drop_page_hash_for_tablespace">5.buf_LRU_flush_or_remove_pages&ndash;&gt;buf_LRU_drop_page_hash_for_tablespace</a></li>
         <li><a href="#drop-table源码小结">drop table源码小结</a></li>
       </ul>
     </li>
@@ -113,7 +98,7 @@
 
   <main>
     <h2 id="0前言">0.前言</h2>
-<p>MySQL上直接Drop张大表,会有什么影响，能否直接写个 drop table ; 或者 truncate table ; 甚至是delete * from 
+<p>MySQL上直接Drop张大表,会有什么影响，能否直接写个 drop table ; 或者 truncate table ; 甚至是delete * from
 如果这张表足够大，比如1亿行记录，drop 的时间需要多久，期间我的MySQL是否能正常访问？</p>
 <p>首先明确一点，现在讨论的是要删掉的大表一定是没人访问的表，否则如果这张表仍然还有被高频的访问，你敢直接删那基本上就是茅坑里点灯，找死！
 如果MySQL版本是5.5.23以下，直接DROP一张大表，也是守着茅坑睡觉，离死不远。
@@ -162,145 +147,145 @@
 <li>innodb参数:innodb_buffer_pool_instances=1</li>
 </ul>
 <table>
-<thead>
-<tr>
-<th>表文件大小</th>
-<th style="text-align:center">创建硬链ln</th>
-<th style="text-align:center">BufferPool大小</th>
-<th style="text-align:center">BufferPool繁忙</th>
-<th style="text-align:center">影响其他表的访问</th>
-<th style="text-align:right">执行drop table用时(秒)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>240G</td>
-<td style="text-align:center">否</td>
-<td style="text-align:center">64G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">27.52</td>
-</tr>
-<tr>
-<td>240G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">64G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">18.56</td>
-</tr>
-<tr>
-<td>240G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">64G</td>
-<td style="text-align:center">否</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">5.03</td>
-</tr>
-<tr>
-<td>100G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">64G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">12.93</td>
-</tr>
-<tr>
-<td>100G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">4G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">15.71</td>
-</tr>
-<tr>
-<td>100G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">4G</td>
-<td style="text-align:center">否</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">3.08</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>表文件大小</th>
+					<th style="text-align: center">创建硬链ln</th>
+					<th style="text-align: center">BufferPool大小</th>
+					<th style="text-align: center">BufferPool繁忙</th>
+					<th style="text-align: center">影响其他表的访问</th>
+					<th style="text-align: right">执行drop table用时(秒)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>240G</td>
+					<td style="text-align: center">否</td>
+					<td style="text-align: center">64G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">27.52</td>
+			</tr>
+			<tr>
+					<td>240G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">64G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">18.56</td>
+			</tr>
+			<tr>
+					<td>240G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">64G</td>
+					<td style="text-align: center">否</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">5.03</td>
+			</tr>
+			<tr>
+					<td>100G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">64G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">12.93</td>
+			</tr>
+			<tr>
+					<td>100G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">4G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">15.71</td>
+			</tr>
+			<tr>
+					<td>100G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">4G</td>
+					<td style="text-align: center">否</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">3.08</td>
+			</tr>
+	</tbody>
 </table>
 <p><em>作为对比我们再DROP一张不是那么大的表</em></p>
 <table>
-<thead>
-<tr>
-<th>表文件大小</th>
-<th style="text-align:center">创建硬链ln</th>
-<th style="text-align:center">BufferPool大小</th>
-<th style="text-align:center">BufferPool繁忙</th>
-<th style="text-align:center">影响其他表的访问</th>
-<th style="text-align:right">执行drop table用时(秒)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2.5G</td>
-<td style="text-align:center">否</td>
-<td style="text-align:center">64G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">2.38</td>
-</tr>
-<tr>
-<td>2.5G</td>
-<td style="text-align:center">否</td>
-<td style="text-align:center">64G</td>
-<td style="text-align:center">否</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">0.92</td>
-</tr>
-<tr>
-<td>2.5G</td>
-<td style="text-align:center">否</td>
-<td style="text-align:center">4G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">0.11</td>
-</tr>
-<tr>
-<td>2.5G</td>
-<td style="text-align:center">否</td>
-<td style="text-align:center">4G</td>
-<td style="text-align:center">否</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">0.15</td>
-</tr>
-<tr>
-<td>2.5G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">64G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">2.11</td>
-</tr>
-<tr>
-<td>2.5G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">64G</td>
-<td style="text-align:center">否</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">0.56</td>
-</tr>
-<tr>
-<td>2.5G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">4G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">0.16</td>
-</tr>
-<tr>
-<td>2.5G</td>
-<td style="text-align:center">是</td>
-<td style="text-align:center">4G</td>
-<td style="text-align:center">否</td>
-<td style="text-align:center">无明显影响</td>
-<td style="text-align:right">0.11</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>表文件大小</th>
+					<th style="text-align: center">创建硬链ln</th>
+					<th style="text-align: center">BufferPool大小</th>
+					<th style="text-align: center">BufferPool繁忙</th>
+					<th style="text-align: center">影响其他表的访问</th>
+					<th style="text-align: right">执行drop table用时(秒)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2.5G</td>
+					<td style="text-align: center">否</td>
+					<td style="text-align: center">64G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">2.38</td>
+			</tr>
+			<tr>
+					<td>2.5G</td>
+					<td style="text-align: center">否</td>
+					<td style="text-align: center">64G</td>
+					<td style="text-align: center">否</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">0.92</td>
+			</tr>
+			<tr>
+					<td>2.5G</td>
+					<td style="text-align: center">否</td>
+					<td style="text-align: center">4G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">0.11</td>
+			</tr>
+			<tr>
+					<td>2.5G</td>
+					<td style="text-align: center">否</td>
+					<td style="text-align: center">4G</td>
+					<td style="text-align: center">否</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">0.15</td>
+			</tr>
+			<tr>
+					<td>2.5G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">64G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">2.11</td>
+			</tr>
+			<tr>
+					<td>2.5G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">64G</td>
+					<td style="text-align: center">否</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">0.56</td>
+			</tr>
+			<tr>
+					<td>2.5G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">4G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">0.16</td>
+			</tr>
+			<tr>
+					<td>2.5G</td>
+					<td style="text-align: center">是</td>
+					<td style="text-align: center">4G</td>
+					<td style="text-align: center">否</td>
+					<td style="text-align: center">无明显影响</td>
+					<td style="text-align: right">0.11</td>
+			</tr>
+	</tbody>
 </table>
 <p>不管是大表的DROP还是小表的DROP，我们不难总结出来以下规律</p>
 <ul>
@@ -354,26 +339,26 @@
 这是一开始的bufferpool状态,我们刚建了一张同结构的dbatest_new的空表，同时执行了,<code>select count(*) from dbatest</code></li>
 </ul>
 <table>
-<thead>
-<tr>
-<th>信息项</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>dbatest表</td>
-<td>占用700M内存，且全在LRU列表的冷区(为什么全在冷区，这里你是不是就体会到了MySQL采用变种LRU算法的良苦用心了?)</td>
-</tr>
-<tr>
-<td>sbtest1-8</td>
-<td>这8张表的访问占了剩下的内存空间大约3.2G,且在持续变化和抢占内存</td>
-</tr>
-<tr>
-<td>busy页</td>
-<td>bufferpool中的页状态，要么就是存了数据，要么就是空闲，还有一种是正在操作的页，我们标记为busy,这些页可能是正在从磁盘中读到BufferPool中，也可能是正在从BufferPool的冷热区做交换。也可能是过期被踢出.因为我们整个测试过程中都在用SYSbench在压这个实例，这个实例是个比较<strong>繁忙</strong>的实例。一直能看到Busy的PAGE.</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>信息项</th>
+					<th>内容</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>dbatest表</td>
+					<td>占用700M内存，且全在LRU列表的冷区(为什么全在冷区，这里你是不是就体会到了MySQL采用变种LRU算法的良苦用心了?)</td>
+			</tr>
+			<tr>
+					<td>sbtest1-8</td>
+					<td>这8张表的访问占了剩下的内存空间大约3.2G,且在持续变化和抢占内存</td>
+			</tr>
+			<tr>
+					<td>busy页</td>
+					<td>bufferpool中的页状态，要么就是存了数据，要么就是空闲，还有一种是正在操作的页，我们标记为busy,这些页可能是正在从磁盘中读到BufferPool中，也可能是正在从BufferPool的冷热区做交换。也可能是过期被踢出.因为我们整个测试过程中都在用SYSbench在压这个实例，这个实例是个比较<strong>繁忙</strong>的实例。一直能看到Busy的PAGE.</td>
+			</tr>
+	</tbody>
 </table>
 <p><img src="https://www.dboop.com/img/droptable/droptable_test1.png" alt="图片alt" title="droptable_test"></p>
 <ul>
@@ -381,22 +366,22 @@
 执行SQL,<code>alter table dbatest rename to dbatest_old;alter table dbatest_new rename to dbatest;</code> ,可能你会问了，这个测试不是要DROP 表吗，为啥要多此一步，别慌,只是顺带着说明一件事，你先记住我们DROP表前，做了一个RENAME的操作即可</li>
 </ul>
 <table>
-<thead>
-<tr>
-<th>信息项</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>执行用时</td>
-<td>0.00s，很快就执行完了</td>
-</tr>
-<tr>
-<td>BufferPool变化</td>
-<td>原先dbatest的空间自动变成了dbatest_old的，事实上BufferPool中存的是一个叫spaceid的INT型字段，并没有存表名，所以这一步并没有改变bufferpool也没有修改LRU</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>信息项</th>
+					<th>内容</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>执行用时</td>
+					<td>0.00s，很快就执行完了</td>
+			</tr>
+			<tr>
+					<td>BufferPool变化</td>
+					<td>原先dbatest的空间自动变成了dbatest_old的，事实上BufferPool中存的是一个叫spaceid的INT型字段，并没有存表名，所以这一步并没有改变bufferpool也没有修改LRU</td>
+			</tr>
+	</tbody>
 </table>
 <p><img src="https://www.dboop.com/img/droptable/droptable_test2.png" alt="图片alt" title="droptable_test"></p>
 <ul>
@@ -404,22 +389,22 @@
 执行SQL,<code>drop table dbatest_old;</code></li>
 </ul>
 <table>
-<thead>
-<tr>
-<th>信息项</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>执行用时</td>
-<td>15.80s，不是很快，但是执行期间整个sysbench没有异常，QPS/TPS保持相对稳定，没有明显的性能变差</td>
-</tr>
-<tr>
-<td>BufferPool变化</td>
-<td>bufferpool总量变化不大，但是原dbatest_old表占用的空间会显示为找不到表（事实上是spaceid找不到对应的表名)，这部分空间不会立即释放，也不能立即被其他正在运行的其他sbtest表占用，会持续很长一段时间，大约10几分钟后，才慢慢的被挤占完。想起一句话，老兵不死，只会慢慢调零。</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>信息项</th>
+					<th>内容</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>执行用时</td>
+					<td>15.80s，不是很快，但是执行期间整个sysbench没有异常，QPS/TPS保持相对稳定，没有明显的性能变差</td>
+			</tr>
+			<tr>
+					<td>BufferPool变化</td>
+					<td>bufferpool总量变化不大，但是原dbatest_old表占用的空间会显示为找不到表（事实上是spaceid找不到对应的表名)，这部分空间不会立即释放，也不能立即被其他正在运行的其他sbtest表占用，会持续很长一段时间，大约10几分钟后，才慢慢的被挤占完。想起一句话，老兵不死，只会慢慢调零。</td>
+			</tr>
+	</tbody>
 </table>
 <p><img src="https://www.dboop.com/img/droptable/droptable_test3.png" alt="图片alt" title="droptable_test"></p>
 <h3 id="第二个测试的小结">第二个测试的小结</h3>
@@ -440,19 +425,19 @@
 <p>5.5.23版本之后，采用drop方式</p>
 <p>8.0版本之后，采用truncate方式</p>
 <h2 id="pt-online-schema-change-在改表以后的删表是否有风险">pt-online-schema-change 在改表以后的删表是否有风险</h2>
-<pre><code>  41 Query	INSERT LOW_PRIORITY IGNORE INTO `tfm`.`__dbatest_new` (`id`, `k`, `c`, `pad`, `testid`) SELECT `id`, `k`, `c`, `pad`, `testid` FROM `tfm`.`dbatest` FORCE INDEX(`PRIMARY`) WHERE ((`id` &gt;= '9999187')) AND ((`id` &lt;= '10000000')) LOCK IN SHARE MODE /*pt-online-schema-change 26396 copy nibble*/
+<pre tabindex="0"><code>  41 Query	INSERT LOW_PRIORITY IGNORE INTO `tfm`.`__dbatest_new` (`id`, `k`, `c`, `pad`, `testid`) SELECT `id`, `k`, `c`, `pad`, `testid` FROM `tfm`.`dbatest` FORCE INDEX(`PRIMARY`) WHERE ((`id` &gt;= &#39;9999187&#39;)) AND ((`id` &lt;= &#39;10000000&#39;)) LOCK IN SHARE MODE /*pt-online-schema-change 26396 copy nibble*/
   41 Query	SHOW WARNINGS
-  41 Query	SHOW GLOBAL STATUS LIKE 'Threads_running'
-  41 Query	SHOW VARIABLES LIKE 'version%'
+  41 Query	SHOW GLOBAL STATUS LIKE &#39;Threads_running&#39;
+  41 Query	SHOW VARIABLES LIKE &#39;version%&#39;
   41 Query	SHOW ENGINES
-  41 Query	SHOW VARIABLES LIKE 'innodb_version'
+  41 Query	SHOW VARIABLES LIKE &#39;innodb_version&#39;
   41 Query	ANALYZE TABLE `tfm`.`__dbatest_new` /* pt-online-schema-change */
   41 Query	RENAME TABLE `tfm`.`dbatest` TO `tfm`.`_dbatest_old`, `tfm`.`__dbatest_new` TO `tfm`.`dbatest`
   41 Query	DROP TABLE IF EXISTS `tfm`.`_dbatest_old`
   41 Query	DROP TRIGGER IF EXISTS `tfm`.`pt_osc_tfm_dbatest_del`
   41 Query	DROP TRIGGER IF EXISTS `tfm`.`pt_osc_tfm_dbatest_upd`
   41 Query	DROP TRIGGER IF EXISTS `tfm`.`pt_osc_tfm_dbatest_ins`
-  41 Query	SHOW TABLES FROM `tfm` LIKE '\_\_dbatest\_new'
+  41 Query	SHOW TABLES FROM `tfm` LIKE &#39;\_\_dbatest\_new&#39;
   42 Quit	
   41 Quit	
 </code></pre><h2 id="源码解读">源码解读</h2>
@@ -464,7 +449,7 @@
 <li>&mdash;&mdash;&ndash;&gt;</li>
 </ul>
 <h3 id="1入口函数mysql_rm_table">1.入口函数:mysql_rm_table</h3>
-<pre><code>bool mysql_rm_table(THD *thd,TABLE_LIST *tables, my_bool if_exists,
+<pre tabindex="0"><code>bool mysql_rm_table(THD *thd,TABLE_LIST *tables, my_bool if_exists,
                     my_bool drop_temporary)
 {
  //变量定义
@@ -480,7 +465,7 @@
 }
 </code></pre><p>我们继续跟到下一个</p>
 <h3 id="2mysql_rm_table_no_locks">2.mysql_rm_table_no_locks</h3>
-<pre><code>int mysql_rm_table_no_locks(THD *thd, TABLE_LIST *tables, bool if_exists, bool drop_temporary, bool drop_view, bool dont_log_query)
+<pre tabindex="0"><code>int mysql_rm_table_no_locks(THD *thd, TABLE_LIST *tables, bool if_exists, bool drop_temporary, bool drop_view, bool dont_log_query)
 {
   
   //定义了一堆的变量。。
@@ -512,7 +497,7 @@
       if (frm_db_type == DB_TYPE_UNKNOWN)
       {
         dd_frm_type(thd, path, &amp;frm_db_type);
-        DBUG_PRINT(&quot;info&quot;, (&quot;frm_db_type %d from %s&quot;, frm_db_type, path));
+        DBUG_PRINT(&#34;info&#34;, (&#34;frm_db_type %d from %s&#34;, frm_db_type, path));
       }
       table_type= ha_resolve_by_legacy_type(thd, frm_db_type);
       if (frm_db_type != DB_TYPE_UNKNOWN &amp;&amp; !table_type)
@@ -523,16 +508,16 @@
         goto err;
       }
       // Remove extension for delete
-      *(end= path + path_length - reg_ext_length)= '\0';
-      DBUG_PRINT(&quot;info&quot;, (&quot;deleting table of type %d&quot;,
+      *(end= path + path_length - reg_ext_length)= &#39;\0&#39;;
+      DBUG_PRINT(&#34;info&#34;, (&#34;deleting table of type %d&#34;,
                           (table_type ? table_type-&gt;db_type : 0)));
       error= ha_delete_table(thd, table_type, path, db, table-&gt;table_name,
                              !dont_log_query);
 
       //下面的一堆错误处理，我们也不用管了，继续跟到 ha_delete_table
 }
-</code></pre><h3 id="3ha_delete_table---ha_innobasedelete_table">3.ha_delete_table &ndash;&gt;ha_innobase::delete_table</h3>
-<pre><code>int ha_innobase::delete_table(
+</code></pre><h3 id="3ha_delete_table-ha_innobasedelete_table">3.ha_delete_table &ndash;&gt;ha_innobase::delete_table</h3>
+<pre tabindex="0"><code>int ha_innobase::delete_table(
 /*======================*/
 	const char*	name)	/*!&lt; in: table name */
 {
@@ -543,7 +528,7 @@
 	ulint	name_len = strlen(name);
 	ut_a(name_len &lt; 1000);
 	/* Either the transaction is already flagged as a locking transaction
-	or it hasn't been started yet. */
+	or it hasn&#39;t been started yet. */
 	ut_a(!trx_is_started(trx) || trx-&gt;will_lock &gt; 0);
 
 	/* We are doing a DDL operation. */
@@ -575,7 +560,7 @@
 <li>row_mysql_unlock_data_dictionary <em>释放锁</em>
 简化以后的代码如下：</li>
 </ol>
-<pre><code class="language-row_drop_table_for_mysql(" data-lang="row_drop_table_for_mysql(">{
+<pre tabindex="0"><code class="language-row_drop_table_for_mysql(" data-lang="row_drop_table_for_mysql(">{
  
  //1.
       row_mysql_lock_data_dictionary(trx); 
@@ -596,19 +581,19 @@
     row_add_table_to_background_drop_list(table-&gt;name.m_name);
   
 //4.  
-    sql = &quot;PROCEDURE DROP_TABLE_PROC () IS\n&quot;
-      &quot;sys_foreign_id CHAR;\n&quot;
-      &quot;table_id CHAR;\n&quot;
-      &quot;index_id CHAR;\n&quot;
-      &quot;foreign_id CHAR;\n&quot;
-      &quot;space_id INT;\n&quot;
-      &quot;found INT;\n&quot;;
+    sql = &#34;PROCEDURE DROP_TABLE_PROC () IS\n&#34;
+      &#34;sys_foreign_id CHAR;\n&#34;
+      &#34;table_id CHAR;\n&#34;
+      &#34;index_id CHAR;\n&#34;
+      &#34;foreign_id CHAR;\n&#34;
+      &#34;space_id INT;\n&#34;
+      &#34;found INT;\n&#34;;
    //。。。这里省了很多SQL拼接语句
 
-    sql +=  &quot;DELETE FROM SYS_VIRTUAL\n&quot;
-      &quot;WHERE TABLE_ID = table_id;\n&quot;;
+    sql +=  &#34;DELETE FROM SYS_VIRTUAL\n&#34;
+      &#34;WHERE TABLE_ID = table_id;\n&#34;;
 
-    sql += &quot;END;\n&quot;;
+    sql += &#34;END;\n&#34;;
 
     err = que_eval_sql(info, sql.c_str(), FALSE, trx);
  
@@ -635,8 +620,7 @@ funct_exit:
   row_mysql_unlock_data_dictionary(trx);
 
 }
-
-</code></pre><h3 id="5buf_lru_flush_or_remove_pages--buf_lru_drop_page_hash_for_tablespace">5.buf_LRU_flush_or_remove_pages&ndash;&gt;buf_LRU_drop_page_hash_for_tablespace</h3>
+</code></pre><h3 id="5buf_lru_flush_or_remove_pagesbuf_lru_drop_page_hash_for_tablespace">5.buf_LRU_flush_or_remove_pages&ndash;&gt;buf_LRU_drop_page_hash_for_tablespace</h3>
 <p>我们把上一步提到的buf_LRU_flush_or_remove_pages单独拿出来说
 它加了几层判断 ，真实调用的是buf_LRU_drop_page_hash_for_tablespace</p>
 <p>在这里我们要首重注意的是：
@@ -652,7 +636,7 @@ buf_pool_mutex_exit() 批量释放一些上页的1000个循环中收集到的ahi
 我们要批量释放的是AHI自适应哈希这部分缓存，真正的LRU和bufferpool依然不会清理，那部分空间释放的太慢了，需要在以后让它自己过期了由master进程清理
 这里就是我们说的lazy drop逻辑
 以及我们要注意到AHI在早期版本中所有进程共用一把锁，在这里也容易产生冲突，直到5.7.8版本</p>
-<pre><code> /* 
+<pre tabindex="0"><code> /* 
  Store the page number so that we can drop the hash
     index in a batch later. */
     page_arr[num_entries] = bpage-&gt;id.page_no();
@@ -717,9 +701,8 @@ done</p>
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

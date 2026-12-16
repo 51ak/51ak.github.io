@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">图数据库nebula源码编译安装</span></h1>
@@ -94,56 +79,56 @@
 <p>当前机器环境centos7</p>
 <h3 id="硬件要求">硬件要求</h3>
 <table>
-<thead>
-<tr>
-<th style="text-align:left">类型</th>
-<th style="text-align:left">要求</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">CPU</td>
-<td style="text-align:left">架构	x86_64</td>
-</tr>
-<tr>
-<td style="text-align:left">内存</td>
-<td style="text-align:left">4 GB</td>
-</tr>
-<tr>
-<td style="text-align:left">硬盘</td>
-<td style="text-align:left">10 GB，SSD</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th style="text-align: left">类型</th>
+					<th style="text-align: left">要求</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">CPU</td>
+					<td style="text-align: left">架构	x86_64</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">内存</td>
+					<td style="text-align: left">4 GB</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">硬盘</td>
+					<td style="text-align: left">10 GB，SSD</td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="环境依赖针对centos7">环境依赖（针对centos7)</h2>
 <table>
-<thead>
-<tr>
-<th style="text-align:left">软件名称</th>
-<th style="text-align:left">版本</th>
-<th style="text-align:left">备注</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">glibc</td>
-<td style="text-align:left">2.17 及以上</td>
-<td style="text-align:left">执行命令ldd &ndash;version检查版本。</td>
-</tr>
-<tr>
-<td style="text-align:left">g++</td>
-<td style="text-align:left">8.5.0 及以上</td>
-<td style="text-align:left">执行命令g++ -v检查版本。</td>
-</tr>
-<tr>
-<td style="text-align:left">cmake</td>
-<td style="text-align:left">3.14.0 及以上</td>
-<td style="text-align:left">执行命令cmake &ndash;version检查版本。</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th style="text-align: left">软件名称</th>
+					<th style="text-align: left">版本</th>
+					<th style="text-align: left">备注</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">glibc</td>
+					<td style="text-align: left">2.17 及以上</td>
+					<td style="text-align: left">执行命令ldd &ndash;version检查版本。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">g++</td>
+					<td style="text-align: left">8.5.0 及以上</td>
+					<td style="text-align: left">执行命令g++ -v检查版本。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">cmake</td>
+					<td style="text-align: left">3.14.0 及以上</td>
+					<td style="text-align: left">执行命令cmake &ndash;version检查版本。</td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="yum安装准备">yum安装准备</h2>
-<pre><code>cd /etc/yum.repos.d/
+<pre tabindex="0"><code>cd /etc/yum.repos.d/
 mv CentOS-Base.repo CentOS-Base.repo.back
 wget -O CentOS-Base.repo http://mirrors.aliyun.com/repo/Centos-7.repo
 yum clean all
@@ -166,7 +151,7 @@ yum install -y make \
                  redhat-lsb-core \
                  bzip2
 </code></pre><h2 id="gcc-升级">gcc++ 升级</h2>
-<pre><code> g++ --version
+<pre tabindex="0"><code> g++ --version
 
 wget http://mirror.centos.org/centos/7/extras/x86_64/Packages/centos-release-scl-rh-2-3.el7.centos.noarch.rpm
 wget http://mirror.centos.org/centos/7/extras/x86_64/Packages/centos-release-scl-2-3.el7.centos.noarch.rpm
@@ -174,7 +159,7 @@ rpm -ivh centos-*.rpm
 yum install devtoolset-9-gcc-c++
 source /opt/rh/devtoolset-9/enable
 </code></pre><h2 id="cmake升级">cmake升级</h2>
-<pre><code>cmake --version
+<pre tabindex="0"><code>cmake --version
 wget https://cmake.org/files/v3.17/cmake-3.17.0.tar.gz
 tar -zxvf cmake-3.17.0.tar.gz
 cd cmake-3.17.0
@@ -187,22 +172,21 @@ make install
 <ul>
 <li>
 <p>如果发现  Bzip2 doesn&rsquo;t exist 报错</p>
-<pre><code>CMake Error at cmake/FindBzip2.cmake:31 (message):
-  Bzip2 doesn't exist
+<pre tabindex="0"><code>CMake Error at cmake/FindBzip2.cmake:31 (message):
+  Bzip2 doesn&#39;t exist
 Call Stack (most recent call first):
   cmake/nebula/ThirdPartyConfig.cmake:94 (find_package)
 </code></pre><ul>
 <li>检查bzip2是否安装</li>
 <li>如果已安装，注掉ThirdPartyConfig.cmake的第94行</li>
 </ul>
-<pre><code></code></pre></li>
+<pre tabindex="0"><code></code></pre></li>
 </ul>
 <p>vim ../cmake/nebula/ThirdPartyConfig.cmake
 94 # find_package(Bzip2 REQUIRED)</p>
-<pre><code>
-</code></pre><p>make -j4</p>
+<pre tabindex="0"><code></code></pre><p>make -j4</p>
 <p>make install</p>
-<pre><code></code></pre>
+<pre tabindex="0"><code></code></pre>
     <a href="/"> >> Home</a>
   </main>
 
@@ -222,9 +206,8 @@ Call Stack (most recent call first):
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL binlog 问答</span></h1>
@@ -149,17 +134,17 @@
 <p>而当 sync_binlog 设置为 1 的时候，是最安全但是性能损耗最大的设置。因为当设置为 1 的时候，即使主机发生异常重启，最多丢失一个事务的 binlog，而已经持久化到磁盘的数据就不会有影响，不过就是对写入性能影响太大。</p>
 <p>如果能容少量事务的 binlog 日志丢失的风险，为了提高写入的性能，一般会 sync_binlog 设置为 100~1000 中的某个数值</p>
 <h2 id="常用的binlog操作命令有哪些">常用的Binlog操作命令有哪些?</h2>
-<pre><code># 是否启用binlog日志
-show variables like 'log_bin';
+<pre tabindex="0"><code># 是否启用binlog日志
+show variables like &#39;log_bin&#39;;
 
 # 查看详细的日志配置信息
-show global variables like '%log%';
+show global variables like &#39;%log%&#39;;
 
 # mysql数据存储目录
-show variables like '%dir%';
+show variables like &#39;%dir%&#39;;
 
 # 查看binlog的目录
-show global variables like &quot;%log_bin%&quot;;
+show global variables like &#34;%log_bin%&#34;;
 
 # 查看当前服务器使用的biglog文件及大小
 show binary logs;
@@ -171,17 +156,17 @@ show master status;
 
 
 # 事件查询命令
-# IN 'log_name' ：指定要查询的binlog文件名(不指定就是第一个binlog文件)
+# IN &#39;log_name&#39; ：指定要查询的binlog文件名(不指定就是第一个binlog文件)
 # FROM pos ：指定从哪个pos起始点开始查起(不指定就是从整个文件首个pos点开始算)
 # LIMIT [offset,] ：偏移量(不指定就是0)
 # row_count ：查询总条数(不指定就是所有行)
-show binlog events [IN 'log_name'] [FROM pos] [LIMIT [offset,] row_count];
+show binlog events [IN &#39;log_name&#39;] [FROM pos] [LIMIT [offset,] row_count];
 
 # 查看 binlog 内容
 show binlog events;
 
 # 查看具体一个binlog文件的内容 （in 后面为binlog的文件名）
-show binlog events in 'master.000001';
+show binlog events in &#39;master.000001&#39;;
 
 # 设置binlog文件保存事件，过期删除，单位天
 set global expire_log_days=3; 
@@ -193,11 +178,10 @@ reset master;
 reset slave;
 
 # 删除指定日期前的日志索引中binlog日志文件
-purge master logs before '2020-03-09 12:00:00';
+purge master logs before &#39;2020-03-09 12:00:00&#39;;
 
 # 删除指定日志文件
-purge master logs to 'master.0000031';
-
+purge master logs to &#39;master.0000031&#39;;
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -218,9 +202,8 @@ purge master logs to 'master.0000031';
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

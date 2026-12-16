@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">自动化流程:数据找回(一:MySQL数据闪回)</span></h1>
@@ -111,28 +96,28 @@
 </ul>
 <p>两个方法,都需要DBA参与</p>
 <table>
-<thead>
-<tr>
-<th>方法</th>
-<th>依赖文件</th>
-<th>可恢复范围</th>
-<th>操作用时</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>方法一</td>
-<td>全备</td>
-<td>1个月内</td>
-<td>1-5小时</td>
-</tr>
-<tr>
-<td>方法二</td>
-<td>日志</td>
-<td>7天</td>
-<td>0.5小时</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>方法</th>
+					<th>依赖文件</th>
+					<th>可恢复范围</th>
+					<th>操作用时</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>方法一</td>
+					<td>全备</td>
+					<td>1个月内</td>
+					<td>1-5小时</td>
+			</tr>
+			<tr>
+					<td>方法二</td>
+					<td>日志</td>
+					<td>7天</td>
+					<td>0.5小时</td>
+			</tr>
+	</tbody>
 </table>
 <p>其中方法2,需要DBA找到并登录目标服务器,解析数据库日志,其中有研发和DBA的沟通时间,手动处理时间,我们可以通过自动化流程,让研发人员自助填写需求,在dba审批通过后系统自动执行.</p>
 <h3 id="自动化流程的作用">自动化流程的作用</h3>
@@ -163,75 +148,75 @@
 <p><img src="/img/2022auto/48403.png" alt="两步审批"></p>
 <h2 id="代码实现">代码实现</h2>
 <h3 id="step1表单代码">step1:表单代码</h3>
-<pre><code>&lt;step id=&quot;1&quot; name=&quot;数据找回&quot; displaytype=&quot;input&quot;&gt;
+<pre tabindex="0"><code>&lt;step id=&#34;1&#34; name=&#34;数据找回&#34; displaytype=&#34;input&#34;&gt;
     &lt;form&gt;     
-      &lt;input name=&quot;dbid&quot; title=&quot;选择数据库&quot; inputtype=&quot;select_group&quot; desc=&quot;&quot; defaultvalue=&quot;&quot;  &gt;
+      &lt;input name=&#34;dbid&#34; title=&#34;选择数据库&#34; inputtype=&#34;select_group&#34; desc=&#34;&#34; defaultvalue=&#34;&#34;  &gt;
         &lt;style&gt;
           &lt;div-class&gt;span24&lt;/div-class&gt;&lt;input-class&gt;input-normal,input-small,input-normal,input-normal&lt;/input-class&gt; 
              &lt;connstr&gt;link:db_monitor&lt;/connstr&gt;
             &lt;sqlstr&gt;
               select b.dbid,
-              a.linktype as '库类型',
+              a.linktype as &#39;库类型&#39;,
               case a.appuse 
-              when 9 then '线上'
-              when 4 then '验证'
-              when 3 then '测试'
-              when 1 then '开发'
-              end as  '环境',
-              concat(a.linkname,'(',a.on_group,')') as '实例',
-              b.dbname as '库名' 
+              when 9 then &#39;线上&#39;
+              when 4 then &#39;验证&#39;
+              when 3 then &#39;测试&#39;
+              when 1 then &#39;开发&#39;
+              end as  &#39;环境&#39;,
+              concat(a.linkname,&#39;(&#39;,a.on_group,&#39;)&#39;) as &#39;实例&#39;,
+              b.dbname as &#39;库名&#39; 
               from linkset a join linkdb b on a.linkname=b.linkname 
-              where a.linktype in ('mysql','oracle')
+              where a.linktype in (&#39;mysql&#39;,&#39;oracle&#39;)
               order by a.linktype,a.appuse desc
           &lt;/sqlstr&gt;
     
         &lt;/style&gt;
       &lt;/input&gt; 
 
-          &lt;input name=&quot;tables&quot; title=&quot;表名&quot; inputtype=&quot;input&quot; defaultvalue=&quot;*&quot; desc=&quot;可为空,默认所有表的数据&quot;&gt;
+          &lt;input name=&#34;tables&#34; title=&#34;表名&#34; inputtype=&#34;input&#34; defaultvalue=&#34;*&#34; desc=&#34;可为空,默认所有表的数据&#34;&gt;
        &lt;style&gt;
            &lt;div-class&gt;span12&lt;/div-class&gt;&lt;input-class&gt;input-normal&lt;/input-class&gt;
          &lt;/style&gt;
       &lt;/input&gt;
  
-        &lt;input name=&quot;sqlmode&quot; title=&quot;解析目的&quot; inputtype=&quot;select&quot; desc=&quot;&quot; defaultvalue=&quot;redo&quot;&gt;
+        &lt;input name=&#34;sqlmode&#34; title=&#34;解析目的&#34; inputtype=&#34;select&#34; desc=&#34;&#34; defaultvalue=&#34;redo&#34;&gt;
        &lt;style&gt;
            &lt;div-class&gt;span12&lt;/div-class&gt;&lt;input-class&gt;input-normal&lt;/input-class&gt;
-        &lt;items text=&quot;查看SQL(redo)&quot; value=&quot;redo&quot; /&gt;
-        &lt;items text=&quot;回滚SQL(undo)&quot; value=&quot;undo&quot; /&gt;  
+        &lt;items text=&#34;查看SQL(redo)&#34; value=&#34;redo&#34; /&gt;
+        &lt;items text=&#34;回滚SQL(undo)&#34; value=&#34;undo&#34; /&gt;  
          &lt;/style&gt;
  &lt;/input&gt;
 
 
-      &lt;input name=&quot;keywords&quot; title=&quot;SQL关键字&quot; inputtype=&quot;input&quot; defaultvalue=&quot;&quot; desc=&quot;可为空,指定SQL中必须出现的关键字&quot;&gt;
+      &lt;input name=&#34;keywords&#34; title=&#34;SQL关键字&#34; inputtype=&#34;input&#34; defaultvalue=&#34;&#34; desc=&#34;可为空,指定SQL中必须出现的关键字&#34;&gt;
        &lt;style&gt;
            &lt;div-class&gt;span12&lt;/div-class&gt;&lt;input-class&gt;input-normal&lt;/input-class&gt;
          &lt;/style&gt;
       &lt;/input&gt;
  
       
- &lt;input name=&quot;starttime&quot; title=&quot;StartTime&quot; inputtype=&quot;datetime&quot; desc=&quot;日志解析开始时间&quot;&gt;
+ &lt;input name=&#34;starttime&#34; title=&#34;StartTime&#34; inputtype=&#34;datetime&#34; desc=&#34;日志解析开始时间&#34;&gt;
        &lt;style&gt;
            &lt;div-class&gt;span12&lt;/div-class&gt;&lt;input-class&gt;input-normal&lt;/input-class&gt;
          &lt;/style&gt;
  &lt;/input&gt;
       
- &lt;input name=&quot;stoptime&quot; title=&quot;StopTime&quot; inputtype=&quot;datetime&quot; desc=&quot;日志解析结束时间&quot;&gt;
+ &lt;input name=&#34;stoptime&#34; title=&#34;StopTime&#34; inputtype=&#34;datetime&#34; desc=&#34;日志解析结束时间&#34;&gt;
        &lt;style&gt;
            &lt;div-class&gt;span12&lt;/div-class&gt;&lt;input-class&gt;input-normal&lt;/input-class&gt;
          &lt;/style&gt;
  &lt;/input&gt;
 
      
-  &lt;input  inputtype=&quot;lable&quot;  title=&quot;提示&quot; value=&quot;用于误操作的历史数据找回,支持最远7天的历史数据找回,请尽量缩小精确时间范围段,避免长时间扫描日志造成资源占用任务失败&quot; /&gt;
+  &lt;input  inputtype=&#34;lable&#34;  title=&#34;提示&#34; value=&#34;用于误操作的历史数据找回,支持最远7天的历史数据找回,请尽量缩小精确时间范围段,避免长时间扫描日志造成资源占用任务失败&#34; /&gt;
       
 
-     &lt;btn id=&quot;tnok&quot;  title=&quot;提交解析申请&quot;  btnclass=&quot;button-warning&quot;   action=&quot;onclick_action&quot; btntype = &quot;button&quot;&gt;   
-       &lt;action  result=&quot;applyid&quot;  type=&quot;form_save&quot;&gt;
+     &lt;btn id=&#34;tnok&#34;  title=&#34;提交解析申请&#34;  btnclass=&#34;button-warning&#34;   action=&#34;onclick_action&#34; btntype = &#34;button&#34;&gt;   
+       &lt;action  result=&#34;applyid&#34;  type=&#34;form_save&#34;&gt;
        &lt;/action&gt;
 
  
-     &lt;action type=&quot;dingding&quot;&gt;
+     &lt;action type=&#34;dingding&#34;&gt;
       &lt;touser&gt;{step2owner}&lt;/touser&gt;
       &lt;msgtype&gt;markdown&lt;/msgtype&gt;
       &lt;content&gt;
@@ -250,25 +235,25 @@
   &lt;/form&gt;
 &lt;/step&gt;
 </code></pre><h3 id="step2负责人审批">step2:负责人审批</h3>
-<pre><code>
-&lt;step id=&quot;2&quot; name=&quot;负责人审核&quot; displaytype=&quot;input&quot;&gt;
+<pre tabindex="0"><code>
+&lt;step id=&#34;2&#34; name=&#34;负责人审核&#34; displaytype=&#34;input&#34;&gt;
     &lt;form&gt;     
-&lt;input inputtype=&quot;lable&quot; title=&quot;流程编号&quot; value=&quot;{applyid}&quot; /&gt; 
-&lt;input inputtype=&quot;lable&quot; title=&quot;环境&quot; value=&quot;{linktype},{appuse_display}&quot; /&gt; 
-&lt;input inputtype=&quot;lable&quot; title=&quot;集群&quot; value=&quot;{linkname_display}:{connstr_display}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;库名&quot; value=&quot;{dbname}(dbid:{dbid})&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;表名&quot; value=&quot;{tables}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;解析方式&quot; value=&quot;{sqlmode}&quot; /&gt; 
-&lt;input inputtype=&quot;lable&quot; title=&quot;SQL关键字&quot; value=&quot;{keywords}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;StartTime&quot; value=&quot;{starttime}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;StopTime&quot; value=&quot;{stoptime}&quot; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;流程编号&#34; value=&#34;{applyid}&#34; /&gt; 
+&lt;input inputtype=&#34;lable&#34; title=&#34;环境&#34; value=&#34;{linktype},{appuse_display}&#34; /&gt; 
+&lt;input inputtype=&#34;lable&#34; title=&#34;集群&#34; value=&#34;{linkname_display}:{connstr_display}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;库名&#34; value=&#34;{dbname}(dbid:{dbid})&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;表名&#34; value=&#34;{tables}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;解析方式&#34; value=&#34;{sqlmode}&#34; /&gt; 
+&lt;input inputtype=&#34;lable&#34; title=&#34;SQL关键字&#34; value=&#34;{keywords}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;StartTime&#34; value=&#34;{starttime}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;StopTime&#34; value=&#34;{stoptime}&#34; /&gt;
 
- &lt;input inputtype=&quot;lable&quot; title=&quot;提示&quot; value=&quot;{tips}&quot; /&gt;
+ &lt;input inputtype=&#34;lable&#34; title=&#34;提示&#34; value=&#34;{tips}&#34; /&gt;
 
-     &lt;btn id=&quot;tnok&quot;  title=&quot;确认信息,通过审核&quot;  btnclass=&quot;button-success&quot;   action=&quot;onclick_action&quot; btntype = &quot;button&quot;  displayuser=&quot;{step2owner}&quot;&gt;
+     &lt;btn id=&#34;tnok&#34;  title=&#34;确认信息,通过审核&#34;  btnclass=&#34;button-success&#34;   action=&#34;onclick_action&#34; btntype = &#34;button&#34;  displayuser=&#34;{step2owner}&#34;&gt;
     
 
-       &lt;action result=&quot;tips&quot; type=&quot;data_history_pre&quot;&gt;
+       &lt;action result=&#34;tips&#34; type=&#34;data_history_pre&#34;&gt;
           &lt;dbid&gt;{dbid}&lt;/dbid&gt;
           &lt;applyid&gt;{applyid}&lt;/applyid&gt;
           &lt;tablename&gt;{tables}&lt;/tablename&gt;
@@ -279,7 +264,7 @@
             
 
     
-     &lt;action type=&quot;dingding&quot;&gt;
+     &lt;action type=&#34;dingding&#34;&gt;
       &lt;touser&gt;@dba&lt;/touser&gt;
       &lt;msgtype&gt;markdown&lt;/msgtype&gt;
       &lt;content&gt;
@@ -301,10 +286,10 @@
 
     
   
-       &lt;btn id=&quot;tnno&quot;  title=&quot;取消申请&quot;  btnclass=&quot;button-warning&quot;   action=&quot;onclick_action&quot; btntype = &quot;button&quot;  displayuser=&quot;{adduser}&quot;&gt;
+       &lt;btn id=&#34;tnno&#34;  title=&#34;取消申请&#34;  btnclass=&#34;button-warning&#34;   action=&#34;onclick_action&#34; btntype = &#34;button&#34;  displayuser=&#34;{adduser}&#34;&gt;
    
    
-     &lt;action type=&quot;dingding&quot;&gt;
+     &lt;action type=&#34;dingding&#34;&gt;
       &lt;touser&gt;{step2owner}&lt;/touser&gt;
       &lt;msgtype&gt;markdown&lt;/msgtype&gt;
       &lt;content&gt;
@@ -323,35 +308,34 @@
      
   &lt;/form&gt;
 &lt;/step&gt;
-
 </code></pre><h3 id="step3dba审批">step3:DBA审批</h3>
-<pre><code>
-&lt;step id=&quot;3&quot; name=&quot;DBA确认&quot; displaytype=&quot;input&quot;&gt;
+<pre tabindex="0"><code>
+&lt;step id=&#34;3&#34; name=&#34;DBA确认&#34; displaytype=&#34;input&#34;&gt;
     &lt;form&gt;     
-&lt;input inputtype=&quot;lable&quot; title=&quot;流程编号&quot; value=&quot;{applyid}&quot; /&gt; 
-&lt;input inputtype=&quot;lable&quot; title=&quot;环境&quot; value=&quot;{linktype},{appuse_display}&quot; /&gt; 
-&lt;input inputtype=&quot;lable&quot; title=&quot;集群&quot; value=&quot;{linkname_display}:{connstr_display}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;库名&quot; value=&quot;{dbname}(dbid:{dbid})&quot; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;流程编号&#34; value=&#34;{applyid}&#34; /&gt; 
+&lt;input inputtype=&#34;lable&#34; title=&#34;环境&#34; value=&#34;{linktype},{appuse_display}&#34; /&gt; 
+&lt;input inputtype=&#34;lable&#34; title=&#34;集群&#34; value=&#34;{linkname_display}:{connstr_display}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;库名&#34; value=&#34;{dbname}(dbid:{dbid})&#34; /&gt;
 
-&lt;input inputtype=&quot;lable&quot; title=&quot;表名&quot; value=&quot;{tables}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;解析方式&quot; value=&quot;{sqlmode}&quot; /&gt; 
-&lt;input inputtype=&quot;lable&quot; title=&quot;SQL关键字&quot; value=&quot;{keywords}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;StartTime&quot; value=&quot;{starttime}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;StopTime&quot; value=&quot;{stoptime}&quot; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;表名&#34; value=&#34;{tables}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;解析方式&#34; value=&#34;{sqlmode}&#34; /&gt; 
+&lt;input inputtype=&#34;lable&#34; title=&#34;SQL关键字&#34; value=&#34;{keywords}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;StartTime&#34; value=&#34;{starttime}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;StopTime&#34; value=&#34;{stoptime}&#34; /&gt;
 
-&lt;input inputtype=&quot;lable&quot; title=&quot;审批人&quot; value=&quot;{step2owner}({step2time})&quot; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;审批人&#34; value=&#34;{step2owner}({step2time})&#34; /&gt;
 
-&lt;input name=&quot;commandstr&quot; title=&quot;要执行的命令&quot; inputtype=&quot;input&quot; defaultvalue=&quot;{commandstr}&quot; desc=&quot;可修改&quot;&gt;
+&lt;input name=&#34;commandstr&#34; title=&#34;要执行的命令&#34; inputtype=&#34;input&#34; defaultvalue=&#34;{commandstr}&#34; desc=&#34;可修改&#34;&gt;
        &lt;style&gt;
            &lt;div-class&gt;span24&lt;/div-class&gt;&lt;input-class&gt;input-big&lt;/input-class&gt;
          &lt;/style&gt;
 &lt;/input&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;提示&quot; value=&quot;{step_check_result}&quot; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;提示&#34; value=&#34;{step_check_result}&#34; /&gt;
  
 
-     &lt;btn id=&quot;tnok&quot;  title=&quot;DBA确认&quot;  btnclass=&quot;button-success&quot;   action=&quot;onclick_action&quot; btntype = &quot;button&quot;  displayuser=&quot;@dba&quot;&gt;
+     &lt;btn id=&#34;tnok&#34;  title=&#34;DBA确认&#34;  btnclass=&#34;button-success&#34;   action=&#34;onclick_action&#34; btntype = &#34;button&#34;  displayuser=&#34;@dba&#34;&gt;
     
-        &lt;action result=&quot;tips&quot; type=&quot;data_history&quot;&gt;
+        &lt;action result=&#34;tips&#34; type=&#34;data_history&#34;&gt;
           &lt;dbid&gt;{dbid}&lt;/dbid&gt;
           &lt;applyid&gt;{applyid}&lt;/applyid&gt;
           &lt;commandstr&gt;{commandstr}&lt;/commandstr&gt;
@@ -359,7 +343,7 @@
        &lt;/action&gt;
             
 
-     &lt;action type=&quot;dingding&quot;&gt;
+     &lt;action type=&#34;dingding&#34;&gt;
       &lt;touser&gt;{adduser}&lt;/touser&gt;
       &lt;msgtype&gt;markdown&lt;/msgtype&gt;
       &lt;content&gt;
@@ -380,59 +364,54 @@
 
     
   
-       &lt;btn id=&quot;tnno&quot;  title=&quot;DBA拒绝&quot;  btnclass=&quot;button-warning&quot;   action=&quot;onclick_action&quot; btntype = &quot;button&quot;  displayuser=&quot;@dba&quot;&gt;
+       &lt;btn id=&#34;tnno&#34;  title=&#34;DBA拒绝&#34;  btnclass=&#34;button-warning&#34;   action=&#34;onclick_action&#34; btntype = &#34;button&#34;  displayuser=&#34;@dba&#34;&gt;
       
 
-       &lt;action type=&quot;jumpurl&quot; url=&quot;apply.html?id={applyid}&quot; title=&quot;提交成功.&quot;&gt;&lt;/action&gt;
+       &lt;action type=&#34;jumpurl&#34; url=&#34;apply.html?id={applyid}&#34; title=&#34;提交成功.&#34;&gt;&lt;/action&gt;
     &lt;/btn&gt;
       
       
       
   &lt;/form&gt;
 &lt;/step&gt;
-
-
 </code></pre><h3 id="step4运行中">step4:运行中</h3>
-<pre><code>&lt;step id=&quot;4&quot; name=&quot;执行中&quot; displaytype=&quot;input&quot;&gt;
+<pre tabindex="0"><code>&lt;step id=&#34;4&#34; name=&#34;执行中&#34; displaytype=&#34;input&#34;&gt;
     &lt;form&gt;     
-&lt;input inputtype=&quot;lable&quot; title=&quot;流程编号&quot; value=&quot;{applyid}&quot; /&gt; 
-&lt;input inputtype=&quot;lable&quot; title=&quot;环境&quot; value=&quot;{linktype},{appuse_display}&quot; /&gt; 
-&lt;input inputtype=&quot;lable&quot; title=&quot;集群&quot; value=&quot;{linkname_display}:{connstr_display}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;库名&quot; value=&quot;{dbname}(dbid:{dbid})&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;表名&quot; value=&quot;{tables}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;SQL关键字&quot; value=&quot;{keywords}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;StartTime&quot; value=&quot;{starttime}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;StopTime&quot; value=&quot;{stoptime}&quot; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;流程编号&#34; value=&#34;{applyid}&#34; /&gt; 
+&lt;input inputtype=&#34;lable&#34; title=&#34;环境&#34; value=&#34;{linktype},{appuse_display}&#34; /&gt; 
+&lt;input inputtype=&#34;lable&#34; title=&#34;集群&#34; value=&#34;{linkname_display}:{connstr_display}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;库名&#34; value=&#34;{dbname}(dbid:{dbid})&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;表名&#34; value=&#34;{tables}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;SQL关键字&#34; value=&#34;{keywords}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;StartTime&#34; value=&#34;{starttime}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;StopTime&#34; value=&#34;{stoptime}&#34; /&gt;
 
-&lt;input inputtype=&quot;lable&quot; title=&quot;审批人&quot; value=&quot;{step2owner}({step2time})&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;执行命令&quot; value=&quot;{commandstr}&quot; /&gt;
-&lt;input inputtype=&quot;div&quot; title=&quot;运行结果&quot; value=&quot;{command_exec_log}&quot; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;审批人&#34; value=&#34;{step2owner}({step2time})&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;执行命令&#34; value=&#34;{commandstr}&#34; /&gt;
+&lt;input inputtype=&#34;div&#34; title=&#34;运行结果&#34; value=&#34;{command_exec_log}&#34; /&gt;
        
   &lt;/form&gt;
 &lt;/step&gt;
-
 </code></pre><h3 id="step5执行结果展示">step5:执行结果展示</h3>
-<pre><code>
-&lt;step id=&quot;5&quot; name=&quot;完成&quot; displaytype=&quot;input&quot;&gt;
+<pre tabindex="0"><code>
+&lt;step id=&#34;5&#34; name=&#34;完成&#34; displaytype=&#34;input&#34;&gt;
     &lt;form&gt;     
-&lt;input inputtype=&quot;lable&quot; title=&quot;流程编号&quot; value=&quot;{applyid}&quot; /&gt; 
-&lt;input inputtype=&quot;lable&quot; title=&quot;环境&quot; value=&quot;{linktype},{appuse_display}&quot; /&gt; 
-&lt;input inputtype=&quot;lable&quot; title=&quot;集群&quot; value=&quot;{linkname_display}:{connstr_display}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;库名&quot; value=&quot;{dbname}(dbid:{dbid})&quot; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;流程编号&#34; value=&#34;{applyid}&#34; /&gt; 
+&lt;input inputtype=&#34;lable&#34; title=&#34;环境&#34; value=&#34;{linktype},{appuse_display}&#34; /&gt; 
+&lt;input inputtype=&#34;lable&#34; title=&#34;集群&#34; value=&#34;{linkname_display}:{connstr_display}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;库名&#34; value=&#34;{dbname}(dbid:{dbid})&#34; /&gt;
 
-&lt;input inputtype=&quot;lable&quot; title=&quot;表名&quot; value=&quot;{tables}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;SQL关键字&quot; value=&quot;{keywords}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;StartTime&quot; value=&quot;{starttime}&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;StopTime&quot; value=&quot;{stoptime}&quot; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;表名&#34; value=&#34;{tables}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;SQL关键字&#34; value=&#34;{keywords}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;StartTime&#34; value=&#34;{starttime}&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;StopTime&#34; value=&#34;{stoptime}&#34; /&gt;
 
-&lt;input inputtype=&quot;lable&quot; title=&quot;审批人&quot; value=&quot;{step2owner}({step2time})&quot; /&gt;
-&lt;input inputtype=&quot;lable&quot; title=&quot;执行命令&quot; value=&quot;{commandstr}&quot; /&gt;
-&lt;input inputtype=&quot;div&quot; title=&quot;运行结果&quot; value=&quot;{command_exec_log}&quot; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;审批人&#34; value=&#34;{step2owner}({step2time})&#34; /&gt;
+&lt;input inputtype=&#34;lable&#34; title=&#34;执行命令&#34; value=&#34;{commandstr}&#34; /&gt;
+&lt;input inputtype=&#34;div&#34; title=&#34;运行结果&#34; value=&#34;{command_exec_log}&#34; /&gt;
            
   &lt;/form&gt;
 &lt;/step&gt;
-
-
 </code></pre><p>以上,就是实现这个自动化流程的全部代码,采有xml设计.在Dboop平台上配置和运行.对公司研发部门同事开放申请流程.符合条件的同事可以自助式的完成数据找回需求.</p>
 <h2 id="小结">小结</h2>
 <ul>
@@ -460,9 +439,8 @@
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

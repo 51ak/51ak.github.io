@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL的事务id:trx_id</span></h1>
@@ -104,18 +89,18 @@
 </ul>
 <h2 id="如何查看事务id">如何查看事务id</h2>
 <h3 id="查看当前事务的trx_id">查看当前事务的trx_id</h3>
-<pre><code> select TRX_ID from INFORMATION_SCHEMA.INNODB_TRX where TRX_MYSQL_THREAD_ID = CONNECTION_ID()
+<pre tabindex="0"><code> select TRX_ID from INFORMATION_SCHEMA.INNODB_TRX where TRX_MYSQL_THREAD_ID = CONNECTION_ID()
 </code></pre><h3 id="查看当前的事务id列表活动">查看当前的事务id列表（活动)</h3>
-<pre><code> select TRX_ID from INFORMATION_SCHEMA.INNODB_TRX 
+<pre tabindex="0"><code> select TRX_ID from INFORMATION_SCHEMA.INNODB_TRX 
 </code></pre><h3 id="查看当前的事务id列表活动非活动">查看当前的事务id列表（活动+非活动)</h3>
 <p>看innodb status 的TRANSACTIONS 部分</p>
-<pre><code>show engine innodb status \G
+<pre tabindex="0"><code>show engine innodb status \G
 # 找到这一部分 TRANSACTIONS 部分
 
 
 TRANSACTIONS
 Trx id counter 2419 -- 当前最大事务 ID
-Purge done for trx's n:o &lt; 2419 undo n:o &lt; 0 state: running but idle
+Purge done for trx&#39;s n:o &lt; 2419 undo n:o &lt; 0 state: running but idle
 History list length 0
 LIST OF TRANSACTIONS FOR EACH SESSION:
 ---TRANSACTION 421658589187480, not started
@@ -124,7 +109,6 @@ LIST OF TRANSACTIONS FOR EACH SESSION:
 0 lock struct(s), heap size 1136, 0 row lock(s)
 ---TRANSACTION 421658589185768, not started
 0 lock struct(s), heap size 1136, 0 row lock(s)
-
 </code></pre><p>上面是我搭的测试环境，所以没有活跃事务， 需要注意的是几个事务id都非常大（例：421658589187480） 这个后面会解释说明</p>
 <h2 id="什么时候获取trx_id">什么时候获取trx_id?</h2>
 <h3 id="mysql56版本以前">MySQL5.6版本以前</h3>
@@ -160,9 +144,8 @@ LIST OF TRANSACTIONS FOR EACH SESSION:
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

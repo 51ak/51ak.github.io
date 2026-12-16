@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">python报错ModuleNotFoundError_No_module_named_lzma</span></h1>
@@ -72,24 +57,23 @@
 
   <main>
     <h3 id="执行python脚本时报错">执行Python脚本时报错</h3>
-<pre><code> File &quot;/usr/local/python3.9/lib/python3.9/site-packages/pooch/processors.py&quot;, line 14, in &lt;module&gt;
+<pre tabindex="0"><code> File &#34;/usr/local/python3.9/lib/python3.9/site-packages/pooch/processors.py&#34;, line 14, in &lt;module&gt;
     import lzma
-  File &quot;/usr/local/python3.9/lib/python3.9/lzma.py&quot;, line 27, in &lt;module&gt;
+  File &#34;/usr/local/python3.9/lib/python3.9/lzma.py&#34;, line 27, in &lt;module&gt;
     from _lzma import *
-ModuleNotFoundError: No module named '_lzma'
+ModuleNotFoundError: No module named &#39;_lzma&#39;
 </code></pre><h3 id="修复方法一backports">修复方法一：backports</h3>
 <ul>
 <li>安装 backports.lzma</li>
 </ul>
-<pre><code>yum install xz-devel -y
+<pre tabindex="0"><code>yum install xz-devel -y
 yum install python-backports-lzma -y
 pip3.9 install backports.lzma
-
 </code></pre><ul>
 <li>修改 lzma.py</li>
 <li>vim /usr/local/python3.9/lib/python3.9/lzma.py</li>
 </ul>
-<pre><code>#修改前
+<pre tabindex="0"><code>#修改前
 from _lzma import *
 from _lzma import _encode_filter_properties, _decode_filter_properties
 
@@ -101,7 +85,7 @@ except ImportError:
     from backports.lzma import *
     from backports.lzma import _encode_filter_properties, _decode_filter_properties
 </code></pre><h3 id="修复方法二python-backports-lzma">修复方法二：python-backports-lzma</h3>
-<pre><code>yum install xz-devel -y
+<pre tabindex="0"><code>yum install xz-devel -y
 yum install python-backports-lzma -y
 </code></pre>
     <a href="/"> >> Home</a>
@@ -123,9 +107,8 @@ yum install python-backports-lzma -y
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

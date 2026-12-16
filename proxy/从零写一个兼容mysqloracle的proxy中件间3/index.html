@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">从零写一个兼容MySQL/Oracle的Proxy中件间（三）:MySQL协议捕获和转发</span></h1>
@@ -103,7 +88,7 @@
 <h2 id="步骤一中件间可以同时支持mysql和oracle">步骤一：中件间可以同时支持MySQL和Oracle</h2>
 <p>中件间的配置应该放在哪，理论上是想放在MySQL或zk里，当配置有变更的时候，中件间获得变更，但这个实现有点麻烦，可能得写好久，就先一个本地的配置文件</p>
 <p>准备一个配置文件</p>
-<pre><code>proxy]
+<pre tabindex="0"><code>proxy]
 proxytype = mysql
 bind = 0.0.0.0:1106
 server = 10.26.*.*:3307
@@ -122,21 +107,21 @@ maxsquerysize = 4096
 #iscatchlogin = false
 #maxsquerylsize = 4096
 </code></pre><p>然后在通信进程中收到包时处理</p>
-<pre><code>func (t *Proxy) pipeSend(dstCon, srcCon *Conn, chSend chan int64) {
+<pre tabindex="0"><code>func (t *Proxy) pipeSend(dstCon, srcCon *Conn, chSend chan int64) {
   defer pipeClose(dstCon)
   switch ProxyType {
-  case &quot;mysql&quot;:
-    log.Printf(&quot;mysql:sqlPipeMySQL\n&quot;)
+  case &#34;mysql&#34;:
+    log.Printf(&#34;mysql:sqlPipeMySQL\n&#34;)
     sqlPipeMySQL(srcCon, dstCon)
-  case &quot;oracle&quot;:
-    log.Printf(&quot;oracle:sqlPipeOracle\n&quot;)
+  case &#34;oracle&#34;:
+    log.Printf(&#34;oracle:sqlPipeOracle\n&#34;)
     sqlPipeOracle(srcCon, dstCon)
   }
   chSend &lt;- 0
 }
 </code></pre><h2 id="步骤二实现sqlpipemysql-方法">步骤二：实现sqlPipeMySQL 方法</h2>
 <p>因为MySQL开源的原因，解析的方法往上到处都是，copy了一个过来。重点是包的第4个字节，当buffer[4]=3的时候，这个就是sql语句。</p>
-<pre><code>func sqlPipeMySQL(src, dst *Conn) {
+<pre tabindex="0"><code>func sqlPipeMySQL(src, dst *Conn) {
   buffer := make([]byte, Bsize)
   client_ip, _ := ipPortFromNetAddr(src.conn.RemoteAddr().String())
   server_ip, _ := ipPortFromNetAddr(dst.conn.RemoteAddr().String())
@@ -150,18 +135,18 @@ maxsquerysize = 4096
     if n &gt;= 5 {
       switch buffer[4] {
       case 1:
-        log.Printf(&quot;抓到:%s--&gt;%s:%s\n&quot;, client_ip, server_ip, &quot;quit&quot;)
+        log.Printf(&#34;抓到:%s--&gt;%s:%s\n&#34;, client_ip, server_ip, &#34;quit&#34;)
       case 4:
-        log.Printf(&quot;抓到:%s--&gt;%s:%s\n&quot;, client_ip, server_ip, &quot;show databases&quot;)
+        log.Printf(&#34;抓到:%s--&gt;%s:%s\n&#34;, client_ip, server_ip, &#34;show databases&#34;)
       case 84:
-        log.Printf(&quot;抓到:%s--&gt;%s:%s\n&quot;, client_ip, server_ip, &quot;conn prepare&quot;)
+        log.Printf(&#34;抓到:%s--&gt;%s:%s\n&#34;, client_ip, server_ip, &#34;conn prepare&#34;)
       case 133:
-        log.Printf(&quot;抓到:%s--&gt;%s:%s\n&quot;, client_ip, server_ip, &quot;user connect&quot;)
+        log.Printf(&#34;抓到:%s--&gt;%s:%s\n&#34;, client_ip, server_ip, &#34;user connect&#34;)
       case 3:
         //SQL 语句
-        log.Printf(&quot;抓到:%s--&gt;%s:%s\n&quot;, client_ip, server_ip, removeNewLine(sqlInit(string(buffer[5:n]))))
+        log.Printf(&#34;抓到:%s--&gt;%s:%s\n&#34;, client_ip, server_ip, removeNewLine(sqlInit(string(buffer[5:n]))))
       default:
-        log.Printf(&quot;抓到:%s--&gt;%s:buffer4:%v\n&quot;, client_ip, server_ip, buffer[4])
+        log.Printf(&#34;抓到:%s--&gt;%s:buffer4:%v\n&#34;, client_ip, server_ip, buffer[4])
       }
     }
     _, err = dst.Write(buffer[0:n])
@@ -169,59 +154,56 @@ maxsquerysize = 4096
       return
     }
   }
-
-
 </code></pre><p>再写个测试脚本：</p>
-<pre><code>#!/usr/bin/env python
+<pre tabindex="0"><code>#!/usr/bin/env python
 ## coding: utf-8
 import cx_Oracle
 import MySQLdb
 
 
 def test_mysql():
-    conn = MySQLdb.connect(&quot;127.0.0.1&quot;,port=1106,user=&quot;dboopreader&quot;,passwd= &quot;dbooppassword&quot;, db=&quot;test&quot;)
-    print(&quot;连接成功&quot;)
+    conn = MySQLdb.connect(&#34;127.0.0.1&#34;,port=1106,user=&#34;dboopreader&#34;,passwd= &#34;dbooppassword&#34;, db=&#34;test&#34;)
+    print(&#34;连接成功&#34;)
     curs = conn.cursor()
-    sql = 'select 1 '
+    sql = &#39;select 1 &#39;
     curs.execute(sql)
     for result in curs:
-        print(f&quot;执行sql[ select 1 ]返回{str(result)}&quot;)
-    sql = 'select 5 '
+        print(f&#34;执行sql[ select 1 ]返回{str(result)}&#34;)
+    sql = &#39;select 5 &#39;
     curs.execute(sql)
     for result in curs:
-        print(f&quot;执行sql[ select 5 ]返回{str(result)}&quot;)
+        print(f&#34;执行sql[ select 5 ]返回{str(result)}&#34;)
     curs.close()
     conn.close()
-    print(&quot;连接关闭&quot;)
+    print(&#34;连接关闭&#34;)
 
 def test_oracle():
-    conn = cx_Oracle.connect('dboopreader/dbooppassword@127.0.0.1:1106/tlionrdb')
-    print(&quot;连接成功&quot;)
+    conn = cx_Oracle.connect(&#39;dboopreader/dbooppassword@127.0.0.1:1106/tlionrdb&#39;)
+    print(&#34;连接成功&#34;)
     curs = conn.cursor()
-    sql = 'select 1 from dual'
+    sql = &#39;select 1 from dual&#39;
     curs.execute(sql)
     for result in curs:
-        print(f&quot;执行sql[ select 1 from dual ]返回{str(result)}&quot;)
-    sql = 'select 5 from dual'
+        print(f&#34;执行sql[ select 1 from dual ]返回{str(result)}&#34;)
+    sql = &#39;select 5 from dual&#39;
     curs.execute(sql)
     for result in curs:
-        print(f&quot;执行sql[ select 5 from dual ]返回{str(result)}&quot;)
+        print(f&#34;执行sql[ select 5 from dual ]返回{str(result)}&#34;)
     curs.close()
     conn.close()
-    print(&quot;连接关闭&quot;)
+    print(&#34;连接关闭&#34;)
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == &#34;__main__&#34;:
     test_mysql()
     #test_oracle()
-
 </code></pre><h2 id="步骤三执行测试脚本">步骤三：执行测试脚本</h2>
-<pre><code> ## python3.9 script/test.py
+<pre tabindex="0"><code> ## python3.9 script/test.py
 连接成功
 执行sql[ select 1 ]返回(1,)
 执行sql[ select 5 ]返回(5,)
 连接关闭
 </code></pre><p>同时服务端收到日志</p>
-<pre><code>2022/01/10 18:54:38 抓到:127.0.0.1--&gt;10.26.*.*:buffer4:141
+<pre tabindex="0"><code>2022/01/10 18:54:38 抓到:127.0.0.1--&gt;10.26.*.*:buffer4:141
 2022/01/10 18:54:38 抓到:127.0.0.1--&gt;10.26.*.*:buffer4:48
 2022/01/10 18:54:38 抓到:127.0.0.1--&gt;10.26.*.*:set autocommit=0
 2022/01/10 18:54:38 抓到:127.0.0.1--&gt;10.26.*.*:select 1 
@@ -248,9 +230,8 @@ if __name__ == &quot;__main__&quot;:
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

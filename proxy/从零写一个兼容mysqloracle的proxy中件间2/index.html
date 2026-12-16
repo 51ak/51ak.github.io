@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">从零写一个兼容MySQL/Oracle的Proxy中件间（二）:SQL捕获和改写</span></h1>
@@ -118,40 +103,39 @@
 <p>开始动手：</p>
 <h2 id="步骤一从oracle通信包中分解出sql语句">步骤一：从Oracle通信包中分解出SQL语句</h2>
 <p>已知有以下两种head的包是在传递SQL</p>
-<pre><code>0x1 0xf 0x0 0x0 0x6 0x0 0x0 0x0 0x0 0x0 0x11 0x6b 0x4 0xa5 0x10 0x0 0x0 0x35 0x1c 0x0 0x0 0x1 0x0 0x0 0x0 0x3 0x5e 0x5 0x61 0x80 0x0 0x0 0x0 0x0 0x0 0x0 0xfe 0xff 0xff 0xff 
+<pre tabindex="0"><code>0x1 0xf 0x0 0x0 0x6 0x0 0x0 0x0 0x0 0x0 0x11 0x6b 0x4 0xa5 0x10 0x0 0x0 0x35 0x1c 0x0 0x0 0x1 0x0 0x0 0x0 0x3 0x5e 0x5 0x61 0x80 0x0 0x0 0x0 0x0 0x0 0x0 0xfe 0xff 0xff 0xff 
 0x1 0x0 0x0 0x0 0x6 0x0 0x0 0x0 0x0 0x0 0x3 0x5e 0x6 0x61 0x80 0x0 0x0 0x0 0x0 0x0 0x0 0xfe 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0x24 0x0 0x0 0x0 0xfe 0xff 0xff 0xff 0xff 0xff 0xff 
 </code></pre><h3 id="1写一个python脚本用来连接并执行两个sql">1.写一个Python脚本，用来连接并执行两个SQL</h3>
-<pre><code>#!/usr/bin/env python
+<pre tabindex="0"><code>#!/usr/bin/env python
 ## coding: utf-8
 import cx_Oracle
 
 
-conn = cx_Oracle.connect('dboopreader/dbooppassword@127.0.0.1:1106/tlionrdb')
-print(&quot;连接成功&quot;)
+conn = cx_Oracle.connect(&#39;dboopreader/dbooppassword@127.0.0.1:1106/tlionrdb&#39;)
+print(&#34;连接成功&#34;)
 curs = conn.cursor()
-sql = 'select 1 from dual'
+sql = &#39;select 1 from dual&#39;
 curs.execute(sql)
 for result in curs:
-    print(f&quot;执行sql[ select 1 from dual ]返回{str(result)}&quot;)
-sql = 'select 5 from dual'
+    print(f&#34;执行sql[ select 1 from dual ]返回{str(result)}&#34;)
+sql = &#39;select 5 from dual&#39;
 curs.execute(sql)
 for result in curs:
-    print(f&quot;执行sql[ select 5 from dual ]返回{str(result)}&quot;)
+    print(f&#34;执行sql[ select 5 from dual ]返回{str(result)}&#34;)
 curs.close()
 conn.close()
-print(&quot;连接关闭&quot;)
-
+print(&#34;连接关闭&#34;)
 </code></pre><h3 id="2在本地启用一个1106端口的服务拦截到oracle请求并在找到特定两种head头的包解析其中的sql">2.在本地启用一个1106端口的服务，拦截到Oracle请求。并在找到特定两种head头的包，解析其中的SQL</h3>
 <p>代码如下：</p>
-<pre><code>if eqByte(bLogininfo[0:], buffer[0:20]) {
-          log.Printf(&quot;抓到:%s--&gt;%s的用户登录包\n&quot;, sqlInfo.client, sqlInfo.server)
-          log.Printf(&quot;%s\n&quot;, getLogininfo(buffer[58:260]))
+<pre tabindex="0"><code>if eqByte(bLogininfo[0:], buffer[0:20]) {
+          log.Printf(&#34;抓到:%s--&gt;%s的用户登录包\n&#34;, sqlInfo.client, sqlInfo.server)
+          log.Printf(&#34;%s\n&#34;, getLogininfo(buffer[58:260]))
         } else if eqByte(sqlfinfo[3:11], buffer[3:11]) || eqByte(sql2info[3:11], buffer[3:11]) {
-          log.Printf(&quot;抓到:%s--&gt;%s的用户SQL包\n&quot;, sqlInfo.client, sqlInfo.server)
+          log.Printf(&#34;抓到:%s--&gt;%s的用户SQL包\n&#34;, sqlInfo.client, sqlInfo.server)
           sqlstr := getSQLinfo(buffer[180:])
-          log.Printf(&quot;SQL:%s\n&quot;, sqlstr)
+          log.Printf(&#34;SQL:%s\n&#34;, sqlstr)
         } else {
-          log.Printf(&quot;抓到:%s到%s包\n&quot;, sqlInfo.client, sqlInfo.server)
+          log.Printf(&#34;抓到:%s到%s包\n&#34;, sqlInfo.client, sqlInfo.server)
           //printBufferHead(buffer, 40)
         }
         
@@ -180,19 +164,19 @@ print(&quot;连接关闭&quot;)
 <p>改写成 :select 2 from dual;</p>
 <p>这样用户select  1，结果返回了2，是不是很崩溃？？图片</p>
 <p>续着上一段代码，增加了改写SQL部分</p>
-<pre><code>if eqByte(bLogininfo[0:], buffer[0:20]) {
-    log.Printf(&quot;抓到:%s--&gt;%s的用户登录包\n&quot;, sqlInfo.client, sqlInfo.server)
-    log.Printf(&quot;%s\n&quot;, getLogininfo(buffer[58:260]))
+<pre tabindex="0"><code>if eqByte(bLogininfo[0:], buffer[0:20]) {
+    log.Printf(&#34;抓到:%s--&gt;%s的用户登录包\n&#34;, sqlInfo.client, sqlInfo.server)
+    log.Printf(&#34;%s\n&#34;, getLogininfo(buffer[58:260]))
   } else if eqByte(sqlfinfo[3:11], buffer[3:11]) || eqByte(sql2info[3:11], buffer[3:11]) {
-    log.Printf(&quot;抓到:%s--&gt;%s的用户SQL包\n&quot;, sqlInfo.client, sqlInfo.server)
+    log.Printf(&#34;抓到:%s--&gt;%s的用户SQL包\n&#34;, sqlInfo.client, sqlInfo.server)
     sqlstr := getSQLinfo(buffer[180:])
-    log.Printf(&quot;SQL:%s\n&quot;, sqlstr)
-    if strings.Contains(sqlstr, &quot;select 1&quot;) {
+    log.Printf(&#34;SQL:%s\n&#34;, sqlstr)
+    if strings.Contains(sqlstr, &#34;select 1&#34;) {
       //如果发现sql里有select 1 将它改写成 select 2
       bIndex, eIndex := getSQLIndex(buffer[0:])
       for j := bIndex; j &lt; eIndex; j++ {
         if buffer[j] == 0x31 {
-          log.Printf(&quot;这里%d用户发起的select 1,替换成了 select 2&quot;, j)
+          log.Printf(&#34;这里%d用户发起的select 1,替换成了 select 2&#34;, j)
           buffer[j] = 0x32 //这里把用户发起的select 1,替换成了 select 2
           break
           }
@@ -200,10 +184,9 @@ print(&quot;连接关闭&quot;)
       }
   
   } else {
-    log.Printf(&quot;抓到:%s到%s包\n&quot;, sqlInfo.client, sqlInfo.server)
+    log.Printf(&#34;抓到:%s到%s包\n&#34;, sqlInfo.client, sqlInfo.server)
     //printBufferHead(buffer, 40)
   }
-
 </code></pre><p><img src="/img/2022/proxy0203.png" alt="proxy运行代码2"></p>
 <p>这样我们就通过在中间层拦截用户的SQL，并改写了它。</p>
 <p>今天就写到这了，还有些其他的工作要处理，明天继续。</p>
@@ -227,9 +210,8 @@ print(&quot;连接关闭&quot;)
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

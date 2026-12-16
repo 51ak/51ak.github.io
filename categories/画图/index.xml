@@ -1,29 +1,31 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>画图 on Classic</title>
-    <link>/categories/%E7%94%BB%E5%9B%BE/</link>
-    <description>Recent content in 画图 on Classic</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-cn</language>
-    <lastBuildDate>Sat, 14 Sep 2024 00:00:00 +0000</lastBuildDate><atom:link href="/categories/%E7%94%BB%E5%9B%BE/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>数据库迁移流程图</title>
-      <link>/dba/%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%81%E7%A7%BB%E6%B5%81%E7%A8%8B%E5%9B%BE/</link>
-      <pubDate>Sat, 14 Sep 2024 00:00:00 +0000</pubDate>
-      
-      <guid>/dba/%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%81%E7%A7%BB%E6%B5%81%E7%A8%8B%E5%9B%BE/</guid>
-      <description>合集 MySQL: MySQL迁移前 MySQL迁移中 MySQL迁移后 Oracle: Oracle迁移前 Oracle迁移中 Oracle迁移后 Redis: Redis迁移前 Redis迁移中 Redis迁移后 </description>
-    </item>
-    
-    <item>
-      <title>如何把MySQL和Oracle里的表同步到一个加密库中</title>
-      <link>/dba/%E5%A6%82%E4%BD%95%E6%8A%8Amysql%E5%92%8Coracle%E9%87%8C%E7%9A%84%E8%A1%A8%E5%90%8C%E6%AD%A5%E5%88%B0%E4%B8%80%E4%B8%AA%E5%8A%A0%E5%AF%86%E5%BA%93%E4%B8%AD/</link>
-      <pubDate>Wed, 24 Apr 2024 00:00:00 +0000</pubDate>
-      
-      <guid>/dba/%E5%A6%82%E4%BD%95%E6%8A%8Amysql%E5%92%8Coracle%E9%87%8C%E7%9A%84%E8%A1%A8%E5%90%8C%E6%AD%A5%E5%88%B0%E4%B8%80%E4%B8%AA%E5%8A%A0%E5%AF%86%E5%BA%93%E4%B8%AD/</guid>
-      <description>如图 加密配置元信息表 REATE TABLE `encrypt_baseinfo` (`from_linkname` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &#39;&#39; COMMENT &#39;来源数据库信息&#39;,`from_linktype` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &#39;mysql&#39; COMMENT &#39;mysql,oracle,mongo&#39;,`from_connstr` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &#39;&#39; COMMENT &#39;127.0.0.1;3306;u_test;password;db_test;&#39;,`to_linkname` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &#39;&#39; COMMENT &#39;目标数据库信息&#39;,`to_linktype` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &#39;mysql&#39; COMMENT &#39;mysql,oracle,mongo&#39;,`to_connstr` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &#39;&#39; COMMENT &#39;127.0.0.1;3306;u_test;password;db_test;&#39;,`kafka_name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &#39;&#39; COMMENT &#39;kafka_name&#39;,`kafka_groupid` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &#39;&#39; COMMENT &#39;kakfak_groupid&#39;,`kakfak_offset` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &#39;&#39; COMMENT &#39;kakfak_auto_offset_reset&#39;,PRIMARY KEY (`from_linkname`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT=&#39;加密字段基础信息表&#39;CREATE TABLE `encrypt_col_info` (`id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT &#39;ID、主键&#39;,`service_name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &#39;服务信息&#39;,`db_name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &#39;数据库信息&#39;,`tab_name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &#39;表名&#39;,`col_name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &#39;列名&#39;,`sub_col_name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &#39;json_key信息&#39;,`col_type` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &#39;字段类型&#39;,`col_desc` varchar(5000) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &#39;列名描述信息&#39;,`create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT &#39;创建时间&#39;,`update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT &#39;最后更新时间&#39;,`linkname` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &#39;&#39;,`sec_type` tinyint NOT NULL DEFAULT &#39;0&#39; COMMENT &#39;加密类型：0，1：卡号，2：身份证，3：手机，4：地址&#39;,PRIMARY KEY (`id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT=&#39;加密字段信息表&#39;判断配置表里的数据类型是否正确的快速方法  select concat(&#39;mysqlw -h &#39;,replace(linkname,&#39;my&#39;,&#39;mysql&#39;),&#39;-w.</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>画图 on Classic</title>
+		<link>/categories/%E7%94%BB%E5%9B%BE/</link>
+		<description>Recent content in 画图 on Classic</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 14 Sep 2024 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/categories/%E7%94%BB%E5%9B%BE/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>数据库迁移流程图</title>
+				<link>/dba/%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%81%E7%A7%BB%E6%B5%81%E7%A8%8B%E5%9B%BE/</link>
+				<pubDate>Sat, 14 Sep 2024 00:00:00 +0000</pubDate>
+				<guid>/dba/%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%81%E7%A7%BB%E6%B5%81%E7%A8%8B%E5%9B%BE/</guid>
+				<description>&lt;h2 id=&#34;合集&#34;&gt;合集&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/351000000351141726296722.png&#34; alt=&#34;数据库迁移流程图&#34;&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;mysql&#34;&gt;MySQL:&lt;/h2&gt;&#xA;&lt;h3 id=&#34;mysql迁移前&#34;&gt;MySQL迁移前&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/164000000164141726296892.png&#34; alt=&#34;MySQL迁移前&#34;&gt;&lt;/p&gt;&#xA;&lt;h3 id=&#34;mysql迁移中&#34;&gt;MySQL迁移中&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/510000000510141726296980.png&#34; alt=&#34;MySQL迁移中&#34;&gt;&lt;/p&gt;&#xA;&lt;h3 id=&#34;mysql迁移后&#34;&gt;MySQL迁移后&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/301000000301141726297051.png&#34; alt=&#34;MySQL迁移后&#34;&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;oracle&#34;&gt;Oracle:&lt;/h2&gt;&#xA;&lt;h3 id=&#34;oracle迁移前&#34;&gt;Oracle迁移前&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/286000000286141726296912.png&#34; alt=&#34;Oracle迁移前&#34;&gt;&lt;/p&gt;&#xA;&lt;h3 id=&#34;oracle迁移中&#34;&gt;Oracle迁移中&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/862000000862141726296998.png&#34; alt=&#34;Oracle迁移中&#34;&gt;&lt;/p&gt;&#xA;&lt;h3 id=&#34;oracle迁移后&#34;&gt;Oracle迁移后&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/682000000682141726297064.png&#34; alt=&#34;Oracle迁移后&#34;&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;redis&#34;&gt;Redis:&lt;/h2&gt;&#xA;&lt;h3 id=&#34;redis迁移前&#34;&gt;Redis迁移前&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/414000000414141726296928.png&#34; alt=&#34;Redis迁移前&#34;&gt;&lt;/p&gt;&#xA;&lt;h3 id=&#34;redis迁移中&#34;&gt;Redis迁移中&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/022000000022141726297014.png&#34; alt=&#34;Redis迁移中&#34;&gt;&lt;/p&gt;&#xA;&lt;h3 id=&#34;redis迁移后&#34;&gt;Redis迁移后&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/144000000144141726297082.png&#34; alt=&#34;Redis迁移后&#34;&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>如何把MySQL和Oracle里的表同步到一个加密库中</title>
+				<link>/dba/%E5%A6%82%E4%BD%95%E6%8A%8Amysql%E5%92%8Coracle%E9%87%8C%E7%9A%84%E8%A1%A8%E5%90%8C%E6%AD%A5%E5%88%B0%E4%B8%80%E4%B8%AA%E5%8A%A0%E5%AF%86%E5%BA%93%E4%B8%AD/</link>
+				<pubDate>Wed, 24 Apr 2024 00:00:00 +0000</pubDate>
+				<guid>/dba/%E5%A6%82%E4%BD%95%E6%8A%8Amysql%E5%92%8Coracle%E9%87%8C%E7%9A%84%E8%A1%A8%E5%90%8C%E6%AD%A5%E5%88%B0%E4%B8%80%E4%B8%AA%E5%8A%A0%E5%AF%86%E5%BA%93%E4%B8%AD/</guid>
+				<description>&lt;h2 id=&#34;如图&#34;&gt;如图&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2022auto/2024-04-24-16-32-18.png&#34; alt=&#34;如何把MySQL和Oracle里的表同步到一个加密库中&#34;&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;加密配置元信息表&#34;&gt;加密配置元信息表&lt;/h2&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;&#xD;&#xA;REATE TABLE `encrypt_baseinfo` (&#xD;&#xA;  `from_linkname` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &amp;#39;&amp;#39; COMMENT &amp;#39;来源数据库信息&amp;#39;,&#xD;&#xA;  `from_linktype` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &amp;#39;mysql&amp;#39; COMMENT &amp;#39;mysql,oracle,mongo&amp;#39;,&#xD;&#xA;  `from_connstr` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &amp;#39;&amp;#39; COMMENT &amp;#39;127.0.0.1;3306;u_test;password;db_test;&amp;#39;,&#xD;&#xA;  `to_linkname` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &amp;#39;&amp;#39; COMMENT &amp;#39;目标数据库信息&amp;#39;,&#xD;&#xA;  `to_linktype` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &amp;#39;mysql&amp;#39; COMMENT &amp;#39;mysql,oracle,mongo&amp;#39;,&#xD;&#xA;  `to_connstr` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &amp;#39;&amp;#39; COMMENT &amp;#39;127.0.0.1;3306;u_test;password;db_test;&amp;#39;,&#xD;&#xA;  `kafka_name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &amp;#39;&amp;#39; COMMENT &amp;#39;kafka_name&amp;#39;,&#xD;&#xA;  `kafka_groupid` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &amp;#39;&amp;#39; COMMENT &amp;#39;kakfak_groupid&amp;#39;,&#xD;&#xA;  `kakfak_offset` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &amp;#39;&amp;#39; COMMENT &amp;#39;kakfak_auto_offset_reset&amp;#39;,&#xD;&#xA;  PRIMARY KEY (`from_linkname`)&#xD;&#xA;) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT=&amp;#39;加密字段基础信息表&amp;#39;&#xD;&#xA;&#xD;&#xA; CREATE TABLE `encrypt_col_info` (&#xD;&#xA;  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT &amp;#39;ID、主键&amp;#39;,&#xD;&#xA;  `service_name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &amp;#39;服务信息&amp;#39;,&#xD;&#xA;  `db_name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &amp;#39;数据库信息&amp;#39;,&#xD;&#xA;  `tab_name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &amp;#39;表名&amp;#39;,&#xD;&#xA;  `col_name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &amp;#39;列名&amp;#39;,&#xD;&#xA;  `sub_col_name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &amp;#39;json_key信息&amp;#39;,&#xD;&#xA;  `col_type` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &amp;#39;字段类型&amp;#39;,&#xD;&#xA;  `col_desc` varchar(5000) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT &amp;#39;列名描述信息&amp;#39;,&#xD;&#xA;  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT &amp;#39;创建时间&amp;#39;,&#xD;&#xA;  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT &amp;#39;最后更新时间&amp;#39;,&#xD;&#xA;  `linkname` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &amp;#39;&amp;#39;,&#xD;&#xA;  `sec_type` tinyint NOT NULL DEFAULT &amp;#39;0&amp;#39; COMMENT &amp;#39;加密类型：0，1：卡号，2：身份证，3：手机，4：地址&amp;#39;,&#xD;&#xA;  PRIMARY KEY (`id`)&#xD;&#xA;) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT=&amp;#39;加密字段信息表&amp;#39;&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;判断配置表里的数据类型是否正确的快速方法&#34;&gt;判断配置表里的数据类型是否正确的快速方法&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt; select concat(&amp;#39;mysqlw -h &amp;#39;,replace(linkname,&amp;#39;my&amp;#39;,&amp;#39;mysql&amp;#39;),&amp;#39;-w.corp.dboop.com -P &amp;#39;,replace(linkname,&amp;#39;my&amp;#39;,&amp;#39;&amp;#39;),&amp;#39; &amp;#39;,db_name, &amp;#39; -e &amp;#34;select &amp;#39;,&amp;#39;&amp;#39;&amp;#39;&amp;#39;,col_type,&amp;#39;&amp;#39;&amp;#39; as coltype,&amp;#39;,col_name ,&amp;#39; from &amp;#39;,tab_name ,&amp;#39; where length(&amp;#39;,col_name,&amp;#39;)&amp;gt;5 limit 2&amp;#34;&amp;#39;)  from encrypt_col_info where linkname=&amp;#39;my3344&amp;#39; ;&#xA;&lt;/code&gt;&lt;/pre&gt;</description>
+			</item>
+	</channel>
 </rss>

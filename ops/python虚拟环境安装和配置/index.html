@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">Python虚拟环境安装和配置venv和conda</span></h1>
@@ -80,44 +65,44 @@
 <ul>
 <li>下载 Miniconda 安装脚本</li>
 </ul>
-<pre><code>wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+<pre tabindex="0"><code>wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 </code></pre><ul>
 <li>运行安装脚本</li>
 </ul>
-<pre><code>bash Miniconda3-latest-Linux-x86_64.sh
+<pre tabindex="0"><code>bash Miniconda3-latest-Linux-x86_64.sh
 </code></pre><ul>
 <li>重新加载 shell 配置文件以激活 Conda：</li>
 </ul>
-<pre><code>source ~/.bashrc
+<pre tabindex="0"><code>source ~/.bashrc
 </code></pre><h3 id="2-创建-python-310-虚拟环境">2. 创建 Python 3.10 虚拟环境</h3>
 <ul>
 <li>使用 Conda 创建一个新的虚拟环境，并指定 Python 3.10 作为解释器：</li>
 </ul>
-<pre><code>conda create -n py310env python=3.10
+<pre tabindex="0"><code>conda create -n py310env python=3.10
 #py310env 是环境的名称，你可以根据需要更改。
 </code></pre><h3 id="3-激活虚拟环境">3. 激活虚拟环境</h3>
 <ul>
 <li>创建环境后，激活它以开始使用：</li>
 </ul>
-<pre><code>conda activate py310env
+<pre tabindex="0"><code>conda activate py310env
 </code></pre><h3 id="4-验证-python-版本">4. 验证 Python 版本</h3>
 <ul>
 <li>确保你已经成功切换到 Python 3.10：</li>
 </ul>
-<pre><code>python --version
+<pre tabindex="0"><code>python --version
 </code></pre><p>你应该看到输出类似于 Python 3.10.x。</p>
 <h3 id="5-安装其他依赖包可选">5. 安装其他依赖包（可选）</h3>
-<pre><code>pip install ...  -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+<pre tabindex="0"><code>pip install ...  -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
 </code></pre><h3 id="6-退出虚拟环境">6. 退出虚拟环境</h3>
 <ul>
 <li>当你完成工作后，可以退出虚拟环境：</li>
 </ul>
-<pre><code>conda deactivate
+<pre tabindex="0"><code>conda deactivate
 </code></pre><h3 id="7-删除虚拟环境可选">7. 删除虚拟环境（可选）</h3>
 <ul>
 <li>如果你不再需要这个环境，可以删除它：</li>
 </ul>
-<pre><code>conda remove -n py310env --all
+<pre tabindex="0"><code>conda remove -n py310env --all
 </code></pre><h2 id="venv">venv</h2>
 <ul>
 <li>venv是利用当前已安装的python环境，创建一个同版本的隔离环境</li>
@@ -126,20 +111,20 @@
 <ul>
 <li>一般会cd到需要配置环境的python项目中</li>
 </ul>
-<pre><code>cd /data/51ak.github.com/dboop/
+<pre tabindex="0"><code>cd /data/51ak.github.com/dboop/
 python3 -m venv myenv # myenv是一个名字，可以自己定义
 </code></pre><ul>
 <li>些时项目中会多出来一个目录/data/51ak.github.com/dboop/myenv</li>
 </ul>
 <h3 id="激活venv环境">激活venv环境</h3>
-<pre><code>source myenv/bin/activate
+<pre tabindex="0"><code>source myenv/bin/activate
 </code></pre><ul>
 <li>此时会在bash前有提示，<code>（venv) #/data/...</code></li>
 </ul>
 <h3 id="安装其他依赖包可选">安装其他依赖包（可选）</h3>
-<pre><code>pip install ...  -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+<pre tabindex="0"><code>pip install ...  -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
 </code></pre><h3 id="退出虚拟环境">退出虚拟环境</h3>
-<pre><code>deactivate
+<pre tabindex="0"><code>deactivate
 </code></pre><p>这将停用虚拟环境，并将你返回到全局Python环境。</p>
 <h2 id="pip源">pip源</h2>
 <ul>
@@ -168,9 +153,8 @@ python3 -m venv myenv # myenv是一个名字，可以自己定义
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

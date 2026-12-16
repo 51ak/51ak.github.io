@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">一个简单有趣的程序</span></h1>
@@ -92,50 +77,48 @@
 <li>简单而高效</li>
 </ul>
 <h3 id="代码如下">代码如下：</h3>
-<pre><code>from PIL import Image, ImageDraw, ImageFont
+<pre tabindex="0"><code>from PIL import Image, ImageDraw, ImageFont
 import os
 
-# def writeWord(fontname='沐瑶软笔手写体.ttf',words=&quot;Python&quot;):
-#     img = Image.new('RGB', (800, 400), color = 'white')
+# def writeWord(fontname=&#39;沐瑶软笔手写体.ttf&#39;,words=&#34;Python&#34;):
+#     img = Image.new(&#39;RGB&#39;, (800, 400), color = &#39;white&#39;)
 #     draw = ImageDraw.Draw(img)
-#     font = ImageFont.truetype(f'fonts/{fontname}', 100)
-#     draw.text((100, 150), words, font = font, fill = 'black')
-#     img.save('PythonArt.png')
+#     font = ImageFont.truetype(f&#39;fonts/{fontname}&#39;, 100)
+#     draw.text((100, 150), words, font = font, fill = &#39;black&#39;)
+#     img.save(&#39;PythonArt.png&#39;)
 
 def watermark_Image(img_path,output_path, text):
     img = Image.open(img_path)
     drawing = ImageDraw.Draw(img)
     black =  (254, 223, 225, 179)
-    font = ImageFont.truetype('fonts/opposansb.ttf', 350)
-    drawing.text((125, 205), text,font = font, fill='white')
-    drawing.text((135, 215), text,font = font, fill='white')
+    font = ImageFont.truetype(&#39;fonts/opposansb.ttf&#39;, 350)
+    drawing.text((125, 205), text,font = font, fill=&#39;white&#39;)
+    drawing.text((135, 215), text,font = font, fill=&#39;white&#39;)
     drawing.text((130, 210), text,font = font, fill=black)    
     img.save(output_path)
 
 def list_img(footDir,wordlist):
     i=0
-    for dirpath, dirnames, filenames in os.walk(f&quot;{footDir}/pic/&quot;):
+    for dirpath, dirnames, filenames in os.walk(f&#34;{footDir}/pic/&#34;):
         for filename in sorted(filenames):
-            if not filename.startswith(&quot;.&quot;):
-                pathname = f&quot;{footDir}/pic/{filename}&quot; 
+            if not filename.startswith(&#34;.&#34;):
+                pathname = f&#34;{footDir}/pic/{filename}&#34; 
                 i=i+1
-                watermark_Image(pathname,f&quot;{footDir}/out/{i}.jpg&quot;,f&quot;{i}:{wordlist[i]}&quot;) 
+                watermark_Image(pathname,f&#34;{footDir}/out/{i}.jpg&#34;,f&#34;{i}:{wordlist[i]}&#34;) 
                 print(i)    
 
 def word_prepare():
-    wordlist=&quot;young ,funny ,tall ,strong,kind,old,short,thin,who ,Mr,from.,Canada,what,like,know,now,no,principal,strict,smart,active,Miss,lady,so much,fun,quiet,she,he,her,his,very,but,Monday(Mon.),Tuesday(Tue.),Wednesday(Wed.),Thursday(Thu.),Friday(Fri.),day,wait,waiter ,tomorrow,have,on ,do homework,watch TV,read books,often,Saturday,Sunday,often ,sometimes,love,what about ,yeah.,too,cabbage,pork,mutton ,eggplant ,fish,green beans,tofu ,potato,tomato,lunch,we ,menu ,sound ,healthy,tasty,sweet,sour,fresh,salty ,fruit ,grape,now,eat ,empty the trash ,cook the meals,water the flowers,sweep the floor,helpful,at home,wash the windows,make the bed,set the table,wash the clothes,do the dishes ,put away the clothes,have a try,robot ,play chess,use a computer,air-conditioner,curtain ,trash bin ,closet,close,mirror,end table,look at,own,flat,third,bedroom,kitchen,bathroom,in ,on,under ,near ,behind ,over ,in front of ,clothes,work ,tell ,sky,cloud ,mountain ,river ,flower ,grass,lake ,forest ,path ,park,nature park ,farm ,farmer,holiday ,picture,village ,city,house ,bridge ,tree ,road,building ,clean ,air,run ,any ,do morning exercises,eat breakfast ,have English class,play sports,eat dinner,when ,about ,work,evening ,get up,at ,usually,noon ,tell ,go shopping,play the piano,go hiking ,weekend,week ,often ,sometimes,rain ,either ,next ,spring ,summer ,fall ,winter ,season ,which ,best,always ,snow  ,north ,Thanksgiving,swim ,fly kites,skate ,make a Snowman ,plant trees ,why ,because ,sleep ,January ,February ,March ,April ,May ,June ,July ,August ,September,October ,November,December,chart ,birthday,uncle ,first ,second ,third ,fourth ,fifth ,eighth ,ninth,twelfth ,twentieth ,send ,e-card ,her ,able,everyone ,then ,date ,draw pictures,cook dinner,read a book,answer the phone ,talk ,Children's Center,listen to music,clean the room,write a letter,mom ,grandpa,speak to,hold on ,call,study ,fly ,jump ,walk,run,swim,kangaroo,truck,sleep,climb,fight,swing,drink water,climber,take pictures,watch insects,pick up leaves,do an experiment,catch butterflies,woods,ant,interesting,have a look,honey,thing,count insects,collect leaves,write a report,play chess,have a picnic,leave,over there ,by ,foot ,bike,bus ,train ,plane ,ship ,subway ,how,go to school,then ,fifth ,traffic ,traffic light ,traffic rule ,stop ,wait,remember ,get to,find ,difference,same ,every ,country ,always ,mean ,drive ,driver ,side ,English ,Australia ,however ,left ,if ,must ,know,library ,post office ,hospital ,cinema ,bookstore,excuse me ,where ,please ,next to,far ,supermarket ,bank ,after schoo,want ,a pair of ,shoe store ,get off ,minute,north,south ,east ,west ,turn ,right ,left ,straight ,then,twelfth,party ,tell ,start ,take ,next week,this morning,this afternoon,this evening ,tonight ,tomorrow ,take a trip ,read a magazine,theme park,busy ,together ,comic book ,post card,newspaper,magazine ,dictionary ,shoe store,buy ,fruit stand,pet shop,need ,plant ,else ,shop ,hobby ,ride a bike ,dive,make kites ,collect stamps,show ,pen pal ,dear ,twin ,look ,something,must ,fun ,with ,TV reporter ,live ,teach ,go,read ,week ,say ,soon ,singer,writer ,actor,actress ,artist ,TV reporter,show ,engineer ,accountant,policeman,salesperson,cleaner,company ,where,factory,design ,help ,money,tourist,way,motor cycle,police,rain ,cloud ,vapour ,sun ,stream ,come from,shine,become,little,drop,wake up,feel,think,meet,high,other,fall,come out,again,seed ,soil ,sprout,plant ,should,then,garden,easy,put,several,day,see,pot,lovely,get,month,old,still,hardly,little ,tail ,think ,kg(kilogram ,thinner,feet ,size ,wear,meter ,ton ,each ,squid ,lobster ,shark ,deep,seal ,sperm whale ,killer whale ,even ,hurt ,matter ,sore,feel ,sick,nose ,people ,flu ,know,might,worry,medicine,drink,stay,better,soon,tired,excited,angry,happy,bored,sad,trip,fail,test,hear,match,pass,kick ,goal,bounce,off,another,guess,game,last,weekend,to,park,yesterday,return,and ,good ,miss  ,present ,boat,elephant,how,last,relax ,prepare&quot;.split(&quot;,&quot;)
+    wordlist=&#34;young ,funny ,tall ,strong,kind,old,short,thin,who ,Mr,from.,Canada,what,like,know,now,no,principal,strict,smart,active,Miss,lady,so much,fun,quiet,she,he,her,his,very,but,Monday(Mon.),Tuesday(Tue.),Wednesday(Wed.),Thursday(Thu.),Friday(Fri.),day,wait,waiter ,tomorrow,have,on ,do homework,watch TV,read books,often,Saturday,Sunday,often ,sometimes,love,what about ,yeah.,too,cabbage,pork,mutton ,eggplant ,fish,green beans,tofu ,potato,tomato,lunch,we ,menu ,sound ,healthy,tasty,sweet,sour,fresh,salty ,fruit ,grape,now,eat ,empty the trash ,cook the meals,water the flowers,sweep the floor,helpful,at home,wash the windows,make the bed,set the table,wash the clothes,do the dishes ,put away the clothes,have a try,robot ,play chess,use a computer,air-conditioner,curtain ,trash bin ,closet,close,mirror,end table,look at,own,flat,third,bedroom,kitchen,bathroom,in ,on,under ,near ,behind ,over ,in front of ,clothes,work ,tell ,sky,cloud ,mountain ,river ,flower ,grass,lake ,forest ,path ,park,nature park ,farm ,farmer,holiday ,picture,village ,city,house ,bridge ,tree ,road,building ,clean ,air,run ,any ,do morning exercises,eat breakfast ,have English class,play sports,eat dinner,when ,about ,work,evening ,get up,at ,usually,noon ,tell ,go shopping,play the piano,go hiking ,weekend,week ,often ,sometimes,rain ,either ,next ,spring ,summer ,fall ,winter ,season ,which ,best,always ,snow  ,north ,Thanksgiving,swim ,fly kites,skate ,make a Snowman ,plant trees ,why ,because ,sleep ,January ,February ,March ,April ,May ,June ,July ,August ,September,October ,November,December,chart ,birthday,uncle ,first ,second ,third ,fourth ,fifth ,eighth ,ninth,twelfth ,twentieth ,send ,e-card ,her ,able,everyone ,then ,date ,draw pictures,cook dinner,read a book,answer the phone ,talk ,Children&#39;s Center,listen to music,clean the room,write a letter,mom ,grandpa,speak to,hold on ,call,study ,fly ,jump ,walk,run,swim,kangaroo,truck,sleep,climb,fight,swing,drink water,climber,take pictures,watch insects,pick up leaves,do an experiment,catch butterflies,woods,ant,interesting,have a look,honey,thing,count insects,collect leaves,write a report,play chess,have a picnic,leave,over there ,by ,foot ,bike,bus ,train ,plane ,ship ,subway ,how,go to school,then ,fifth ,traffic ,traffic light ,traffic rule ,stop ,wait,remember ,get to,find ,difference,same ,every ,country ,always ,mean ,drive ,driver ,side ,English ,Australia ,however ,left ,if ,must ,know,library ,post office ,hospital ,cinema ,bookstore,excuse me ,where ,please ,next to,far ,supermarket ,bank ,after schoo,want ,a pair of ,shoe store ,get off ,minute,north,south ,east ,west ,turn ,right ,left ,straight ,then,twelfth,party ,tell ,start ,take ,next week,this morning,this afternoon,this evening ,tonight ,tomorrow ,take a trip ,read a magazine,theme park,busy ,together ,comic book ,post card,newspaper,magazine ,dictionary ,shoe store,buy ,fruit stand,pet shop,need ,plant ,else ,shop ,hobby ,ride a bike ,dive,make kites ,collect stamps,show ,pen pal ,dear ,twin ,look ,something,must ,fun ,with ,TV reporter ,live ,teach ,go,read ,week ,say ,soon ,singer,writer ,actor,actress ,artist ,TV reporter,show ,engineer ,accountant,policeman,salesperson,cleaner,company ,where,factory,design ,help ,money,tourist,way,motor cycle,police,rain ,cloud ,vapour ,sun ,stream ,come from,shine,become,little,drop,wake up,feel,think,meet,high,other,fall,come out,again,seed ,soil ,sprout,plant ,should,then,garden,easy,put,several,day,see,pot,lovely,get,month,old,still,hardly,little ,tail ,think ,kg(kilogram ,thinner,feet ,size ,wear,meter ,ton ,each ,squid ,lobster ,shark ,deep,seal ,sperm whale ,killer whale ,even ,hurt ,matter ,sore,feel ,sick,nose ,people ,flu ,know,might,worry,medicine,drink,stay,better,soon,tired,excited,angry,happy,bored,sad,trip,fail,test,hear,match,pass,kick ,goal,bounce,off,another,guess,game,last,weekend,to,park,yesterday,return,and ,good ,miss  ,present ,boat,elephant,how,last,relax ,prepare&#34;.split(&#34;,&#34;)
     newwordlist=[]
     for word in wordlist:
-        word=word.rstrip(&quot; &quot;).lstrip(&quot; &quot;)
+        word=word.rstrip(&#34; &#34;).lstrip(&#34; &#34;)
         if len(word)&gt;3 and len(word)&lt;10:
             newwordlist.append(word)
     return newwordlist
 
-if __name__ == '__main__':
+if __name__ == &#39;__main__&#39;:
     wordlist=word_prepare()
-    list_img(&quot;/Volumes/SAM/&quot;,wordlist)
-
-
+    list_img(&#34;/Volumes/SAM/&#34;,wordlist)
 </code></pre><h3 id="效果如下">效果如下：</h3>
 <p><img src="/img/2022auto/2023-09-21-20-09-23.png" alt="照片加水印"></p>
 <ul>
@@ -163,9 +146,8 @@ if __name__ == '__main__':
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

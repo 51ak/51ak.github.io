@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL常用脚本_审计检查</span></h1>
@@ -85,77 +70,76 @@
 <p>vim run_mysql_queries.sh</p>
 </li>
 </ul>
-<pre><code>#!/bin/bash
+<pre tabindex="0"><code>#!/bin/bash
 
 # --- 配置 ---
 # 默认数据库名，如果需要也可以作为参数传入
-DB_NAME=&quot;dbtest01&quot;
+DB_NAME=&#34;dbtest01&#34;
 # MySQL 客户端命令，根据你的实际情况修改,如果用密码登录，也在这里改
-MYSQL_CMD=&quot;mysql --login-path=dba&quot;
+MYSQL_CMD=&#34;mysql --login-path=dba&#34;
 # ----------------
 
 # 检查是否传入了 IP 地址和端口
-if [ -z &quot;$1&quot; ] || [ -z &quot;$2&quot; ]; then
-  echo &quot;用法: $0 &lt;IP地址&gt; &lt;端口&gt;&quot;
-  echo &quot;例如: $0 10.10.0.0.1 3306&quot;
+if [ -z &#34;$1&#34; ] || [ -z &#34;$2&#34; ]; then
+  echo &#34;用法: $0 &lt;IP地址&gt; &lt;端口&gt;&#34;
+  echo &#34;例如: $0 10.10.0.0.1 3306&#34;
   exit 1
 fi
 
-TARGET_IP=&quot;$1&quot;
-TARGET_PORT=&quot;$2&quot;
+TARGET_IP=&#34;$1&#34;
+TARGET_PORT=&#34;$2&#34;
 
 # 根据 IP 和端口动态生成日志文件名
-LOG_FILE=&quot;output_${TARGET_IP}_${TARGET_PORT}.log&quot;
+LOG_FILE=&#34;output_${TARGET_IP}_${TARGET_PORT}.log&#34;
 
 # 初始化日志文件
-echo &quot;当前时间是: $(date)&quot; &gt; &quot;$LOG_FILE&quot;
-echo &quot;执行实例：${TARGET_IP}:${TARGET_PORT}&quot; &gt;&gt; &quot;$LOG_FILE&quot;
-echo &quot;&quot; &gt;&gt; &quot;$LOG_FILE&quot; # 添加一个空行，使格式更美观
+echo &#34;当前时间是: $(date)&#34; &gt; &#34;$LOG_FILE&#34;
+echo &#34;执行实例：${TARGET_IP}:${TARGET_PORT}&#34; &gt;&gt; &#34;$LOG_FILE&#34;
+echo &#34;&#34; &gt;&gt; &#34;$LOG_FILE&#34; # 添加一个空行，使格式更美观
 
 # 定义执行 SQL 并记录日志的函数
 # 参数1: SQL 查询语句
 execute_sql_and_log() {
-  local sql_query=&quot;$1&quot;
+  local sql_query=&#34;$1&#34;
 
-  echo &quot;&quot; &gt;&gt; &quot;$LOG_FILE&quot;
-  echo &quot;&quot; &gt;&gt; &quot;$LOG_FILE&quot;
-  echo &quot;执行SQL：&quot; &gt;&gt; &quot;$LOG_FILE&quot;
-  echo &quot;$sql_query&quot; &gt;&gt; &quot;$LOG_FILE&quot;
-  echo &quot;-------------------------------------------------------------------------------------&quot; &gt;&gt; &quot;$LOG_FILE&quot;
+  echo &#34;&#34; &gt;&gt; &#34;$LOG_FILE&#34;
+  echo &#34;&#34; &gt;&gt; &#34;$LOG_FILE&#34;
+  echo &#34;执行SQL：&#34; &gt;&gt; &#34;$LOG_FILE&#34;
+  echo &#34;$sql_query&#34; &gt;&gt; &#34;$LOG_FILE&#34;
+  echo &#34;-------------------------------------------------------------------------------------&#34; &gt;&gt; &#34;$LOG_FILE&#34;
   
   # 执行 mysql 命令并将输出追加到日志文件
   # 注意：这里假设 mysqlw 客户端连接成功不会输出到 stderr，错误会输出到 stderr
   # 如果需要更健壮的错误处理，可以检查 $?
-  &quot;$MYSQL_CMD&quot; -h &quot;$TARGET_IP&quot; -P &quot;$TARGET_PORT&quot; &quot;$DB_NAME&quot; -e &quot;$sql_query&quot; &gt;&gt; &quot;$LOG_FILE&quot; 2&gt;&amp;1
+  &#34;$MYSQL_CMD&#34; -h &#34;$TARGET_IP&#34; -P &#34;$TARGET_PORT&#34; &#34;$DB_NAME&#34; -e &#34;$sql_query&#34; &gt;&gt; &#34;$LOG_FILE&#34; 2&gt;&amp;1
   if [ $? -ne 0 ]; then
-    echo &quot;警告: 上述 SQL 命令执行可能失败，请检查日志。&quot; &gt;&gt; &quot;$LOG_FILE&quot;
+    echo &#34;警告: 上述 SQL 命令执行可能失败，请检查日志。&#34; &gt;&gt; &#34;$LOG_FILE&#34;
   fi
 }
 
 # 定义要执行的 SQL 查询数组
 SQL_QUERIES=(
-  &quot;select user, host, plugin from mysql.user;&quot;
-  &quot;show variables like '%connections_control%';&quot;
-  &quot;select user,host from mysql.user;&quot;
-  &quot;show variables like '%password%';&quot;
-  &quot;show variables like '%timeout%';&quot;
-  &quot;show variables like '%have_ssl%';&quot;
-  &quot;show variables where variable_name like 'version';&quot;
-  &quot;show variables like 'log_%';&quot;
-  &quot;show variables like '%logs%';&quot;
-  &quot;show global variables like '%general%';&quot;
-  &quot;show global variables like 'default_password_lifetime';&quot;
+  &#34;select user, host, plugin from mysql.user;&#34;
+  &#34;show variables like &#39;%connections_control%&#39;;&#34;
+  &#34;select user,host from mysql.user;&#34;
+  &#34;show variables like &#39;%password%&#39;;&#34;
+  &#34;show variables like &#39;%timeout%&#39;;&#34;
+  &#34;show variables like &#39;%have_ssl%&#39;;&#34;
+  &#34;show variables where variable_name like &#39;version&#39;;&#34;
+  &#34;show variables like &#39;log_%&#39;;&#34;
+  &#34;show variables like &#39;%logs%&#39;;&#34;
+  &#34;show global variables like &#39;%general%&#39;;&#34;
+  &#34;show global variables like &#39;default_password_lifetime&#39;;&#34;
 )
 
 # 遍历 SQL 查询数组并执行
-for query in &quot;${SQL_QUERIES[@]}&quot;; do
-  execute_sql_and_log &quot;$query&quot;
+for query in &#34;${SQL_QUERIES[@]}&#34;; do
+  execute_sql_and_log &#34;$query&#34;
 done
 
-echo &quot;&quot; &gt;&gt; &quot;$LOG_FILE&quot;
-echo &quot;所有SQL执行完毕。&quot; &gt;&gt; &quot;$LOG_FILE&quot;
-echo &quot;脚本执行完成，日志已保存到: $LOG_FILE&quot;
-
+echo &#34;&#34; &gt;&gt; &#34;$LOG_FILE&#34;
+echo &#34;所有SQL执行完毕。&#34; &gt;&gt; &#34;$LOG_FILE&#34;
+echo &#34;脚本执行完成，日志已保存到: $LOG_FILE&#34;
 </code></pre><ul>
 <li>
 <p><code>chmod +x run_mysql_queries.sh。</code></p>
@@ -164,8 +148,7 @@ echo &quot;脚本执行完成，日志已保存到: $LOG_FILE&quot;
 <p>运行脚本：</p>
 </li>
 </ul>
-<pre><code>./run_mysql_queries.sh 10.25.2.1 3306
-
+<pre tabindex="0"><code>./run_mysql_queries.sh 10.25.2.1 3306
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -186,9 +169,8 @@ echo &quot;脚本执行完成，日志已保存到: $LOG_FILE&quot;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

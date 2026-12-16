@@ -1,69 +1,52 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>视频 on Classic</title>
-    <link>/tags/%E8%A7%86%E9%A2%91/</link>
-    <description>Recent content in 视频 on Classic</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-cn</language>
-    <lastBuildDate>Mon, 22 Jul 2024 00:00:00 +0000</lastBuildDate><atom:link href="/tags/%E8%A7%86%E9%A2%91/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>用ai技术来帮普通人完成扣篮</title>
-      <link>/ai/%E7%94%A8ai%E6%8A%8A%E7%85%A7%E7%89%87%E5%8F%98%E6%88%90%E8%A7%86%E9%A2%91%E6%95%88%E6%9E%9C%E6%83%8A%E4%BA%BA/</link>
-      <pubDate>Mon, 22 Jul 2024 00:00:00 +0000</pubDate>
-      
-      <guid>/ai/%E7%94%A8ai%E6%8A%8A%E7%85%A7%E7%89%87%E5%8F%98%E6%88%90%E8%A7%86%E9%A2%91%E6%95%88%E6%9E%9C%E6%83%8A%E4%BA%BA/</guid>
-      <description> 上周朋友给我拍了一张打篮球的照片 当时我想表演一下扣篮 奈何弹跳能力有限 只留一下朴素的照片 好在有ai技术 弥补了老年人跳不起来的尴尬  原片（照片） 成片（视频）   </description>
-    </item>
-    
-    <item>
-      <title>北大法律大模型ChatLaw发布:中国法律界的智能助手</title>
-      <link>/ai/%E5%8C%97%E5%A4%A7%E6%B3%95%E5%BE%8B%E5%A4%A7%E6%A8%A1%E5%9E%8Bchatlaw/</link>
-      <pubDate>Fri, 07 Jul 2023 00:00:00 +0000</pubDate>
-      
-      <guid>/ai/%E5%8C%97%E5%A4%A7%E6%B3%95%E5%BE%8B%E5%A4%A7%E6%A8%A1%E5%9E%8Bchatlaw/</guid>
-      <description>7月3日 北京大学信息工程学院袁粒课题组+北大兔展AIGC联合实验室两个团队联合发布了ChatLaw 可能是目前国内比较先进的法律大模型 从实际体验来看 1.在国内法律领域比ChatGPT回答得更专业 2.在其他回答上很勉强，比ChatGPT弱很多,有点呆 3.本地部署非常费资源,对机器要求较高 4.性能不佳，每次回答容易卡住且不流畅 考虑到6月27日幂律智能联合智谱AI法律垂直大模型 PowerLawGLM。 还有再早一点开源社区也发布了一些AI法律微调模型 由于ChatGPT的普及，LLMA的开源 而法律行业的规律性，可文本化，可预测性比较强 大语言模型的崛起为普通人的咨询法律相关问题提供了很多便利  关于ChatLaw 信息汇总  官网地址：https://www.chatlaw.cloud/ 论文地址：https://arxiv.org/pdf/2306.16092.pdf GitHub 地址：https://github.com/PKU-YuanGroup/ChatLaw 根源上这个模也还是基于meta公司的LLaMA模型(小扎的这次开源给国内的大语言模型贡献巨大，现在市面上大多数开源模型都是基于Meta开源的LLAMA） 北京大学信息工程学院袁粒课题组 北大-兔展AIGC联合实验室联合发布 主要团队成员： Jiaxi Cui Zongjian Li Yang Yan Bohua Chen Li Yuan  这是官方宣传视频   这是实际体验&amp;hellip;  问了一个踩到狗屎的问题，等了5分钟，还卡在这   ChatLaw的版本  共有三个版本，分别如下： ChatLaw-13B，为学术 demo 版，基于姜子牙 Ziya-LLaMA-13B-v1 训练而来，中文各项表现很好。但是，逻辑复杂的法律问答效果不佳，需要用更大参数的模型来解决； ChatLaw-33B，也为学术 demo 版，基于 Anima-33B 训练而来，逻辑推理能力大幅提升。但是，由于 Anima 的中文语料过少，问答时常会出现英文数据； ChatLaw-Text2Vec，使用 93w 条判决案例做成的数据集，基于 BERT 训练了一个相似度匹配模型，可以将用户提问信息和对应的法条相匹配。  普通人怎么用上ChatLaw  方法1.官网上申请内测 https://www.</description>
-    </item>
-    
-    <item>
-      <title>人工智能平台top580.com使用说明_生成视频</title>
-      <link>/ai/%E8%A6%81%E5%81%9A%E4%B8%80%E4%B8%AA%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%B9%B3%E5%8F%B0_8/</link>
-      <pubDate>Tue, 27 Jun 2023 00:00:00 +0000</pubDate>
-      
-      <guid>/ai/%E8%A6%81%E5%81%9A%E4%B8%80%E4%B8%AA%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%B9%B3%E5%8F%B0_8/</guid>
-      <description>准备工作  1.打开www.top580.com 2.登入系统 这一步参见文档:注册和登录的详细说明  2.登入系统  这一步参见文档:注册和登录的详细说明  教学视频   </description>
-    </item>
-    
-    <item>
-      <title>MySQL原理_innodb存储格式详解(二)</title>
-      <link>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A32/</link>
-      <pubDate>Wed, 11 Mar 2020 00:00:00 +0000</pubDate>
-      
-      <guid>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A32/</guid>
-      <description>MySQL用page页来管理和存储数据文件，这些page页是如何被组织起来的，真实的数据(data,index) 真实是怎么存放在ibd文件和内存中的呢，了解存储格式，将帮助我们更好的理解MySQL是如何工作的，从而更好的理解其他数据库知识点（索引，MVCC,等等），本视频中我将利用Python脚本把这些难以理解的数据页解析出来并图形化展示给大家，望大家知其然而知其所以然
-视频较长，分两段录制，录制时音量较小，注意控制下声音大小。
-  下面是分析.idb文件的脚本，执行结果的明细部分</description>
-    </item>
-    
-    <item>
-      <title>MySQL原理_innodb存储格式详解(一)</title>
-      <link>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3/</link>
-      <pubDate>Tue, 10 Mar 2020 00:00:00 +0000</pubDate>
-      
-      <guid>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3/</guid>
-      <description>MySQL用page页来管理和存储数据文件，这些page页是如何被组织起来的，真实的数据(data,index) 真实是怎么存放在ibd文件和内存中的呢，了解存储格式，将帮助我们更好的理解MySQL是如何工作的，从而更好的理解其他数据库知识点（索引，MVCC,等等），本视频中我将利用Python脚本把这些难以理解的数据页解析出来并图形化展示给大家，望大家知其然而知其所以然
-视频较长，分两段录制，录制时音量较小，注意控制下声音大小。
-  核心问题：MySQL（*innodb)是如何组织，存储表数据的？
-innodb单表最大能到多少，为什么？
-为什么innodb数据文件的大小始终可以被16384整除？
-int 和bigint 差别有多大?
-varchar(10) 和varchar(100) 差别有多大？varchar(1000)呢? TEXT 呢?
-1页(page)=基本单位，存储和读取的核心，每页大小默认：16k
-1区(extend)=64页,64*16k=1M
-1组(space)=256区, 256*1M=256M
-每个page都有个编号，整型最大 2^32 x 16k = 64T （单表大小上限）
-下面是分析.idb文件的脚本，执行结果截图 </description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>视频 on Classic</title>
+		<link>/tags/%E8%A7%86%E9%A2%91/</link>
+		<description>Recent content in 视频 on Classic</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 22 Jul 2024 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/tags/%E8%A7%86%E9%A2%91/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>用ai技术来帮普通人完成扣篮</title>
+				<link>/ai/%E7%94%A8ai%E6%8A%8A%E7%85%A7%E7%89%87%E5%8F%98%E6%88%90%E8%A7%86%E9%A2%91%E6%95%88%E6%9E%9C%E6%83%8A%E4%BA%BA/</link>
+				<pubDate>Mon, 22 Jul 2024 00:00:00 +0000</pubDate>
+				<guid>/ai/%E7%94%A8ai%E6%8A%8A%E7%85%A7%E7%89%87%E5%8F%98%E6%88%90%E8%A7%86%E9%A2%91%E6%95%88%E6%9E%9C%E6%83%8A%E4%BA%BA/</guid>
+				<description>&lt;ul&gt;&#xA;&lt;li&gt;上周朋友给我拍了一张打篮球的照片&lt;/li&gt;&#xA;&lt;li&gt;当时我想表演一下扣篮&lt;/li&gt;&#xA;&lt;li&gt;奈何弹跳能力有限&lt;/li&gt;&#xA;&lt;li&gt;只留一下朴素的照片&lt;/li&gt;&#xA;&lt;li&gt;好在有ai技术&lt;/li&gt;&#xA;&lt;li&gt;弥补了老年人跳不起来的尴尬&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;原片照片&#34;&gt;原片（照片）&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/862000000862101721702639.png&#34; alt=&#34;假装在扣篮&#34;&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;成片视频&#34;&gt;成片（视频）&lt;/h2&gt;&#xA;&#xA;&lt;div style=&#34;position:relative; padding-bottom:75%; width:100%; height:0&#34;&gt;&#xA;    &lt;iframe src=&#34;//player.bilibili.com/player.html?bvid=BV1HN8eeYEKh&amp;amp;page=&#34; scrolling=&#34;no&#34; border=&#34;0&#34; frameborder=&#34;no&#34; framespacing=&#34;0&#34; allowfullscreen=&#34;true&#34; style=&#34;position:absolute; height: 100%; width: 100%;&#34;&gt;&lt;/iframe&gt;&#xA;&lt;/div&gt;</description>
+			</item>
+			<item>
+				<title>北大法律大模型ChatLaw发布:中国法律界的智能助手</title>
+				<link>/ai/%E5%8C%97%E5%A4%A7%E6%B3%95%E5%BE%8B%E5%A4%A7%E6%A8%A1%E5%9E%8Bchatlaw/</link>
+				<pubDate>Fri, 07 Jul 2023 00:00:00 +0000</pubDate>
+				<guid>/ai/%E5%8C%97%E5%A4%A7%E6%B3%95%E5%BE%8B%E5%A4%A7%E6%A8%A1%E5%9E%8Bchatlaw/</guid>
+				<description>&lt;ul&gt;&#xA;&lt;li&gt;7月3日 &lt;code&gt;北京大学信息工程学院袁粒课题组+北大兔展AIGC联合实验室&lt;/code&gt;两个团队联合发布了ChatLaw&lt;/li&gt;&#xA;&lt;li&gt;可能是目前国内比较先进的法律大模型&lt;/li&gt;&#xA;&lt;li&gt;从实际体验来看&lt;/li&gt;&#xA;&lt;li&gt;1.在国内法律领域比ChatGPT回答得&lt;code&gt;更专业&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;2.在其他回答上很勉强，比ChatGPT弱很多,&lt;code&gt;有点呆&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;3.本地部署非常费资源,对&lt;code&gt;机器要求较高&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;4.性能不佳，每次回答容易卡住且&lt;code&gt;不流畅&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;考虑到6月27日幂律智能联合智谱AI法律垂直大模型 PowerLawGLM。&lt;/li&gt;&#xA;&lt;li&gt;还有再早一点开源社区也发布了一些AI法律微调模型&lt;/li&gt;&#xA;&lt;li&gt;由于ChatGPT的普及，LLMA的开源&lt;/li&gt;&#xA;&lt;li&gt;而法律行业的规律性，可文本化，可预测性比较强&lt;/li&gt;&#xA;&lt;li&gt;大语言模型的崛起为普通人的咨询法律相关问题提供了很多便利&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2022auto/2023-07-07-16-35-11.png&#34; alt=&#34;官网&#34;&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;关于chatlaw&#34;&gt;关于ChatLaw&lt;/h2&gt;&#xA;&lt;h3 id=&#34;信息汇总&#34;&gt;信息汇总&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;官网地址：https://www.chatlaw.cloud/&lt;/li&gt;&#xA;&lt;li&gt;论文地址：https://arxiv.org/pdf/2306.16092.pdf&lt;/li&gt;&#xA;&lt;li&gt;GitHub 地址：https://github.com/PKU-YuanGroup/ChatLaw&lt;/li&gt;&#xA;&lt;li&gt;根源上这个模也还是基于meta公司的LLaMA模型(小扎的这次开源给国内的大语言模型贡献巨大，现在市面上大多数开源模型都是基于Meta开源的LLAMA）&lt;/li&gt;&#xA;&lt;li&gt;北京大学信息工程学院袁粒课题组&lt;/li&gt;&#xA;&lt;li&gt;北大-兔展AIGC联合实验室联合发布&lt;/li&gt;&#xA;&lt;li&gt;主要团队成员：&lt;/li&gt;&#xA;&lt;li&gt;Jiaxi Cui&lt;/li&gt;&#xA;&lt;li&gt;Zongjian Li&lt;/li&gt;&#xA;&lt;li&gt;Yang Yan&lt;/li&gt;&#xA;&lt;li&gt;Bohua Chen&lt;/li&gt;&#xA;&lt;li&gt;Li Yuan&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;这是官方宣传视频&#34;&gt;这是官方宣传视频&lt;/h3&gt;&#xA;&#xA;&lt;div style=&#34;position:relative; padding-bottom:75%; width:100%; height:0&#34;&gt;&#xA;    &lt;iframe src=&#34;//player.bilibili.com/player.html?bvid=BV1XX4y1H7go&amp;amp;page=&#34; scrolling=&#34;no&#34; border=&#34;0&#34; frameborder=&#34;no&#34; framespacing=&#34;0&#34; allowfullscreen=&#34;true&#34; style=&#34;position:absolute; height: 100%; width: 100%;&#34;&gt;&lt;/iframe&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;h3 id=&#34;这是实际体验&#34;&gt;这是实际体验&amp;hellip;&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;问了一个踩到狗屎的问题，等了5分钟，还卡在这&#xA;&lt;img src=&#34;/img/2022auto/2023-07-07-19-01-39.png&#34; alt=&#34;实际体验&#34;&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;chatlaw的版本&#34;&gt;ChatLaw的版本&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;共有三个版本，分别如下：&lt;/li&gt;&#xA;&lt;li&gt;ChatLaw-13B，为学术 demo 版，基于姜子牙 Ziya-LLaMA-13B-v1 训练而来，中文各项表现很好。但是，逻辑复杂的法律问答效果不佳，需要用更大参数的模型来解决；&lt;/li&gt;&#xA;&lt;li&gt;ChatLaw-33B，也为学术 demo 版，基于 Anima-33B 训练而来，逻辑推理能力大幅提升。但是，由于 Anima 的中文语料过少，问答时常会出现英文数据；&lt;/li&gt;&#xA;&lt;li&gt;ChatLaw-Text2Vec，使用 93w 条判决案例做成的数据集，基于 BERT 训练了一个相似度匹配模型，可以将用户提问信息和对应的法条相匹配。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;普通人怎么用上chatlaw&#34;&gt;普通人怎么用上ChatLaw&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;方法1.官网上申请内测 &lt;a href=&#34;https://www.chatlaw.cloud/&#34;&gt;https://www.chatlaw.cloud/&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;方法2.在本地找机器（要有显卡）部署一个&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;chatlaw训练&#34;&gt;ChatLaw训练&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2022auto/2023-07-07-18-53-19.png&#34; alt=&#34;ChatLaw训练&#34;&gt;&lt;/p&gt;&#xA;&lt;h4 id=&#34;训练的方式&#34;&gt;训练的方式&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;因为ChatLaw的开源并不彻底，犹抱琵琶全遮面&lt;/li&gt;&#xA;&lt;li&gt;从已有的信息来说&lt;/li&gt;&#xA;&lt;li&gt;1.基于已有案例数据，生成向量&lt;/li&gt;&#xA;&lt;li&gt;2.再从法律法规中匹配&lt;/li&gt;&#xA;&lt;li&gt;3.从匹配完的结果中得到Q和A.&lt;/li&gt;&#xA;&lt;li&gt;4.用QA来训练&lt;/li&gt;&#xA;&lt;li&gt;以下是三种他们公开的数据Demo&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h4 id=&#34;训练源数据json&#34;&gt;训练源数据.json&lt;/h4&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;{&amp;#34;q&amp;#34;: &amp;#34;指控，2020年3月31日23时许，被告人蒋李饮酒后驾驶号牌为川FUXX＊＊的小型轿车在泔溪镇集镇街路段起步过程中，碰撞停靠在路边的辽AXX＊＊号小型汽车、渝HSX＊＊号小型汽车、渝H0XX＊＊号小型汽车以及一辆无号牌轻便二轮摩托车，发生致四车不同程度受损的事故。交通事故发生后，蒋李驾车驶离现场，后经朋友电话联系又主动返回现场接受交巡警处理，次日02时08分许，民警将蒋李带至酉阳县人民医院抽取其静脉血送检。2020年4月2日经湘西州龙腾司法鉴定中心鉴定，蒋李血液中检出乙醇，含量为192.2600mg／100ml。被告人蒋李系主动到案。公诉机关认为，被告人蒋李醉酒驾驶机动车发生交通事故，其行为触犯了《中华人民共和国刑法》第一百三十三条之一之规定，犯罪事实清楚，证据确实、充分，应当以危险驾驶罪追究其刑事责任。蒋李主动到案并如实供述犯罪事实，依据《中华人民共和国刑法》第六十七条第一款的规定，系自首，可以从轻或减轻处罚；蒋李已赔偿被害人损失，可酌定从轻处罚，蒋李自愿认罪认罚，依据《中华人民共和国刑事诉讼法》第十五条，可以从宽处理。综上，建议判处蒋李拘役四个月，并处罚金8000元。公诉机关提交了受案登记表、立案决定书、户籍信息、到案经过、酒精呼气测试结果单、车辆照片、接受证据材料清单、驾驶证查询结果单、机动车信息查询结果单、赔偿协议书、事故认定书、血液样本提取登记表、提取笔录、封存笔录、鉴定意见，证人罗某的证言，被害人郭某1、郭某2、石某、刘某等人的陈述，被告人蒋李的供述与辩解，光盘等&amp;#34;, &amp;#34;crime&amp;#34;: [&amp;#34;危险驾驶罪&amp;#34;]}&#xA;{&amp;#34;q&amp;#34;: &amp;#34;指控，2020年6月4日12时许，被告人于某某以非法占有为目的，翻墙进入井陉县郝某家中，将被害人郝某放在家中北屋沙发上正充电的一部OPPO牌A11型号手机盗走。经井陉县价格认证中心价格认定该手机价值1350元。现被盗手机已被公安机关追回并发还给被害人。被告人于某某能够如实供述犯罪事实，并自愿认罪认罚。被告人于某某以非法占有为目的，入户盗窃他人财物，其行为触犯了《中华人民共和国刑法》第二百七十五条的规定，应当以盗窃罪追究其刑事责任。被告人于某某曾因犯罪被判刑，入户盗窃价值1350元手机，自愿如实供述涉嫌的犯罪事实，对指控的犯罪没有异议，接受刑事处罚，建议判处被告人于某某有期徒刑六个月，并处罚金二千元。提起公诉，请依法判处。\n被告人于某某对起诉书指控的犯罪事实、罪名均&amp;#34;, &amp;#34;crime&amp;#34;: [&amp;#34;盗窃罪&amp;#34;]}&#xA;{&amp;#34;q&amp;#34;: &amp;#34;指控：\n1、2020年1月下旬的一天，在本溪市溪湖区瑞鑫家园38号楼楼前，因被害人金某的一辆黑色捷达车停在被告人陶冶家窗户正对面，被告人陶冶持刀将该车车漆划坏，经本溪市价格认证中心认定，车辆损失价值人民币2500元。\n2、2020年4月末的一天，在本溪市溪湖区瑞鑫家园38号楼楼前，因被害人隋某的一台白色吉普车停在被告人陶冶家窗户下面，被告人陶冶持刀将该车车漆划坏，经本溪市价格认证中心认定，车辆损失价值人民币3500元。\n3、2020年8月30日8时许，在本溪市溪湖区后湖早市，被告人陶冶趁被害人魏某买菜时不备，将魏某裤子兜内的手机盗走，经本溪市价格认证中心认定，被盗手机价值人民币700元。\n案发后，被告人陶冶被抓获归案；被盗手机已扣押并发还被害人。经辽宁省精神卫生中心法医司法鉴定所鉴定，被告人陶冶酒精致人格改变，作案时具有完全刑事责任能力。\n公诉机关认为，被告人陶冶无视国家法律，在公共场所扒窃，其行为触犯了《中华人民共和国刑法》第二百六十四条的规定，应当以盗窃罪追究其刑事责任，并建议判处被告人陶冶拘役二个月，并处罚金人民币一千元；被告人陶冶故意毁坏公私财物，数额较大，其行为触犯了《中华人民共和国刑法》第二百七十五条的规定，应当以故意毁坏财物罪追究其刑事责任，并建议判处被告人陶冶有期徒刑六个月，数罪并罚，决定执行有期徒刑六个月，并处罚金人民币一千元。公诉机关提交了被告人陶冶的供述，被害人金某、隋某、魏某的陈述，受案登记表，立案决定书，户籍证明，前科情况，行政处罚决定书，调取证据通知书及清单，情况说明，扣押决定书、扣押清单，指认划伤车辆地点照片，指认作案工具照片，证据保全决定书及清单，解除证据保全决定书及清单，指认盗窃手机照片，指认作案现场照片，被害人指认车辆被划伤时的停车位置的照片，本溪市价格认证中心价格认定结论书，鉴定意见通知书，辽宁省精神卫生中心法医司法鉴定所司法鉴定意见书，案件来源及归案经过等&amp;#34;, &amp;#34;crime&amp;#34;: [&amp;#34;盗窃罪&amp;#34;]}&#xA;{&amp;#34;q&amp;#34;: &amp;#34;审理查明，公诉机关指控被告人张利民故意伤害的事实清楚，证据确实、充分，本院予以确认。原告人袁术吉在2020年3月18日起到4月下旬，先后到佛山市南海区第四人民医院、南方医科大学附属南海医院佛山市南海区人民医院、佛山市第一人民医院进行门诊治疗，医嘱累计建议休息31天。袁术吉受伤前每月工资3100元。\n&amp;#34;, &amp;#34;crime&amp;#34;: [&amp;#34;故意伤害罪&amp;#34;]}&#xA;{&amp;#34;q&amp;#34;: &amp;#34;审理查明，2019年5月12日21时许，被告人方永光因盖房问题来到被害人方某1家门口，用脚踹方某1家后门，方某1开门后，方永光持菜刀砍方某1，致使方某1面部、左额及左手等处受伤。经乐清市公安局司法鉴定中心鉴定，方某1之损伤程度为轻伤一级。\n另查明，2019年10月21日方永光被公安机关查获。\n&amp;#34;, &amp;#34;crime&amp;#34;: [&amp;#34;故意伤害罪&amp;#34;]}&#xA;...&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h4 id=&#34;法律咨询json&#34;&gt;法律咨询.json&lt;/h4&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;{&amp;#34;meta_instruction&amp;#34;: &amp;#34;你一个名叫ChatLAW，由北京大学团队开发的人工智能助理：\n- 你旨在提供有无害且准确的回答。\n- 你必须拒绝回答非法的问题。\n- 你的回应不能含糊、指责、粗鲁、有争议、离题或防御性。\n- 你的回应必须有礼貌。&amp;#34;, &amp;#34;plugins&amp;#34;: [], &amp;#34;chat&amp;#34;: [{&amp;#34;咨询者&amp;#34;: &amp;#34;请告诉我背叛国家罪刑法条文&amp;#34;, &amp;#34;ChatLAW&amp;#34;: &amp;#34;根据《中华人民共和国刑法》第一百零二条 勾结外国，危害中华人民共和国的主权、领土完整和安全的，处无期徒刑或者十年以上有期徒刑。与境外机构、组织、个人相勾结，犯前款罪的，依照前款的规定处罚。&amp;#34;}], &amp;#34;subject&amp;#34;: &amp;#34;法律咨询&amp;#34;}&#xA;{&amp;#34;meta_instruction&amp;#34;: &amp;#34;你一个名叫ChatLAW，由北京大学团队开发的人工智能助理：\n- 你旨在提供有无害且准确的回答。\n- 你必须拒绝回答非法的问题。\n- 你的回应不能含糊、指责、粗鲁、有争议、离题或防御性。\n- 你的回应必须有礼貌。&amp;#34;, &amp;#34;plugins&amp;#34;: [], &amp;#34;chat&amp;#34;: [{&amp;#34;咨询者&amp;#34;: &amp;#34;背叛国家罪的主体&amp;#34;, &amp;#34;ChatLAW&amp;#34;: &amp;#34;本罪的主体只能是具有中华人民共和国国籍的人，即中国公民。外国人不能成为本罪的主体，但可以成为本罪的共犯。能够成为本罪主体的中国公民，主要是那些混入我党、政、军机关内部，窃据要职、掌握重要权力的人或者有重大政治影响的人。普通公民一般情况下很难危害到国家的主权、领土完整和安全，但由于本法并未规定本罪主体必须具有特殊身份，普通公民也可以成为本罪的主体。&amp;#34;}], &amp;#34;subject&amp;#34;: &amp;#34;法律咨询&amp;#34;}&#xA;{&amp;#34;meta_instruction&amp;#34;: &amp;#34;你一个名叫ChatLAW，由北京大学团队开发的人工智能助理：\n- 你旨在提供有无害且准确的回答。\n- 你必须拒绝回答非法的问题。\n- 你的回应不能含糊、指责、粗鲁、有争议、离题或防御性。\n- 你的回应必须有礼貌。&amp;#34;, &amp;#34;plugins&amp;#34;: [], &amp;#34;chat&amp;#34;: [{&amp;#34;咨询者&amp;#34;: &amp;#34;背叛国家罪的主观方面&amp;#34;, &amp;#34;ChatLAW&amp;#34;: &amp;#34;本罪在主观方面表现为故意，即明知自己勾结外国、境外机构、组织、个人实施的行为危害中国的主权、领土完整和安全，而希望或者放任这种危害后果的发生。本法将1979年刑法第91条中的阴谋一词删去，将行为人与外国进行密谋策划这种事实上的犯罪预备行为(犯罪行为的一部分)包含于勾结外国，危害国家的主权、领土完整和安全的活动之中。因此，只要行为人实施了勾结外国，危害中华人民共和国的主权、领土完整和安全的行为，不管处于策划阶段，还是边策划边实施，都不影响构成本罪。&amp;#34;}], &amp;#34;subject&amp;#34;: &amp;#34;法律咨询&amp;#34;}&#xA;...&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;{&amp;#34;meta_instruction&amp;#34;: &amp;#34;你一个名叫ChatLAW，由北京大学团队开发的人工智能助理：\n- 你旨在提供有无害且准确的回答。\n- 你必须拒绝回答非法的问题。\n- 你的回应不能含糊、指责、粗鲁、有争议、离题或防御性。\n- 你的回应必须有礼貌。&amp;#34;, &amp;#34;plugins&amp;#34;: [], &amp;#34;chat&amp;#34;: [{&amp;#34;咨询者&amp;#34;: &amp;#34;如果一个外国人在中国策动或帮助中国公民投敌叛变，会被如何处罚？&amp;#34;, &amp;#34;ChatLAW&amp;#34;: &amp;#34;外国人策动或帮助中国公民投敌叛变的，应以投敌叛变罪的共犯论处。具体的刑罚应根据其具体行为的性质、情节等进行裁量。&amp;#34;}], &amp;#34;subject&amp;#34;: &amp;#34;法律咨询&amp;#34;}&#xA;{&amp;#34;meta_instruction&amp;#34;: &amp;#34;你一个名叫ChatLAW，由北京大学团队开发的人工智能助理：\n- 你旨在提供有无害且准确的回答。\n- 你必须拒绝回答非法的问题。\n- 你的回应不能含糊、指责、粗鲁、有争议、离题或防御性。\n- 你的回应必须有礼貌。&amp;#34;, &amp;#34;plugins&amp;#34;: [], &amp;#34;chat&amp;#34;: [{&amp;#34;咨询者&amp;#34;: &amp;#34;如果一个未成年人参与投敌叛变行为，会被如何处罚？&amp;#34;, &amp;#34;ChatLAW&amp;#34;: &amp;#34;未成年人在达到法定刑事责任年龄前犯罪，应当依法适用少年保护法的相关规定进行处理，具体包括教育、改造、感化等。&amp;#34;}], &amp;#34;subject&amp;#34;: &amp;#34;法律咨询&amp;#34;}&#xA;{&amp;#34;meta_instruction&amp;#34;: &amp;#34;你一个名叫ChatLAW，由北京大学团队开发的人工智能助理：\n- 你旨在提供有无害且准确的回答。\n- 你必须拒绝回答非法的问题。\n- 你的回应不能含糊、指责、粗鲁、有争议、离题或防御性。\n- 你的回应必须有礼貌。&amp;#34;, &amp;#34;plugins&amp;#34;: [], &amp;#34;chat&amp;#34;: [{&amp;#34;咨询者&amp;#34;: &amp;#34;一个中国公民被外国势力控制，在被迫的情况下投降敌人，是否构成投敌叛变罪？&amp;#34;, &amp;#34;ChatLAW&amp;#34;: &amp;#34;如果行为人被迫投降敌人，不能认定其具有故意危害国家安全的意图，不构成投敌叛变罪。&amp;#34;}], &amp;#34;subject&amp;#34;: &amp;#34;法律咨询&amp;#34;}&#xA;{&amp;#34;meta_instruction&amp;#34;: &amp;#34;你一个名叫ChatLAW，由北京大学团队开发的人工智能助理：\n- 你旨在提供有无害且准确的回答。\n- 你必须拒绝回答非法的问题。\n- 你的回应不能含糊、指责、粗鲁、有争议、离题或防御性。\n- 你的回应必须有礼貌。&amp;#34;, &amp;#34;plugins&amp;#34;: [], &amp;#34;chat&amp;#34;: [{&amp;#34;咨询者&amp;#34;: &amp;#34;一个中国公民在不知情的情况下被外国情报机构收买并被控制，后被迫投降敌人，是否构成投敌叛变罪？&amp;#34;, &amp;#34;ChatLAW&amp;#34;: &amp;#34;如果行为人被收买、被控制后被迫投降敌人，不能认定其具有故意危害国家安全的意图，不构成投敌叛变罪。&amp;#34;}], &amp;#34;subject&amp;#34;: &amp;#34;法律咨询&amp;#34;}&#xA;{&amp;#34;meta_instruction&amp;#34;: &amp;#34;你一个名叫ChatLAW，由北京大学团队开发的人工智能助理：\n- 你旨在提供有无害且准确的回答。\n- 你必须拒绝回答非法的问题。\n- 你的回应不能含糊、指责、粗鲁、有争议、离题或防御性。\n- 你的回应必须有礼貌。&amp;#34;, &amp;#34;plugins&amp;#34;: [], &amp;#34;chat&amp;#34;: [{&amp;#34;咨询者&amp;#34;: &amp;#34;如果一个人在境外与敌对国家或敌方联络，但并未实施投敌叛变行为，是否构成投敌叛变罪？&amp;#34;, &amp;#34;ChatLAW&amp;#34;: &amp;#34;如果行为人只是在境外与敌对国家或敌方联络，但并未实施投敌叛变行为，不能认定其构成投敌叛变罪。但如果其行为已经涉及到危害国家安全的行为，应当依法追究其法律责任。&amp;#34;}], &amp;#34;subject&amp;#34;: &amp;#34;法律咨询&amp;#34;}&#xA;...&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;法律ai&#34;&gt;法律AI&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;这个法律模型在今年三月份也想过训练一个&lt;/li&gt;&#xA;&lt;li&gt;但是受限于客观条件（数据来源,硬件显卡,时间）&lt;/li&gt;&#xA;&lt;li&gt;当时的设想是用爬虫去收集《法律文书网》的判决文书&lt;/li&gt;&#xA;&lt;li&gt;然后用这些数据清洗训练&lt;/li&gt;&#xA;&lt;li&gt;这个需要的时间和成本都很大&lt;/li&gt;&#xA;&lt;li&gt;所以一直没开始&lt;/li&gt;&#xA;&lt;li&gt;北大的这个研究生团队做的东西比我想象中的要好&lt;/li&gt;&#xA;&lt;li&gt;虽然是基于Meta公司的llma训练的&lt;/li&gt;&#xA;&lt;li&gt;虽然开源不彻底&lt;/li&gt;&#xA;&lt;li&gt;但肯定是有用的&lt;/li&gt;&#xA;&lt;li&gt;模型训练用到的法律数据文件是很有价值的&lt;/li&gt;&#xA;&lt;li&gt;国内的这种开源大模型还是学术机构来做比较好&lt;/li&gt;&#xA;&lt;li&gt;有钱有闲，而且也很容易有商业化的回报&lt;/li&gt;&#xA;&lt;li&gt;我很看好。&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+			<item>
+				<title>人工智能平台top580.com使用说明_生成视频</title>
+				<link>/ai/%E8%A6%81%E5%81%9A%E4%B8%80%E4%B8%AA%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%B9%B3%E5%8F%B0_8/</link>
+				<pubDate>Tue, 27 Jun 2023 00:00:00 +0000</pubDate>
+				<guid>/ai/%E8%A6%81%E5%81%9A%E4%B8%80%E4%B8%AA%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%B9%B3%E5%8F%B0_8/</guid>
+				<description>&lt;h2 id=&#34;准备工作&#34;&gt;准备工作&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;1.打开www.top580.com&lt;/li&gt;&#xA;&lt;li&gt;2.登入系统&lt;/li&gt;&#xA;&lt;li&gt;这一步参见文档:&lt;a href=&#34;https://www.dboop.com/book/%E8%A6%81%E5%81%9A%E4%B8%80%E4%B8%AA%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%B9%B3%E5%8F%B0_4/&#34;&gt;注册和登录的详细说明&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h4 id=&#34;2登入系统&#34;&gt;2.登入系统&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;这一步参见文档:&lt;a href=&#34;https://www.dboop.com/book/%E8%A6%81%E5%81%9A%E4%B8%80%E4%B8%AA%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%B9%B3%E5%8F%B0_4/&#34;&gt;注册和登录的详细说明&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;教学视频&#34;&gt;教学视频&lt;/h2&gt;&#xA;&#xA;&lt;div style=&#34;position:relative; padding-bottom:75%; width:100%; height:0&#34;&gt;&#xA;    &lt;iframe src=&#34;//player.bilibili.com/player.html?bvid=BV1bs4y1F7vy&amp;amp;page=&#34; scrolling=&#34;no&#34; border=&#34;0&#34; frameborder=&#34;no&#34; framespacing=&#34;0&#34; allowfullscreen=&#34;true&#34; style=&#34;position:absolute; height: 100%; width: 100%;&#34;&gt;&lt;/iframe&gt;&#xA;&lt;/div&gt;</description>
+			</item>
+			<item>
+				<title>MySQL原理_innodb存储格式详解(二)</title>
+				<link>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A32/</link>
+				<pubDate>Wed, 11 Mar 2020 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A32/</guid>
+				<description>&lt;p&gt;MySQL用page页来管理和存储数据文件，这些page页是如何被组织起来的，真实的数据(data,index) 真实是怎么存放在ibd文件和内存中的呢，了解存储格式，将帮助我们更好的理解MySQL是如何工作的，从而更好的理解其他数据库知识点（索引，MVCC,等等），本视频中我将利用Python脚本把这些难以理解的数据页解析出来并图形化展示给大家，望大家知其然而知其所以然&lt;/p&gt;&#xA;&lt;p&gt;视频较长，分两段录制，录制时音量较小，注意控制下声音大小。&lt;/p&gt;&#xA;&#xA;&lt;div style=&#34;position:relative; padding-bottom:75%; width:100%; height:0&#34;&gt;&#xA;    &lt;iframe src=&#34;//player.bilibili.com/player.html?bvid=BV14B4y18763&amp;amp;page=&#34; scrolling=&#34;no&#34; border=&#34;0&#34; frameborder=&#34;no&#34; framespacing=&#34;0&#34; allowfullscreen=&#34;true&#34; style=&#34;position:absolute; height: 100%; width: 100%;&#34;&gt;&lt;/iframe&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;p&gt;下面是分析.idb文件的脚本，执行结果的明细部分&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2020/mysqlinnopage02.jpeg&#34; alt=&#34;mysqlinnopage02&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2020/mysqlinnopage03.jpeg&#34; alt=&#34;mysqlinnopage03&#34;&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>MySQL原理_innodb存储格式详解(一)</title>
+				<link>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3/</link>
+				<pubDate>Tue, 10 Mar 2020 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3/</guid>
+				<description>&lt;p&gt;MySQL用page页来管理和存储数据文件，这些page页是如何被组织起来的，真实的数据(data,index) 真实是怎么存放在ibd文件和内存中的呢，了解存储格式，将帮助我们更好的理解MySQL是如何工作的，从而更好的理解其他数据库知识点（索引，MVCC,等等），本视频中我将利用Python脚本把这些难以理解的数据页解析出来并图形化展示给大家，望大家知其然而知其所以然&lt;/p&gt;&#xA;&lt;p&gt;视频较长，分两段录制，录制时音量较小，注意控制下声音大小。&lt;/p&gt;&#xA;&#xA;&lt;div style=&#34;position:relative; padding-bottom:75%; width:100%; height:0&#34;&gt;&#xA;    &lt;iframe src=&#34;//player.bilibili.com/player.html?bvid=BV1dB4y187Tw&amp;amp;page=&#34; scrolling=&#34;no&#34; border=&#34;0&#34; frameborder=&#34;no&#34; framespacing=&#34;0&#34; allowfullscreen=&#34;true&#34; style=&#34;position:absolute; height: 100%; width: 100%;&#34;&gt;&lt;/iframe&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;p&gt;核心问题：MySQL（*innodb)是如何组织，存储表数据的？&lt;/p&gt;&#xA;&lt;p&gt;innodb单表最大能到多少，为什么？&lt;/p&gt;&#xA;&lt;p&gt;为什么innodb数据文件的大小始终可以被16384整除？&lt;/p&gt;&#xA;&lt;p&gt;int 和bigint 差别有多大?&lt;/p&gt;&#xA;&lt;p&gt;varchar(10) 和varchar(100) 差别有多大？varchar(1000)呢? TEXT 呢?&lt;/p&gt;&#xA;&lt;p&gt;1页(page)=基本单位，存储和读取的核心，每页大小默认：16k&lt;/p&gt;&#xA;&lt;p&gt;1区(extend)=64页,64*16k=1M&lt;/p&gt;&#xA;&lt;p&gt;1组(space)=256区, 256*1M=256M&lt;/p&gt;&#xA;&lt;p&gt;每个page都有个编号，整型最大 2^32 x 16k = 64T （单表大小上限）&lt;/p&gt;&#xA;&lt;p&gt;下面是分析.idb文件的脚本，执行结果截图&#xA;&lt;img src=&#34;/img/2020/mysqlinnopage01.jpeg&#34; alt=&#34;mysqlinnopage01&#34;&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

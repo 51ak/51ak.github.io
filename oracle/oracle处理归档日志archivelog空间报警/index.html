@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">Oracle处理归档日志archivelog空间报警</span></h1>
@@ -72,26 +57,22 @@
 
   <main>
     <h2 id="查看归档日志空间占用率">查看归档日志空间占用率</h2>
-<pre><code>
+<pre tabindex="0"><code>
 
 select * from v$flash_recovery_area_usage; --查看空间占用率
 
 select * from v$recovery_file_dest;  --查看归档日志的存放地址;
 
 show parameter recovery; --查看归档空间大小
-
-
-
 </code></pre><h2 id="增加表空间大小磁盘空间足够的话">增加表空间大小（磁盘空间足够的话）</h2>
-<pre><code>alter system set db_recovery_file_dest_size=250G; --请归档空间增大到250G
-
+<pre tabindex="0"><code>alter system set db_recovery_file_dest_size=250G; --请归档空间增大到250G
 </code></pre><h2 id="删除过期文件">删除过期文件</h2>
-<pre><code>export ORACLE_SID=******
+<pre tabindex="0"><code>export ORACLE_SID=******
 rman target /
 
 crosscheck archivelog all;                                       //查看可以所有的归档文件
 delete expired archivelog all;                                     //清空过期的归档文件
-delete force noprompt ARCHIVELOG ALL COMPLETED BEFORE 'trunc(SYSDATE)-90';  //清除90天前的归档文件
+delete force noprompt ARCHIVELOG ALL COMPLETED BEFORE &#39;trunc(SYSDATE)-90&#39;;  //清除90天前的归档文件
 quit
 </code></pre>
     <a href="/"> >> Home</a>
@@ -113,9 +94,8 @@ quit
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL为了适应大规模bi拉取数据的参数调整</span></h1>
@@ -79,35 +64,35 @@
 <ul>
 <li>设置连接空闲的超时时间（秒）。可以通过增加这些参数的值来延长连接的存活时间，以便超长查询有充足的时间完成。</li>
 </ul>
-<pre><code>SET GLOBAL wait_timeout = 28800;       -- 28800秒（8小时）
+<pre tabindex="0"><code>SET GLOBAL wait_timeout = 28800;       -- 28800秒（8小时）
 SET GLOBAL interactive_timeout = 28800;
 </code></pre><ul>
 <li>用于控制服务器等待客户端发送数据的时间（秒），对于较大的导出操作，增大这两个参数可以防止数据传输中断。</li>
 </ul>
-<pre><code>SET GLOBAL net_read_timeout = 600;    -- 增大到10分钟，适合大查询
+<pre tabindex="0"><code>SET GLOBAL net_read_timeout = 600;    -- 增大到10分钟，适合大查询
 SET GLOBAL net_write_timeout = 600;
 </code></pre><ul>
 <li>控制单个查询的最大执行时间（毫秒），</li>
 </ul>
-<pre><code>SET GLOBAL max_execution_time = 0;    -- 设置为0，表示不限制查询时间
+<pre tabindex="0"><code>SET GLOBAL max_execution_time = 0;    -- 设置为0，表示不限制查询时间
 </code></pre><ul>
 <li>控制排序操作时使用的内存大小,默认值较小。对于导出大数据的查询，将其适当增大（如16M或32M）可以减少磁盘排序操作，提升查询效率。</li>
 </ul>
-<pre><code>SET GLOBAL sort_buffer_size = 167772160;    -- 160M
+<pre tabindex="0"><code>SET GLOBAL sort_buffer_size = 167772160;    -- 160M
 </code></pre><ul>
 <li>控制全表扫描时每次读取的数据量，适合大查询时进行适度调高，通常可以设置为2M到16M。</li>
 </ul>
-<pre><code>SET GLOBAL read_buffer_size = 16777216;   
+<pre tabindex="0"><code>SET GLOBAL read_buffer_size = 16777216;   
 </code></pre><ul>
 <li>控制InnoDB引擎在等待行锁的最大时间（秒）。对于长查询，适当增大可以避免锁等待超时错误。</li>
 </ul>
-<pre><code>SET GLOBAL innodb_lock_wait_timeout = 300; 
+<pre tabindex="0"><code>SET GLOBAL innodb_lock_wait_timeout = 300; 
 </code></pre><ul>
 <li>控制最大通信数据包大小。对于导出大数据，可以增加此值避免错误。</li>
 </ul>
-<pre><code>SET GLOBAL max_allowed_packet = 1073741824;  
+<pre tabindex="0"><code>SET GLOBAL max_allowed_packet = 1073741824;  
 </code></pre><p>-脚本</p>
-<pre><code>mysqlw -h  mysql6303-w.corp.dboop.com -P 6303 -e &quot;SET GLOBAL interactive_timeout = 28800;SET GLOBAL wait_timeout = 28800; SET GLOBAL net_write_timeout = 600;SET GLOBAL net_read_timeout = 600;SET GLOBAL innodb_lock_wait_timeout = 300; SET GLOBAL max_allowed_packet = 1073741824;  SET GLOBAL read_buffer_size = 16777216;   SET GLOBAL sort_buffer_size = 167772160;  SET GLOBAL max_execution_time = 0;&quot;
+<pre tabindex="0"><code>mysqlw -h  mysql6303-w.corp.dboop.com -P 6303 -e &#34;SET GLOBAL interactive_timeout = 28800;SET GLOBAL wait_timeout = 28800; SET GLOBAL net_write_timeout = 600;SET GLOBAL net_read_timeout = 600;SET GLOBAL innodb_lock_wait_timeout = 300; SET GLOBAL max_allowed_packet = 1073741824;  SET GLOBAL read_buffer_size = 16777216;   SET GLOBAL sort_buffer_size = 167772160;  SET GLOBAL max_execution_time = 0;&#34;
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -128,9 +113,8 @@ SET GLOBAL net_write_timeout = 600;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

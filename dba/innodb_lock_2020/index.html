@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL的innodb中Next-Key锁的解析</span></h1>
@@ -118,57 +103,57 @@
 <li>READ UNCOMMITTED 读未提交</li>
 </ul>
 <p>每种隔离级别下的锁行为差异非常大，而我们现在只分析前两种隔离级别（SERIALIZABLE，REPEATABLE READ),首先让我们创建一个<code>book</code> 表。</p>
-<pre><code>CREATE TABLE `books` (
+<pre tabindex="0"><code>CREATE TABLE `books` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `author_id` bigint(20) NOT NULL,
   `title` varchar(255) NOT NULL,
-  `borrowed` tinyint(1) DEFAULT '0',
+  `borrowed` tinyint(1) DEFAULT &#39;0&#39;,
   PRIMARY KEY (`id`),
   KEY `idx_books_on_author_id` (`author_id`)
 );
 
 INSERT INTO `books` (`author_id`, `title`)
 VALUES
-  (101, &quot;The Pragmatic Programmer&quot;),
-  (102, &quot;Clean Code&quot;),
-  (102, &quot;The Clean Coder&quot;),
-  (104, &quot;Ruby Under a Microscope&quot;);
+  (101, &#34;The Pragmatic Programmer&#34;),
+  (102, &#34;Clean Code&#34;),
+  (102, &#34;The Clean Coder&#34;),
+  (104, &#34;Ruby Under a Microscope&#34;);
 </code></pre><p>这张表像这样</p>
 <table>
-<thead>
-<tr>
-<th>id</th>
-<th style="text-align:center">author_id</th>
-<th style="text-align:center">title</th>
-<th style="text-align:right">borrowed</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td style="text-align:center">101</td>
-<td style="text-align:center">The Pragmatic Programmer</td>
-<td style="text-align:right">FALSE</td>
-</tr>
-<tr>
-<td>2</td>
-<td style="text-align:center">102</td>
-<td style="text-align:center">Clean Code</td>
-<td style="text-align:right">FALSE</td>
-</tr>
-<tr>
-<td>3</td>
-<td style="text-align:center">102</td>
-<td style="text-align:center">The Clean Coder</td>
-<td style="text-align:right">FALSE</td>
-</tr>
-<tr>
-<td>4</td>
-<td style="text-align:center">104</td>
-<td style="text-align:center">Ruby Under a Microscope</td>
-<td style="text-align:right">FALSE</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>id</th>
+					<th style="text-align: center">author_id</th>
+					<th style="text-align: center">title</th>
+					<th style="text-align: right">borrowed</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td style="text-align: center">101</td>
+					<td style="text-align: center">The Pragmatic Programmer</td>
+					<td style="text-align: right">FALSE</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td style="text-align: center">102</td>
+					<td style="text-align: center">Clean Code</td>
+					<td style="text-align: right">FALSE</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td style="text-align: center">102</td>
+					<td style="text-align: center">The Clean Coder</td>
+					<td style="text-align: right">FALSE</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td style="text-align: center">104</td>
+					<td style="text-align: center">Ruby Under a Microscope</td>
+					<td style="text-align: right">FALSE</td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="1innodb锁类型">1.InnoDB锁类型</h2>
 <p>在深入研究细节之前，我们应该从一个重要的概念开始，这个概念适用于我们将在本文中介绍的所有锁。InnoDB锁可以分为“共享”的和“排它”的</p>
@@ -187,39 +172,36 @@ VALUES
 <h3 id="21-记录锁-record-locks">2.1 记录锁 Record Locks</h3>
 <p>记录锁是InnoDB里最简单的一种锁，它锁定索引上的指定行。
 例如：如果我们不想事务进行时别人更新我们用到的行，我们可以请求一个共享的读锁：</p>
-<pre><code>-- 开启一个事务
+<pre tabindex="0"><code>-- 开启一个事务
 BEGIN;
 -- 执行一个读
 SELECT *
 FROM `books`
 -- 显示的声明要持有一个共享(S) 锁
 WHERE `id` = 2 LOCK IN SHARE MODE;
-
 </code></pre><p>现在我们去查查<code>performance_schema.metadata_locks</code> 表, 将会看到一个共享读锁(SHARED_READ lock):</p>
-<pre><code>mysql&gt; SELECT OBJECT_NAME, LOCK_TYPE, LOCK_DURATION, LOCK_STATUS
+<pre tabindex="0"><code>mysql&gt; SELECT OBJECT_NAME, LOCK_TYPE, LOCK_DURATION, LOCK_STATUS
     -&gt; FROM performance_schema.metadata_locks
-    -&gt; WHERE OBJECT_NAME=&quot;books&quot;;
+    -&gt; WHERE OBJECT_NAME=&#34;books&#34;;
 +-------------+-------------+---------------+-------------+
 | OBJECT_NAME | LOCK_TYPE   | LOCK_DURATION | LOCK_STATUS |
 +-------------+-------------+---------------+-------------+
 | books       | SHARED_READ | TRANSACTION   | GRANTED     |
 +-------------+-------------+---------------+-------------+
 1 row in set (0.00 sec)
-
 </code></pre><p>多个事务都可以持有这个锁，持有这个锁能保证没有其他连接更新WHERE id=2这本书。直到锁被释放（事务COMMIT 或者 ROLLBACK.)</p>
 <p>看完了怎么为读请求申请一个锁，现在再看看怎样申请一个写请求的锁：</p>
-<pre><code>-- 开启一个事务
+<pre tabindex="0"><code>-- 开启一个事务
 BEGIN;
 -- 执行一个读
 SELECT *
 FROM `books`
 -- 显示的声明要持有一个排它(X) 锁
 WHERE `id` = 2 FOR UPDATE;
-
 </code></pre><p>这个查询和上面的稍微有点不同，这里我们为 id=2这行记录申请了一个排它锁,意味着其他任务连接想获得这行记录的锁都要等我们这个事务进行完。因为我们给InnoDB发信号说我们要UPDATE这行记录(SQL中我们用了 <code>select ... from 表 for update </code>)，如果其他事务想更新就会产生脏数据。</p>
-<pre><code>mysql&gt; SELECT OBJECT_NAME, LOCK_TYPE, LOCK_DURATION, LOCK_STATUS
+<pre tabindex="0"><code>mysql&gt; SELECT OBJECT_NAME, LOCK_TYPE, LOCK_DURATION, LOCK_STATUS
     -&gt; FROM performance_schema.metadata_locks
-    -&gt; WHERE OBJECT_NAME=&quot;books&quot;;
+    -&gt; WHERE OBJECT_NAME=&#34;books&#34;;
 +-------------+--------------+---------------+-------------+
 | OBJECT_NAME | LOCK_TYPE    | LOCK_DURATION | LOCK_STATUS |
 +-------------+--------------+---------------+-------------+
@@ -229,7 +211,7 @@ WHERE `id` = 2 FOR UPDATE;
 <h3 id="21-间隙锁-gap-locks">2.1 间隙锁 Gap Locks</h3>
 <p>间隙锁是锁定索引树上的一段范围的锁。InnoDB使用这种锁定类型来确保一组选定的记录与周围的记录保持它们之间的关系。如果持有间隙锁，其他SQL语句不可以在此范围内INSERT，UPDATE或者DELETE，间隙锁可以加在表的聚集索引也可以加在聚集索引上。</p>
 <p>要理解间隙锁，我们需要了解InnoDB如何存储其索引记录。使用innodb_ruby(译者注ruby大神写的一套分析INNODB存储内容的工具)，我们可以在索引idx_books_on_author_id上分析我们的记录</p>
-<pre><code>$ innodb_space -s ./data/ibdata1 -T test/books -I idx_books_on_author_id index-recurse
+<pre tabindex="0"><code>$ innodb_space -s ./data/ibdata1 -T test/books -I idx_books_on_author_id index-recurse
 
 ROOT NODE #4: 4 records, 84 bytes
   RECORD: (author_id=101) → (id=1)
@@ -264,26 +246,25 @@ ROOT NODE #4: 4 records, 84 bytes
 <p>分情况来说:</p>
 <h3 id="41-主键或唯一索引上的锁">4.1 主键或唯一索引上的锁</h3>
 <p>最简单的锁是主键上的查询</p>
-<pre><code>-- 开启一个事务
+<pre tabindex="0"><code>-- 开启一个事务
 BEGIN;
 
 -- 执行一个SQL
 UPDATE `books`
 SET `borrowed` = TRUE
 WHERE `id` = 3;
-
 </code></pre><p>在REPEATABLE READ隔离级别下，Innodb确保此更新可重复读取的；因为它会阻止其他任何语句影响结果。虽然对这个事务来说是开放的，没有其他连接可以INSERT，UPDATE或者DELETE这条记录的值 。</p>
 <p>当使用唯一索引（例如表的主键）时，InnoDB不需要在所选记录的左侧或右侧加间隔锁，因为可以确保查询匹配的值与所有其他值都不相同。在此示例中，我们只需要在匹配行上有一个记录锁，以防止其他事务在此事务打开时更新或删除它。</p>
 <p><img src="https://www.dboop.com/img/primarykey_recordlock.png" alt="primarykeyrecordlock" title="primary key recordlock"></p>
 <p>让我们保持上面的事务一直打开，再开启一下事务执行以下SQL将会一直等待</p>
-<pre><code>UPDATE `books`
+<pre tabindex="0"><code>UPDATE `books`
 SET `borrowed` = TRUE
 WHERE `id` = 3;
 -- this waits until the first transaction exits,
 -- as `id = 3` conflicts with the existing lock
 </code></pre><p>作为对比，我们可以很轻松的插入或修改一条不相关的记录</p>
-<pre><code>INSERT INTO `books` (`author_id`, `id`, `title`)
-VALUES (103, 5, &quot;Database Internals&quot;);
+<pre tabindex="0"><code>INSERT INTO `books` (`author_id`, `id`, `title`)
+VALUES (103, 5, &#34;Database Internals&#34;);
 -- success! `id = 5` doesn’t conflict with our UPDATE
 </code></pre><p>InnoDB时，偏向于使用唯一值（例如上面SQL的id）。在以下情况下，InnoDB确定记录是唯一的：</p>
 <ol>
@@ -298,48 +279,48 @@ VALUES (103, 5, &quot;Database Internals&quot;);
 </blockquote>
 <p>我们再回过头来看看我们一开始创建的表。现在的样子</p>
 <table>
-<thead>
-<tr>
-<th>id</th>
-<th style="text-align:center">author_id</th>
-<th style="text-align:center">title</th>
-<th style="text-align:right">borrowed</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td style="text-align:center">101</td>
-<td style="text-align:center">The Pragmatic Programmer</td>
-<td style="text-align:right">FALSE</td>
-</tr>
-<tr>
-<td>2</td>
-<td style="text-align:center">102</td>
-<td style="text-align:center">Clean Code</td>
-<td style="text-align:right">FALSE</td>
-</tr>
-<tr>
-<td>3</td>
-<td style="text-align:center">102</td>
-<td style="text-align:center">The Clean Coder</td>
-<td style="text-align:right">FALSE</td>
-</tr>
-<tr>
-<td>4</td>
-<td style="text-align:center">104</td>
-<td style="text-align:center">Ruby Under a Microscope</td>
-<td style="text-align:right">FALSE</td>
-</tr>
-<tr>
-<td>5</td>
-<td style="text-align:center">103</td>
-<td style="text-align:center">Database Internals</td>
-<td style="text-align:right">FALSE</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>id</th>
+					<th style="text-align: center">author_id</th>
+					<th style="text-align: center">title</th>
+					<th style="text-align: right">borrowed</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td style="text-align: center">101</td>
+					<td style="text-align: center">The Pragmatic Programmer</td>
+					<td style="text-align: right">FALSE</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td style="text-align: center">102</td>
+					<td style="text-align: center">Clean Code</td>
+					<td style="text-align: right">FALSE</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td style="text-align: center">102</td>
+					<td style="text-align: center">The Clean Coder</td>
+					<td style="text-align: right">FALSE</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td style="text-align: center">104</td>
+					<td style="text-align: center">Ruby Under a Microscope</td>
+					<td style="text-align: right">FALSE</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td style="text-align: center">103</td>
+					<td style="text-align: center">Database Internals</td>
+					<td style="text-align: right">FALSE</td>
+			</tr>
+	</tbody>
 </table>
-<pre><code>$ innodb_space -s ./data/ibdata1 -T test/books -I idx_books_on_author_id index-recurse
+<pre tabindex="0"><code>$ innodb_space -s ./data/ibdata1 -T test/books -I idx_books_on_author_id index-recurse
 
 ROOT NODE #4: 5 records, 105 bytes
   RECORD: (author_id=101) → (id=1)
@@ -348,7 +329,7 @@ ROOT NODE #4: 5 records, 105 bytes
   RECORD: (author_id=103) → (id=5)
   RECORD: (author_id=104) → (id=4)
 </code></pre><p>现在，我们可以执行一条UPDATE语句，我们观察该语句在idx_books_on_author_id索引上的锁定行为</p>
-<pre><code>-- open transaction
+<pre tabindex="0"><code>-- open transaction
 BEGIN;
 -- issue statement
 UPDATE `books`
@@ -356,7 +337,6 @@ SET `borrowed` = TRUE
 -- select record by a non-unique value as
 -- idx_books_on_author_id is not a UNIQUE index
 WHERE `author_id` = 103;
-
 </code></pre><p>由于使用了非唯一值（WHERE author_id = 103）select了一条记录，因此InnoDB必须获得两个锁：</p>
 <ol>
 <li>聚集索引上的记录锁，其中id = 5（这是记录的主键，因为它的author_id = 103）</li>
@@ -371,23 +351,21 @@ WHERE `author_id` = 103;
 <li>一个间隙锁：当前记录103|5 到最近的最大值104|4 这个范围</li>
 </ol>
 <p>非常重要的是要理解 ，InnoDB只需要锁定锁定行周围的间隙，下面这样的SQL就被阻塞住了</p>
-<pre><code>INSERT INTO `books` (`author_id`, `id`, `title`)
-VALUES (102, 6, &quot;Clean Architecture&quot;);
+<pre tabindex="0"><code>INSERT INTO `books` (`author_id`, `id`, `title`)
+VALUES (102, 6, &#34;Clean Architecture&#34;);
 -- (author_id=102) → (id=6) 触发了我们上面提的3个锁的第2个
-
 </code></pre><p>然后这个SQL不会和我们的锁产生冲突。因为它是104|6</p>
-<pre><code>INSERT INTO `books` (`author_id`, `id`, `title`)
-VALUES (104, 6, &quot;Clean Architecture&quot;);
+<pre tabindex="0"><code>INSERT INTO `books` (`author_id`, `id`, `title`)
+VALUES (104, 6, &#34;Clean Architecture&#34;);
 -- (author_id=104) → (id=6) falls outside
 -- of our gap lock range
-
 </code></pre><p>在这个案例中，MySQL并没有严格锁定author_id值的范围（本来是102– 104），而是索引中author_id和的PRIMARY KEY的组合范围。</p>
 <p>使用索引两端的值时，会出现特别令人惊讶的情况。当在索引的第一条或最后一条记录上获取<code>next-key</code>锁且搜索不符合唯一性标准时，InnoDB必须将所有值锁定为正或负无穷大，以确保没有其他记录与该记录在表中的位置重叠。</p>
 <blockquote>
 <p>For the last interval, the next-key lock locks the gap above the largest value in the index and the “supremum” pseudo-record having a value higher than any value actually in the index.  ~摘自My官方文档 <a href="https://dev.mysql.com/doc/refman/5.7/en/innodb-locking.html#innodb-next-key-locks">14.7.1 InnoDB Locking</a></p>
 </blockquote>
 <p>让我们回到我们的表,打开一个新的事务看看实际效果：</p>
-<pre><code>-- 开启一个事务
+<pre tabindex="0"><code>-- 开启一个事务
 BEGIN;
 -- 执行一个SQL
 UPDATE `books`
@@ -398,10 +376,9 @@ WHERE `author_id` = 104;
 </code></pre><p><img src="https://www.dboop.com/img/netxtkeylock2.png" alt="netxtkeylock2" title="netxtkeylock2"></p>
 <p>在这种情况下，<code>next-key</code>锁拥有独占的写访问idx_books_on_author_id从(author_id=103) → (id=5)一路到无穷大！</p>
 <p>因为author_id索引中没有&gt;104的记录，InnoDB需要将GAP加到无穷大上，顼在这个事务会阻止所有包含author_id&gt;104的INSERT.我的天啊 OOPS!</p>
-<pre><code>INSERT INTO `books` (`author_id`, `title`)
-VALUES (153, &quot;A Series of Unfortunate Events&quot;);
+<pre tabindex="0"><code>INSERT INTO `books` (`author_id`, `title`)
+VALUES (153, &#34;A Series of Unfortunate Events&#34;);
 -- oh no! 这个SQL被上面的事务 104 &lt; 153 &lt; +Infinity GAP锁阻塞了
-
 </code></pre><p>这可能是一个特别令人讨厌的问题，因为在索引的尾部进行插入并不罕见。只要您确定要通过唯一索引或主键进行SELECT，就不必担心这种类型的锁争用。</p>
 <h2 id="结论">结论</h2>
 <p>希望您发现对InnoDB锁定机制的这种探索很有趣！如果您正在寻找InnoDB锁定的更广泛或更详尽的概述，我强烈建议您看看 Bill Karwin撰写的《InnoDB Locking with Stick Figures》。</p>
@@ -427,9 +404,8 @@ VALUES (153, &quot;A Series of Unfortunate Events&quot;);
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

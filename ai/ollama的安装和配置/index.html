@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">Ollama的安装和配置</span></h1>
@@ -109,12 +94,12 @@
 <ul>
 <li>vim /etc/systemd/system/ollama.service</li>
 </ul>
-<pre><code>[Unit]
+<pre tabindex="0"><code>[Unit]
 Description=Ollama Service
 After=network-online.target
 
 [Service]
-Environment=&quot;OLLAMA_HOST=0.0.0.0:11434&quot;
+Environment=&#34;OLLAMA_HOST=0.0.0.0:11434&#34;
 ExecStart=/usr/local/bin/ollama serve
 
 #User=ollama
@@ -123,14 +108,14 @@ User=root
 Group=root
 Restart=always
 RestartSec=3
-Environment=&quot;PATH=/root/anaconda3/bin:....{这里是你的环境变量}&quot;
+Environment=&#34;PATH=/root/anaconda3/bin:....{这里是你的环境变量}&#34;
 
 [Install]
 WantedBy=default.target
 </code></pre><ul>
 <li>保存后执行</li>
 </ul>
-<pre><code>sudo systemctl daemon-reload
+<pre tabindex="0"><code>sudo systemctl daemon-reload
 sudo systemctl enable ollama
 
 systemctl start ollama
@@ -146,7 +131,7 @@ systemctl start ollama
 </ul>
 <h2 id="运行模型">运行模型</h2>
 <h3 id="方式1-命令行">方式1: 命令行</h3>
-<pre><code>ollama run llama2-chinese #meta开源的模型
+<pre tabindex="0"><code>ollama run llama2-chinese #meta开源的模型
 ollama run gemma:2b  #google 开源模型；
 ollama run qwen      #阿里开源模型
 </code></pre><ul>
@@ -159,20 +144,20 @@ ollama run qwen      #阿里开源模型
 <li>访问http://localhost:11434/api/v1/models</li>
 <li>输入模型名称，例如llama2-chinese</li>
 </ul>
-<pre><code>curl http://localhost:11434/api/chat -d '{
-&quot;model&quot;: &quot;mistral&quot;,
-&quot;messages&quot;: [
-{ &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;天空为什么是蓝色？&quot; }
+<pre tabindex="0"><code>curl http://localhost:11434/api/chat -d &#39;{
+&#34;model&#34;: &#34;mistral&#34;,
+&#34;messages&#34;: [
+{ &#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;天空为什么是蓝色？&#34; }
 ]
-}'
+}&#39;
 </code></pre><ul>
 <li>访问http://localhost:11434/api/v1/generate</li>
 <li>输入模型名称，例如llama2-chinese</li>
 </ul>
-<pre><code>curl http://localhost:11434/api/generate -d '{
-&quot;model&quot;: &quot;llama2&quot;,
-&quot;prompt&quot;:&quot;天空为什么是蓝色？&quot;
-}'
+<pre tabindex="0"><code>curl http://localhost:11434/api/generate -d &#39;{
+&#34;model&#34;: &#34;llama2&#34;,
+&#34;prompt&#34;:&#34;天空为什么是蓝色？&#34;
+}&#39;
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -193,9 +178,8 @@ ollama run qwen      #阿里开源模型
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

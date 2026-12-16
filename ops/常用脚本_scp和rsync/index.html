@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">常用脚本_scp和rsync</span></h1>
@@ -91,9 +76,9 @@
 <p>在本地服务器上操作，将服务器10.0.0.2上/data/mysqlbackup/目录下所有的文件全部复制到本地的/root目录下，命令为：
 scp -r <a href="mailto:root@10.0.0.2">root@10.0.0.2</a>:/data/mysqlbackup /root</p>
 <h2 id="rsync">rsync</h2>
-<pre><code>
-time=$(date '+%Y-%m-%d-%H-test1_binlog.0001')
-time1=$(date '+%Y-%m-%d-%H-test2_binlog.0001')
+<pre tabindex="0"><code>
+time=$(date &#39;+%Y-%m-%d-%H-test1_binlog.0001&#39;)
+time1=$(date &#39;+%Y-%m-%d-%H-test2_binlog.0001&#39;)
 #cp /data/mysqlbackup/log/test1_binlog.0001 /data/mysqlbackup/log/$time
 #cp /data/mysqlbackup/log/test2_binlog.0001 /data/mysqlbackup/log/$time1
 /usr/bin/rsync -av --bwlimit=10000 /data/mysqlbackup/log/test1_binlog.0001 /data/mysqlbackup/log/$time
@@ -108,12 +93,11 @@ find /data/mysqlbackup/log/ -ctime +5 -exec rm -f {} \;
 
 
 ##使用ssh方式rsync，不用服务端，简单方便，SSH需要认证，就不用每次输入密码
-#ssh-keygen -t rsa -N '' -f ~/.ssh/id_rsa -q -b 2048 -C &quot;root@test&quot;
+#ssh-keygen -t rsa -N &#39;&#39; -f ~/.ssh/id_rsa -q -b 2048 -C &#34;root@test&#34;
 #cat ~/.ssh/id_rsa.pub &gt;&gt; ~/.ssh/authorized_keys
 #chmod 600 ~/.ssh/authorized_keys
 
 rsync -av --exclude=.gitlab-ci.yml --exclude=log --exclude=logs --delete /root/test 192.168.1.119:/root/test1
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -134,9 +118,8 @@ rsync -av --exclude=.gitlab-ci.yml --exclude=log --exclude=logs --delete /root/t
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

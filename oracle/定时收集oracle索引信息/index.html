@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">定时收集Oracle索引信息</span></h1>
@@ -77,27 +62,26 @@
 </ul>
 <h2 id="建表">建表</h2>
 <p>在dboop库中建表</p>
-<pre><code>
+<pre tabindex="0"><code>
 CREATE TABLE `info_indexs` (
-  `dbid` int NOT NULL DEFAULT '0',
-  `table_name` varchar(255) NOT NULL DEFAULT '',
-  `index_name` varchar(255) NOT NULL DEFAULT '',
-  `index_type` varchar(64) NOT NULL DEFAULT '',
-  `uniq_type` varchar(64) NOT NULL DEFAULT '',
+  `dbid` int NOT NULL DEFAULT &#39;0&#39;,
+  `table_name` varchar(255) NOT NULL DEFAULT &#39;&#39;,
+  `index_name` varchar(255) NOT NULL DEFAULT &#39;&#39;,
+  `index_type` varchar(64) NOT NULL DEFAULT &#39;&#39;,
+  `uniq_type` varchar(64) NOT NULL DEFAULT &#39;&#39;,
   `num_rows` int NOT NULL DEFAULT 0,
   `sample_size` int NOT NULL DEFAULT 0,
   `last_analyzed` datetime null,
-  `column_name` varchar(2000) NOT NULL DEFAULT '',
-  `cstatus` smallint NOT NULL DEFAULT '1',
-  `dba_freshtime` datetime NOT NULL DEFAULT '1990-01-01 00:00:00',
+  `column_name` varchar(2000) NOT NULL DEFAULT &#39;&#39;,
+  `cstatus` smallint NOT NULL DEFAULT &#39;1&#39;,
+  `dba_freshtime` datetime NOT NULL DEFAULT &#39;1990-01-01 00:00:00&#39;,
   PRIMARY KEY  (`dbid`,`table_name`,`index_name`),
   KEY `idx_info_indexs_time` (`dba_freshtime`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ;
-
 </code></pre><h2 id="实现数据字典收集入库">实现数据字典收集入库</h2>
 <h3 id="建oracle采集任务">建Oracle采集任务</h3>
-<pre><code> &lt;!--抓索引信息 --&gt; 
-&lt;action result=&quot;isok,okcount,errcount,errmess&quot; type=&quot;sql_to_sql&quot;&gt;
+<pre tabindex="0"><code> &lt;!--抓索引信息 --&gt; 
+&lt;action result=&#34;isok,okcount,errcount,errmess&#34; type=&#34;sql_to_sql&#34;&gt;
 &lt;from_server&gt;linkdb:{dbid}&lt;/from_server&gt;
   &lt;isadmin&gt;1&lt;/isadmin&gt;
 &lt;to_server&gt;link:dboop&lt;/to_server&gt; 
@@ -105,7 +89,7 @@ CREATE TABLE `info_indexs` (
 &lt;from_sqlstr&gt;
 select i.table_name,i.index_name,i.index_type,i.uniqueness,num_rows,SAMPLE_SIZE,last_analyzed, t.column_name
 from dba_indexes i join (
-select TABLE_NAME,index_name, LISTAGG(column_name, ',') WITHIN GROUP(ORDER BY column_name)  as column_name
+select TABLE_NAME,index_name, LISTAGG(column_name, &#39;,&#39;) WITHIN GROUP(ORDER BY column_name)  as column_name
 from dba_ind_columns where Table_owner=:0
 group by TABLE_NAME,index_name
 ) t 
@@ -161,9 +145,8 @@ where i.owner=:0
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

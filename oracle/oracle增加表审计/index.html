@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">Oracle增加表审计</span></h1>
@@ -72,7 +57,7 @@
 
   <main>
     <h2 id="增加表审计">增加表审计</h2>
-<pre><code># 查看现在有哪些审计对象
+<pre tabindex="0"><code># 查看现在有哪些审计对象
 select * from dba_obj_audit_opts;
 # 开启审计
 audit select,update,insert,delete on 用户.表名 by access
@@ -80,14 +65,14 @@ audit select,update,insert,delete on 用户.表名 by access
 noaudit select,update,insert,delete on 用户.表名
 # 查看审计结果
 select * from dba_audit_trail
-
 </code></pre><h2 id="清空审计">清空审计</h2>
-<pre><code>sqlplus / as sysdba
+<pre tabindex="0"><code>sqlplus / as sysdba
 
 
 truncate table sys.aud$;
 
-``</code></pre>
+``
+</code></pre>
     <a href="/"> >> Home</a>
   </main>
 
@@ -107,9 +92,8 @@ truncate table sys.aud$;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

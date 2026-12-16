@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">docker安装和常用命令</span></h1>
@@ -111,11 +96,11 @@
 <ul>
 <li>yum-util 提供yum-config-manager功能，另外两个是devicemapper驱动依赖的</li>
 </ul>
-<pre><code>yum install -y yum-utils device-mapper-persistent-data lvm2
+<pre tabindex="0"><code>yum install -y yum-utils device-mapper-persistent-data lvm2
 </code></pre><h3 id="设置yum源">设置yum源</h3>
-<pre><code>yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+<pre tabindex="0"><code>yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 </code></pre><h3 id="可以查看所有仓库中所有docker版本并选择特定版本安装">可以查看所有仓库中所有docker版本，并选择特定版本安装</h3>
-<pre><code> yum list docker-ce --showduplicates | sort -r
+<pre tabindex="0"><code> yum list docker-ce --showduplicates | sort -r
 
 Loading mirror speeds from cached hostfile
 Loaded plugins: fastestmirror
@@ -202,15 +187,14 @@ docker-ce.x86_64            17.03.1.ce-1.el7.centos             docker-ce-stable
 docker-ce.x86_64            17.03.0.ce-1.el7.centos             docker-ce-stable
 Available Packages
 </code></pre><h3 id="安装docker">安装docker</h3>
-<pre><code>yum install docker-ce  #最新稳定版
+<pre tabindex="0"><code>yum install docker-ce  #最新稳定版
 也可以安装指定版本：
 yum install docker-ce-&lt;version&gt;  # 例如：yum install 18.06.2.ce-3.el7
 </code></pre><h3 id="验证安装是否成功">验证安装是否成功</h3>
 <ul>
 <li>有client和service两部分表示docker安装启动都成功了</li>
 </ul>
-<pre><code>docker version
-
+<pre tabindex="0"><code>docker version
 </code></pre><h3 id="如果遇到报错">如果遇到报错:</h3>
 <ul>
 <li>Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?</li>
@@ -218,7 +202,7 @@ yum install docker-ce-&lt;version&gt;  # 例如：yum install 18.06.2.ce-3.el7
 <li>执行：<code>systemctl start docker</code> 启动docker服务，</li>
 <li>此时,<code>docker version</code>:</li>
 </ul>
-<pre><code>Client: Docker Engine - Community
+<pre tabindex="0"><code>Client: Docker Engine - Community
  Version:           24.0.5
  API version:       1.43
  Go version:        go1.20.6
@@ -246,7 +230,7 @@ Server: Docker Engine - Community
   Version:          0.19.0
   GitCommit:        de40ad0
 </code></pre><h2 id="常用命令">常用命令</h2>
-<pre><code>常用列表
+<pre tabindex="0"><code>常用列表
 # docker run：运行一个容器。
 # docker ps：列出正在运行的容器。
 # docker images：列出本地的镜像。
@@ -262,7 +246,7 @@ Server: Docker Engine - Community
 <li>从官方注册服务器（https://hub.docker.com）的仓库中pull下CentOS的镜像，</li>
 <li>每个仓库会有多个镜像，用tag标示，如果不加tag，默认使用latest镜像：</li>
 </ul>
-<pre><code>docker search centos    # 查看centos镜像是否存在
+<pre tabindex="0"><code>docker search centos    # 查看centos镜像是否存在
 docker pull centos    # 利用pull命令获取镜像
 
 Using default tag: latest
@@ -275,27 +259,26 @@ docker images    # 查看当前系统中的images信息
 
 REPOSITORY      TAG            IMAGE ID       CREATED        SIZE
 centos          latest         0584b3d2cf6d   9 days ago     196.5 MB
-
 </code></pre><h3 id="利用镜像启动后进行修改">利用镜像启动后进行修改</h3>
 <ul>
 <li>利用commit提交更新后的副本</li>
 </ul>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-docker" data-lang="docker"><span style="color:#f92672">[</span>root@dboop.com /<span style="color:#f92672">]</span><span style="color:#75715e">#    # 这里命令行形式变了，表示已经进入了一个新环境</span><span style="color:#960050;background-color:#1e0010">
-</span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#f92672">[</span>root@dboop.com /<span style="color:#f92672">]</span><span style="color:#75715e"># git --version    # 此时的容器中没有git</span><span style="color:#960050;background-color:#1e0010">
-</span><span style="color:#960050;background-color:#1e0010"></span>bash: git: command not found<span style="color:#960050;background-color:#1e0010">
-</span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#f92672">[</span>root@dboop.com /<span style="color:#f92672">]</span><span style="color:#75715e"># yum install git    # 利用yum安装git</span><span style="color:#960050;background-color:#1e0010">
-</span><span style="color:#960050;background-color:#1e0010"></span>......<span style="color:#960050;background-color:#1e0010">
-</span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#f92672">[</span>root@dboop.com /<span style="color:#f92672">]</span><span style="color:#75715e"># git --version   # 此时的容器中已经装有git了</span><span style="color:#960050;background-color:#1e0010">
-</span><span style="color:#960050;background-color:#1e0010"></span>git version 1.8.3.1<span style="color:#960050;background-color:#1e0010">
-</span></code></pre></div><ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-docker" data-lang="docker"><span style="display:flex;"><span><span style="color:#f92672">[</span>root@dboop.com /<span style="color:#f92672">]</span><span style="color:#75715e">#    # 这里命令行形式变了，表示已经进入了一个新环境</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>root@dboop.com /<span style="color:#f92672">]</span><span style="color:#75715e"># git --version    # 此时的容器中没有git</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>bash: git: command not found<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>root@dboop.com /<span style="color:#f92672">]</span><span style="color:#75715e"># yum install git    # 利用yum安装git</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>......<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>root@dboop.com /<span style="color:#f92672">]</span><span style="color:#75715e"># git --version   # 此时的容器中已经装有git了</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>git version 1.8.3.1<span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div><ul>
 <li>exit退出该容器，然后查看docker中运行的程序（容器）：</li>
 </ul>
-<pre><code>[root@xxx ~]# docker ps -a
+<pre tabindex="0"><code>[root@xxx ~]# docker ps -a
 CONTAINER ID  IMAGE    COMMAND      CREATED   STATUS   PORTS    NAMES
-dboop.com  centos:latest &quot;/bin/bash&quot;  9 minutes ago   Exited (0) 3 minutes ago      
+dboop.com  centos:latest &#34;/bin/bash&#34;  9 minutes ago   Exited (0) 3 minutes ago      
 
 这里将容器转化为一个镜像，即执行commit操作，完成后可使用docker images查看：
-[root@xxx ~]# docker commit -m &quot;centos with git&quot; -a &quot;test&quot; dboop.com 51ak/centos:git
+[root@xxx ~]# docker commit -m &#34;centos with git&#34; -a &#34;test&#34; dboop.com 51ak/centos:git
 
 [root@xxx ~]# docker images
 REPOSITORY       TAG    IMAGE ID         CREATED             SIZE
@@ -306,32 +289,29 @@ centos           latest ********       ********         ********
 git version 1.8.3.1
 利用exit退出容器。注意此时Docker引擎中就有了两个容器，可使用docker ps -a查看。
 </code></pre><h3 id="创建镜像">创建镜像</h3>
-<pre><code>docker build -f ./Dockerfile -t dboopdemo:v0.1 .
+<pre tabindex="0"><code>docker build -f ./Dockerfile -t dboopdemo:v0.1 .
 
 参数说明
 
 -f：指定DockerFile文件的路径
 
 -t：镜像的名字及标签
-
 </code></pre><h3 id="查看镜像">查看镜像</h3>
-<pre><code>docker images | grep {你要找的名字}
-
+<pre tabindex="0"><code>docker images | grep {你要找的名字}
 </code></pre><h3 id="创建一个新的容器并运行">创建一个新的容器并运行</h3>
-<pre><code>docker run -p 8089:8089 --name dboopdemo -d dboopdemo:v0.1
+<pre tabindex="0"><code>docker run -p 8089:8089 --name dboopdemo -d dboopdemo:v0.1
 
 参数说明
 
 -p：指定端口映射。格式为，主机端口：容器端口
 
 -d：后台运行容器，返回容器id
-
 </code></pre><h3 id="查看运行中的容器">查看运行中的容器</h3>
-<pre><code>docker ps | grep dboop
+<pre tabindex="0"><code>docker ps | grep dboop
 </code></pre><h3 id="查看所有容器">查看所有容器</h3>
-<pre><code>docker ps -a
+<pre tabindex="0"><code>docker ps -a
 </code></pre><h3 id="进入容器内部">进入容器内部</h3>
-<pre><code>docker exec -it 421d73849794 /bin/bash
+<pre tabindex="0"><code>docker exec -it 421d73849794 /bin/bash
 
 参数说明
 
@@ -339,30 +319,25 @@ git version 1.8.3.1
 
 421d73849794：容器ID
 </code></pre><h3 id="重新启动容器">重新启动容器</h3>
-<pre><code>docker restart 421d73849794
+<pre tabindex="0"><code>docker restart 421d73849794
 
 421d73849794：容器ID
-
 </code></pre><h3 id="停止容器">停止容器</h3>
-<pre><code>docker stop 421d73849794
-
+<pre tabindex="0"><code>docker stop 421d73849794
 </code></pre><h3 id="启动容器">启动容器</h3>
-<pre><code>docker start 421d73849794
-
+<pre tabindex="0"><code>docker start 421d73849794
 </code></pre><h3 id="删除容器">删除容器</h3>
-<pre><code>docker rm -f 421d73849794
+<pre tabindex="0"><code>docker rm -f 421d73849794
 
 参数说明
 
 -f：强制删除
-
 </code></pre><h3 id="删除本地镜像">删除本地镜像</h3>
-<pre><code>docker rmi -f dboopdemo:v0.1
+<pre tabindex="0"><code>docker rmi -f dboopdemo:v0.1
 
 参数说明
 
 -f：强制删除
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -383,9 +358,8 @@ git version 1.8.3.1
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL和Oracle数据库的一些审计要求</span></h1>
@@ -82,27 +67,25 @@
 <ul>
 <li>密码是否符合复杂度要求，需要包含大小写字母、数字、字符，密码长度是否达到8位以上</li>
 </ul>
-<pre><code>show variables like '%validate%'; 
-INSTALL PLUGIN validate_password SONAME 'validate_password.so';
+<pre tabindex="0"><code>show variables like &#39;%validate%&#39;; 
+INSTALL PLUGIN validate_password SONAME &#39;validate_password.so&#39;;
 set global validate_password_length=12
 set global ...
-show global variables like '%validate%'; 
+show global variables like &#39;%validate%&#39;; 
 </code></pre><ul>
 <li>密码是否定期更换，如，密码有效期设置为90天。</li>
 </ul>
-<pre><code>set global default_password_lifetime=360;
-
+<pre tabindex="0"><code>set global default_password_lifetime=360;
 </code></pre><ul>
 <li>是否具有登陆失败锁定策略，例如，登陆失败5次锁定10分钟。</li>
 </ul>
-<pre><code> INSTALL PLUGIN CONNECTION_CONTROL SONAME 'connection_control.so';
- INSTALL PLUGIN CONNECTION_CONTROL_FAILED_LOGIN_ATTEMPTS SONAME 'connection_control.so';
- show global variables  like 'connection_%' ;
-
+<pre tabindex="0"><code> INSTALL PLUGIN CONNECTION_CONTROL SONAME &#39;connection_control.so&#39;;
+ INSTALL PLUGIN CONNECTION_CONTROL_FAILED_LOGIN_ATTEMPTS SONAME &#39;connection_control.so&#39;;
+ show global variables  like &#39;connection_%&#39; ;
 </code></pre><ul>
 <li>是否设置超时登出功能，例如，30分钟未操作自动登出</li>
 </ul>
-<pre><code>show variables  like 'wait%timeout%' ;
+<pre tabindex="0"><code>show variables  like &#39;wait%timeout%&#39; ;
 </code></pre><h2 id="oracle的审计要求">Oracle的审计要求</h2>
 
     <a href="/"> >> Home</a>
@@ -124,9 +107,8 @@ show global variables like '%validate%';
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

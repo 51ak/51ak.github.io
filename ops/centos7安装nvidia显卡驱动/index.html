@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">Centos7安装nvidia显卡驱动</span></h1>
@@ -72,15 +57,15 @@
 
   <main>
     <p>1.安装依赖</p>
-<pre><code>yum -y install epel-release
+<pre tabindex="0"><code>yum -y install epel-release
 yum -y install gcc binutils wget
 yum -y install kernel-devel
 </code></pre><p>2.禁用Nouveau</p>
-<pre><code>检查是否开启Nouveau
+<pre tabindex="0"><code>检查是否开启Nouveau
 
 lsmod | grep nouveau
 注意：无信息输出表示已被禁用无需在操作以下步骤；
-echo -e &quot;blacklist nouveau\noptions nouveau modeset=0&quot; &gt; /etc/modprobe.d/blacklist.conf
+echo -e &#34;blacklist nouveau\noptions nouveau modeset=0&#34; &gt; /etc/modprobe.d/blacklist.conf
 
 mv /boot/initramfs-$(uname -r).img /boot/initramfs-$(uname -r).img.bak
 
@@ -93,7 +78,7 @@ lsmod | grep nouveau
 
 注意：无任何信息输出表示禁用成功；
 </code></pre><p>3.检查驱动</p>
-<pre><code>rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+<pre tabindex="0"><code>rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
 rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-4.el7.elrepo.noarch.rpm
 yum -y install https://www.elrepo.org/elrepo-release-7.0-4.el7.elrepo.noarch.rpm
 yum -y install nvidia-detect
@@ -106,19 +91,18 @@ Probing for supported NVIDIA devices...
 [102b:0534] Matrox Electronics Systems Ltd. G200eR2
 [10de:1bb3] NVIDIA Corporation GP104GL [Tesla P4]
 This device does not appear to be supported at present
-Please report at http://elrepo.org/bugs quoting the output from '/sbin/lspci -nn'
+Please report at http://elrepo.org/bugs quoting the output from &#39;/sbin/lspci -nn&#39;
 
 手动下载
 https://www.nvidia.cn/Download/index.aspx?lang=cn
-
 </code></pre><p>4.安装cuda</p>
-<pre><code>wget https://developer.download.nvidia.com/compute/cuda/12.1.1/local_installers/cuda-repo-rhel7-12-1-local-12.1.1_530.30.02-1.x86_64.rpm
+<pre tabindex="0"><code>wget https://developer.download.nvidia.com/compute/cuda/12.1.1/local_installers/cuda-repo-rhel7-12-1-local-12.1.1_530.30.02-1.x86_64.rpm
 rpm -i cuda-repo-rhel7-12-1-local-12.1.1_530.30.02-1.x86_64.rpm
 yum clean all
 yum -y install nvidia-driver-latest-dkms
 yum -y install cuda
 </code></pre><p>5.驱动安装</p>
-<pre><code>下载驱动
+<pre tabindex="0"><code>下载驱动
 
 
 chmod +x NVIDIA-Linux-*.run
@@ -133,9 +117,9 @@ sh ./NVIDIA-Linux-*.run -s
 常见错误
 1.安装时报错“ERROR: Unable to find the kernel source tree for the currently running kernel. Please make sure you have installed the kernel source files for your kernel and that they are properly configured; on
 
-Red Hat Linux systems, for example, be sure you have the 'kernel-source' or 'kernel-devel' RPM installed. If you know the correct kernel source files are installed, you may specify the
+Red Hat Linux systems, for example, be sure you have the &#39;kernel-source&#39; or &#39;kernel-devel&#39; RPM installed. If you know the correct kernel source files are installed, you may specify the
 
-kernel source path with the '--kernel-source-path' command line option.”
+kernel source path with the &#39;--kernel-source-path&#39; command line option.”
 
 解决办法：
 yum -y install epel-release
@@ -147,11 +131,11 @@ rpm -qa |grep kernel
 ./NVIDIA-Linux-*.run  -no-x-check -no-nouveau-check -no-opengl-files --kernel-source-path=/usr/src/kernels/3.10.0-1160.31.1.el7.x86_64  -k $(uname -r)
 ailed to run `/usr/sbin/dkms build -m nvidia -v 460.106.00 -k 3.10.0-1160.el7.x86_64`: Sign command:
          /lib/modules/3.10.0-1160.el7.x86_64/build/scripts/sign-file
-         Binary /lib/modules/3.10.0-1160.el7.x86_64/build/scripts/sign-file not found, modules won't be signed                                                  
+         Binary /lib/modules/3.10.0-1160.el7.x86_64/build/scripts/sign-file not found, modules won&#39;t be signed                                                  
          Error! Your kernel headers for kernel 3.10.0-1160.el7.x86_64 cannot be found at /lib/modules/3.10.0-1160.el7.x86_64/build or
          /lib/modules/3.10.0-1160.el7.x86_64/source.                                                                                                            
-         Please install the linux-headers-3.10.0-1160.el7.x86_64 package or use the --kernelsourcedir option to tell DKMS where it's located.
-</code></pre><pre><code>3:37:39 ls
+         Please install the linux-headers-3.10.0-1160.el7.x86_64 package or use the --kernelsourcedir option to tell DKMS where it&#39;s located.
+</code></pre><pre tabindex="0"><code>3:37:39 ls
 13:37:52 lspci | grep nouveau
 13:38:03 gcc --version
 13:38:09 cmake --version
@@ -204,7 +188,6 @@ ailed to run `/usr/sbin/dkms build -m nvidia -v 460.106.00 -k 3.10.0-1160.el7.x8
 15:50:00 ls
 15:50:23 which bash
 15:50:44 /usr/bin/bash cuda_10.0.130_410.48_linux
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -225,9 +208,8 @@ ailed to run `/usr/sbin/dkms build -m nvidia -v 460.106.00 -k 3.10.0-1160.el7.x8
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

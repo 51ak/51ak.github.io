@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">常用脚本_ssh无密码认证(linux互信)</span></h1>
@@ -85,7 +70,7 @@
 
   <main>
     <h2 id="a机添加b机ssh信任">A机添加B机ssh信任</h2>
-<pre><code># B机执行
+<pre tabindex="0"><code># B机执行
 ssh-keygen  -t  rsa
 一路回车
 cat /root/.ssh/id_rsa.pub
@@ -96,49 +81,46 @@ vim /root/.ssh/authorized_keys
 
 将B机的pub信息加入
 </code></pre><h2 id="ssh">ssh</h2>
-<pre><code>ssh-keygen -t rsa -N &quot;&quot; -f ~/.ssh/id_rsa -q -b 2048 -C &quot;test@ppabc.cn&quot;
+<pre tabindex="0"><code>ssh-keygen -t rsa -N &#34;&#34; -f ~/.ssh/id_rsa -q -b 2048 -C &#34;test@ppabc.cn&#34;
 </code></pre><h2 id="ssh无密码认证-rsa">ssh无密码认证 RSA</h2>
-<pre><code>ssh-keygen -t rsa
+<pre tabindex="0"><code>ssh-keygen -t rsa
 cat ~/.ssh/id_rsa.pub &gt;&gt; ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 </code></pre><h2 id="ssh无密码认证-dsa">ssh无密码认证 DSA</h2>
-<pre><code>ssh-keygen -t dsa -P '' -f ~/.ssh/id_dsa
+<pre tabindex="0"><code>ssh-keygen -t dsa -P &#39;&#39; -f ~/.ssh/id_dsa
 cat ~/.ssh/id_dsa.pub &gt;&gt; ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 </code></pre><h2 id="查看生产的密匙">查看生产的密匙</h2>
 <p><code>cat ~/.ssh/id_dsa</code></p>
 <h2 id="用ssh--v-显示详细的登陆信息查找原因">用ssh -v 显示详细的登陆信息查找原因：</h2>
-<pre><code>ssh -v localhost
+<pre tabindex="0"><code>ssh -v localhost
 </code></pre><h2 id="拷贝本地生产的key到远程服务器端两种方法">拷贝本地生产的key到远程服务器端（两种方法）</h2>
 <ul>
 <li>方法1</li>
 </ul>
-<pre><code>cat ~/.ssh/id_dsa.pub | ssh 远程用户名@远程服务器ip 'cat - &gt;&gt; ~/.ssh/authorized_keys'
+<pre tabindex="0"><code>cat ~/.ssh/id_dsa.pub | ssh 远程用户名@远程服务器ip &#39;cat - &gt;&gt; ~/.ssh/authorized_keys&#39;
 scp ~/.ssh/id_dsa.pub username@远程机器IP:/userhome/.ssh/authorized_keys
 ssh-copy-id  -i /root/.ssh/id_dsa.pub root@192.168.1.2
-
 </code></pre><ul>
 <li>方法2</li>
 </ul>
-<pre><code>scp ~/.ssh/id_dsa.pub test@10.0.0.1:/home/test/
-
+<pre tabindex="0"><code>scp ~/.ssh/id_dsa.pub test@10.0.0.1:/home/test/
 </code></pre><p>##登陆远程服务器test@10.0.0.1 后执行：</p>
-<pre><code>cat /home/test/id_dsa.pub &gt;&gt;  ~/.ssh/authorized_keys
+<pre tabindex="0"><code>cat /home/test/id_dsa.pub &gt;&gt;  ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
-
 </code></pre><h2 id="ssh密钥分发脚本">ssh密钥分发脚本</h2>
-<pre><code>#!/bin/sh
-read -p &quot;输入远端服务器IP: &quot; ip
+<pre tabindex="0"><code>#!/bin/sh
+read -p &#34;输入远端服务器IP: &#34; ip
 ##ssh-copy-id -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa.pub root@$ip
 ssh-copy-id -i ~/.ssh/id_rsa.pub root@$ip
-ssh root@$ip 'sed -i &quot;s/^#RSAAuthentication\ yes/RSAAuthentication\ yes/g&quot; /etc/ssh/sshd_config'
-ssh root@$ip 'sed -i &quot;s/^#PubkeyAuthentication\ yes/PubkeyAuthentication yes/g&quot; /etc/ssh/sshd_config'
-ssh root@$ip 'sed -i &quot;s/^#PermitRootLogin\ yes/PermitRootLogin\ yes/g&quot; /etc/ssh/sshd_config'
-ssh root@$ip 'service sshd restart'
-hostname=`ssh root@${ip} 'hostname'`
-echo &quot;添加主机名和IP到本地/etc/hosts文件中&quot;
-echo &quot;$ip    $hostname&quot; &gt;&gt; /etc/hosts
-echo &quot;远端主机主机名称为$hostname, 请查看 /etc/hosts 确保该主机名和IP添加到主机列表文件中&quot;
+ssh root@$ip &#39;sed -i &#34;s/^#RSAAuthentication\ yes/RSAAuthentication\ yes/g&#34; /etc/ssh/sshd_config&#39;
+ssh root@$ip &#39;sed -i &#34;s/^#PubkeyAuthentication\ yes/PubkeyAuthentication yes/g&#34; /etc/ssh/sshd_config&#39;
+ssh root@$ip &#39;sed -i &#34;s/^#PermitRootLogin\ yes/PermitRootLogin\ yes/g&#34; /etc/ssh/sshd_config&#39;
+ssh root@$ip &#39;service sshd restart&#39;
+hostname=`ssh root@${ip} &#39;hostname&#39;`
+echo &#34;添加主机名和IP到本地/etc/hosts文件中&#34;
+echo &#34;$ip    $hostname&#34; &gt;&gt; /etc/hosts
+echo &#34;远端主机主机名称为$hostname, 请查看 /etc/hosts 确保该主机名和IP添加到主机列表文件中&#34;
 Footer
 © 2022 GitHub, Inc.
 Footer navigation
@@ -147,7 +129,6 @@ Privacy
 Security
 Status
 Docs
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -168,9 +149,8 @@ Docs
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

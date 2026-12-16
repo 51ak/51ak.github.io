@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">安装MiniGPT-4</span></h1>
@@ -72,7 +57,7 @@
 
   <main>
     <h2 id="克隆项目">克隆项目</h2>
-<pre><code># 安装 git-lfs
+<pre tabindex="0"><code># 安装 git-lfs
 curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.rpm.sh | sudo bash
 yum install git-lfs
 
@@ -82,7 +67,7 @@ git clone https://github.com/Vision-CAIR/MiniGPT-4.git
 git clone https://huggingface.co/lmsys/vicuna-13b-delta-v0
 mv vicuna-13b-delta-v0 /data/MiniGPT-4/vicuna_weights
 </code></pre><h2 id="安装补丁">安装补丁</h2>
-<pre><code>cd /data/MiniGPT-4/
+<pre tabindex="0"><code>cd /data/MiniGPT-4/
 cd ckp/
 #https://drive.google.com/file/d/1a4zLvaiDBr-36pasffmgpvH5P7CKmpze/view
 #https://drive.google.com/u/0/uc?id=1a4zLvaiDBr-36pasffmgpvH5P7CKmpze&amp;export=download
@@ -91,12 +76,12 @@ wget https://doc-0s-08-docs.googleusercontent.com/docs/securesc/dbq4d7c2ha9354fq
 
 ## 修改配置
 vim /data/MiniGPT-4/eval_configs/minigpt4_eval.yaml
- ckpt: '/data/MiniGPT-4/ckp/'
+ ckpt: &#39;/data/MiniGPT-4/ckp/&#39;
 
 vim /data/MiniGPT-4/minigpt4/configs/models/minigpt4.yaml 
-  llama_model: &quot;/data/MiniGPT-4/vicuna_weights/&quot;
+  llama_model: &#34;/data/MiniGPT-4/vicuna_weights/&#34;
 </code></pre><h2 id="安装依赖">安装依赖</h2>
-<pre><code>pip3.9 install omegaconf
+<pre tabindex="0"><code>pip3.9 install omegaconf
 #1681803684
 yum install xz-devel -y
 yum install python-backports-lzma -y
@@ -118,7 +103,7 @@ pip3.9 install webdataset  -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 pip3.9 install sentencepiece #  -i https://pypi.tuna.tsinghua.edu.cn/simple
 pip3.9 install  transformers
-python3.9  -c &quot;from transformers import pipeline; print(pipeline('sentiment-analysis')('we love you'))&quot;
+python3.9  -c &#34;from transformers import pipeline; print(pipeline(&#39;sentiment-analysis&#39;)(&#39;we love you&#39;))&#34;
 conda install -c huggingface transformers
 
 cd ..
@@ -131,9 +116,8 @@ pip3.9 install decord
 pip3.9 install decord  -i https://pypi.tuna.tsinghua.edu.cn/simple
 pip3.9 install accelerate
 pip3.9 install  bitsandbytes  -i https://pypi.tuna.tsinghua.edu.cn/simple
-
-</code></pre><h2 id="修复-lib64libstdcso6-version-glibcxx_3421-not-found--报错">修复 /lib64/libstdc++.so.6: version `GLIBCXX_3.4.21' not found  报错</h2>
-<pre><code>strings /usr/lib64/libstdc++.so.6 | grep GLIBCXX 
+</code></pre><h2 id="修复-lib64libstdcso6-version-glibcxx_3421-not-found--报错">修复 /lib64/libstdc++.so.6: version `GLIBCXX_3.4.21&rsquo; not found  报错</h2>
+<pre tabindex="0"><code>strings /usr/lib64/libstdc++.so.6 | grep GLIBCXX 
 GLIBCXX_3.4
 GLIBCXX_3.4.1
 GLIBCXX_3.4.2
@@ -201,9 +185,8 @@ rm -f libstdc++.so.6
 ln -s libstdc++.so.6.0.21 libstdc++.so.6
 
 ll libstdc*
-
 </code></pre><h2 id="补充">补充</h2>
-<pre><code>pip3.9 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+<pre tabindex="0"><code>pip3.9 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
 
 vim  /data/MiniGPT-4/minigpt4/models/mini_gpt4.py:92                                     │
 │                                                                                                  │
@@ -249,9 +232,8 @@ python demo.py --cfg-path eval_configs/minigpt4_eval.yaml
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

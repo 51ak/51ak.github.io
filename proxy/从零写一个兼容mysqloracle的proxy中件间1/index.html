@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">从零写一个兼容MySQL/Oracle的Proxy中件间（一）《初识Oracle的通信协议》</span></h1>
@@ -100,22 +85,21 @@
 <p>这两天用最原始的方法抓包，一个包一个包的去看，找到包的规律，分析它的通信协议。竟然发现这个方法可行</p>
 <h2 id="1步骤">1.步骤</h2>
 <h3 id="1写一个python脚本去连接192168111521上的oracle">1.写一个Python脚本去连接（192.168.1.1:1521）上的Oracle</h3>
-<pre><code>
+<pre tabindex="0"><code>
 #!/usr/bin/env python
 ## coding: utf-8
 import cx_Oracle
 
-conn = cx_Oracle.connect('dboopreader/dbooppassword@192.168.1.1:1521/testdb')
-print(&quot;连接成功&quot;)
+conn = cx_Oracle.connect(&#39;dboopreader/dbooppassword@192.168.1.1:1521/testdb&#39;)
+print(&#34;连接成功&#34;)
 conn.close()
-print(&quot;连接关闭&quot;)
-
+print(&#34;连接关闭&#34;)
 </code></pre><p>通过wireshark抓包，发现一次简单的连接，有38个通信包。</p>
 <p><img src="/img/2022/dbooppoxy01.jpg" alt="wireshark抓包"></p>
 <h3 id="2捕获这些包发现它的规律">2.捕获这些包，发现它的规律</h3>
 <p>挨个点开这些包，发现了一些有用的信息，然后发现wireshark的包看起来不方便，
 本地模拟一个端口1522端口，劫持这些请求，打印出来，得到如下这种的tcp包</p>
-<pre><code>抓到:127.0.0.1到192.168.1.1的包
+<pre tabindex="0"><code>抓到:127.0.0.1到192.168.1.1的包
 二进制展示如下:
 0.0x7 0xaf 0x0 0x0 0x6 0x0 0x0 0x0 0x0 0x0 0x2 0x54 0x3 0x54 0x3 0x3 0x2a 0x6 0x1 0x1 
 20.0x1 0x6f 0x1 0x1 0xc 0x1 0x1 0x1 0x1 0x1 0x1 0x1 0x7f 0xff 0x3 0xe 0x3 0x3 0x1 0x1 
@@ -231,7 +215,7 @@ print(&quot;连接关闭&quot;)
 220. !!!
 240.((
 260.))uu
-280.xx&quot;&quot;##
+280.xx&#34;&#34;##
 300.#$$%%
 320.&amp;&amp;**
 340.++,,--
@@ -254,12 +238,11 @@ print(&quot;连接关闭&quot;)
 680.\\]]bb
 700.ccgg
 720.kk||}}
-
 </code></pre><p>是不是看起来很乱，一点一点的对比。还是从这些包里找到了一些规律</p>
 <h3 id="用户连接通讯协议">用户连接通讯协议</h3>
 <p>以<code>byte{0x4, 0x8e, 0x0, 0x0, 0x6, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3, 0x73, 0x3, 0xfe, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}</code>开头的包是用户登录验证包，写了一段代码来捕获这种包，我们就可以拦截用户的登录请求</p>
 <p>写一段代码：</p>
-<pre><code>//临时放在这里定义，正式用的时候，需要拉出来const
+<pre tabindex="0"><code>//临时放在这里定义，正式用的时候，需要拉出来const
   bLogininfo := [...]byte{0x4, 0x8e, 0x0, 0x0, 0x6, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3, 0x73, 0x3, 0xfe, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}
   //print(bLogininfo)
   for {
@@ -270,16 +253,16 @@ print(&quot;连接关闭&quot;)
     if n &gt;= 80 {
       //不处理size小的包    
       if eqByte(bLogininfo[0:], buffer[0:20]) {
-        fmt.Printf(&quot;抓到:%s到%s的用户登录包\n&quot;, sqlInfo.client, sqlInfo.server)
-        fmt.Printf(&quot;%s\n&quot;, getLogininfo(buffer[58:260]))
+        fmt.Printf(&#34;抓到:%s到%s的用户登录包\n&#34;, sqlInfo.client, sqlInfo.server)
+        fmt.Printf(&#34;%s\n&#34;, getLogininfo(buffer[58:260]))
       } else {
-        fmt.Printf(&quot;抓到:%s到%s的包\n&quot;, sqlInfo.client, sqlInfo.server)          
+        fmt.Printf(&#34;抓到:%s到%s的包\n&#34;, sqlInfo.client, sqlInfo.server)          
         printBufferHead(buffer, 40)
       }
     }
  }
 </code></pre><p>运行这段代码，劫持请求，得到结果：</p>
-<pre><code>抓到:127.0.0.1到192.168.1.1的用户登录包
+<pre tabindex="0"><code>抓到:127.0.0.1到192.168.1.1的用户登录包
 user:dboopreader,
 信息:AUTH_SESSKEY,163E93DAE74B0DE9064655D10B5EE4A99B74EAD98C9F7435E216815ADB016F42758C860CF8A951D57F760FC783D0646A,
 密文:AUTH_PASSWORD,@C1BCC4B909251E032F2635AD1E592D7A684DAC2F58169E
@@ -319,9 +302,8 @@ user:dboopreader,
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

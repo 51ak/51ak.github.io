@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL Group Replication(MGR集群)增加节点和迁移节点</span></h1>
@@ -113,7 +98,7 @@
 </li>
 </ul>
 <h2 id="修改host">修改host</h2>
-<pre><code>- 修改6台主机的/etc/hosts
+<pre tabindex="0"><code>- 修改6台主机的/etc/hosts
 172.0.2.30  dba-mysql3309-230 dba-mysql3309-230.dboop.com
 172.0.2.31  dba-mysql3309-231 dba-mysql3309-231.dboop.com
 172.0.2.32  dba-mysql3309-232 dba-mysql3309-232.dboop.com
@@ -124,38 +109,38 @@
 <ul>
 <li>检查状态</li>
 </ul>
-<pre><code>mysqlw -h 172.0.2.30 -P 3309 -e  &quot;show global variables like 'group_replication_group_seeds'&quot;;
-mysqlw -h 172.0.2.31 -P 3309 -e  &quot;show global variables like 'group_replication_group_seeds'&quot;;
-mysqlw -h 172.0.2.32 -P 3309 -e  &quot;show global variables like 'group_replication_group_seeds'&quot;;
+<pre tabindex="0"><code>mysqlw -h 172.0.2.30 -P 3309 -e  &#34;show global variables like &#39;group_replication_group_seeds&#39;&#34;;
+mysqlw -h 172.0.2.31 -P 3309 -e  &#34;show global variables like &#39;group_replication_group_seeds&#39;&#34;;
+mysqlw -h 172.0.2.32 -P 3309 -e  &#34;show global variables like &#39;group_replication_group_seeds&#39;&#34;;
 </code></pre><ul>
 <li>检查集群状态</li>
 </ul>
-<pre><code>mysqlw -h 172.0.2.30 -P 3309 -e  &quot; SELECT * FROM performance_schema.replication_group_members &quot;;
-mysqlw -h 172.0.2.31 -P 3309 -e  &quot; SELECT * FROM performance_schema.replication_group_members &quot;;
-mysqlw -h 172.0.2.32 -P 3309 -e  &quot; SELECT * FROM performance_schema.replication_group_members &quot;;
+<pre tabindex="0"><code>mysqlw -h 172.0.2.30 -P 3309 -e  &#34; SELECT * FROM performance_schema.replication_group_members &#34;;
+mysqlw -h 172.0.2.31 -P 3309 -e  &#34; SELECT * FROM performance_schema.replication_group_members &#34;;
+mysqlw -h 172.0.2.32 -P 3309 -e  &#34; SELECT * FROM performance_schema.replication_group_members &#34;;
 </code></pre><ul>
 <li>修改seed</li>
 </ul>
-<pre><code>mysqlw -h 172.0.2.30 -P 3309 -e &quot;set global group_replication_group_seeds='172.0.2.30:33095,172.0.2.31:33095,172.0.2.32:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095'&quot;
-mysqlw -h 172.0.2.31 -P 3309 -e &quot;set global group_replication_group_seeds='172.0.2.30:33095,172.0.2.31:33095,172.0.2.32:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095'&quot;
-mysqlw -h 172.0.2.32 -P 3309 -e &quot;set global group_replication_group_seeds='172.0.2.30:33095,172.0.2.31:33095,172.0.2.32:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095'&quot;
+<pre tabindex="0"><code>mysqlw -h 172.0.2.30 -P 3309 -e &#34;set global group_replication_group_seeds=&#39;172.0.2.30:33095,172.0.2.31:33095,172.0.2.32:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095&#39;&#34;
+mysqlw -h 172.0.2.31 -P 3309 -e &#34;set global group_replication_group_seeds=&#39;172.0.2.30:33095,172.0.2.31:33095,172.0.2.32:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095&#39;&#34;
+mysqlw -h 172.0.2.32 -P 3309 -e &#34;set global group_replication_group_seeds=&#39;172.0.2.30:33095,172.0.2.31:33095,172.0.2.32:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095&#39;&#34;
 </code></pre><ul>
 <li>检查状态</li>
 </ul>
-<pre><code>mysqlw -h 172.0.2.30 -P 3309 -e  &quot;show global variables like 'group_replication_group_seeds'&quot;;
-mysqlw -h 172.0.2.31 -P 3309 -e  &quot;show global variables like 'group_replication_group_seeds'&quot;;
-mysqlw -h 172.0.2.32 -P 3309 -e  &quot;show global variables like 'group_replication_group_seeds'&quot;;
+<pre tabindex="0"><code>mysqlw -h 172.0.2.30 -P 3309 -e  &#34;show global variables like &#39;group_replication_group_seeds&#39;&#34;;
+mysqlw -h 172.0.2.31 -P 3309 -e  &#34;show global variables like &#39;group_replication_group_seeds&#39;&#34;;
+mysqlw -h 172.0.2.32 -P 3309 -e  &#34;show global variables like &#39;group_replication_group_seeds&#39;&#34;;
 </code></pre><h2 id="加入新节点1284">加入新节点1(2.84)</h2>
 <h3 id="安装插件">安装插件</h3>
-<pre><code>mysqlw -h 172.0.2.84 -P 3309 -e &quot;show plugins&quot; |grep &quot;group_replication&quot; #检查是否安装
-mysqlw -h 172.0.2.84 -P 3309 -e &quot;install plugin group_replication soname 'group_replication.so'&quot;;
-mysqlw -h 172.0.2.84 -P 3309 -e &quot;show plugins&quot; |grep &quot;group_replication&quot; 
+<pre tabindex="0"><code>mysqlw -h 172.0.2.84 -P 3309 -e &#34;show plugins&#34; |grep &#34;group_replication&#34; #检查是否安装
+mysqlw -h 172.0.2.84 -P 3309 -e &#34;install plugin group_replication soname &#39;group_replication.so&#39;&#34;;
+mysqlw -h 172.0.2.84 -P 3309 -e &#34;show plugins&#34; |grep &#34;group_replication&#34; 
 </code></pre><h3 id="修改配置文件">修改配置文件：</h3>
 <ul>
 <li>vim /data/mysql3309/my.cnf</li>
 <li>注意要修改：group_replication_local_address</li>
 </ul>
-<pre><code>#add group replic
+<pre tabindex="0"><code>#add group replic
 relay_log = relay
 binlog_checksum = NONE
 master_info_repository = table
@@ -164,70 +149,69 @@ slave_parallel_type = LOGICAL_CLOCK
 slave_parallel_workers = 8
 slave_preserve_commit_order = 1
 transaction_write_set_extraction = XXHASH64
-plugin_load_add = 'group_replication.so'
+plugin_load_add = &#39;group_replication.so&#39;
 group_replication_unreachable_majority_timeout=10
 group_replication_exit_state_action = offline_mode
-loose-group_replication_group_name = &quot;e0dbceb7-f505-11eb-91ee-e43d1a075b40&quot;
+loose-group_replication_group_name = &#34;e0dbceb7-f505-11eb-91ee-e43d1a075b40&#34;
 loose-group_replication_start_on_boot = 0
-loose-group_replication_local_address = &quot;172.0.2.84:33095&quot;
-loose-group_replication_group_seeds = &quot;172.0.2.30:33095,172.0.2.31:33095,172.0.2.32:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095&quot;
+loose-group_replication_local_address = &#34;172.0.2.84:33095&#34;
+loose-group_replication_group_seeds = &#34;172.0.2.30:33095,172.0.2.31:33095,172.0.2.32:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095&#34;
 loose-group_replication_bootstrap_group = 0
 #mutli master
 loose-group_replication_single_primary_mode=0　　
 loose-group_replication_enforce_update_everywhere_checks=1　　
 </code></pre><h3 id="停原主从复制">停原主从复制</h3>
-<pre><code>mysqlw -h 172.0.2.84 -P 3309 -e &quot;show slave status \G&quot;
-mysqlw -h 172.0.2.84 -P 3309 -e &quot;stop slave &quot;
-mysqlw -h 172.0.2.84 -P 3309 -e &quot;reset slave all&quot;
-mysqlw -h 172.0.2.84 -P 3309 -e &quot;show slave status \G&quot;
+<pre tabindex="0"><code>mysqlw -h 172.0.2.84 -P 3309 -e &#34;show slave status \G&#34;
+mysqlw -h 172.0.2.84 -P 3309 -e &#34;stop slave &#34;
+mysqlw -h 172.0.2.84 -P 3309 -e &#34;reset slave all&#34;
+mysqlw -h 172.0.2.84 -P 3309 -e &#34;show slave status \G&#34;
 </code></pre><h3 id="重启实例">重启实例</h3>
 <ul>
 <li>注意是重启新节点2.84</li>
 </ul>
-<pre><code>service mysqld3309 restart
+<pre tabindex="0"><code>service mysqld3309 restart
 </code></pre><h3 id="新节点加入">新节点加入</h3>
-<pre><code>mysqlw -h 172.0.2.84 -P 3309 -e &quot;start GROUP_REPLICATION USER='repl2', PASSWORD='repl.dba6'&quot;
-mysqlw -h 172.0.2.84 -P 3309 -e &quot; SELECT * FROM performance_schema.replication_group_members &quot;;
-mysqlw -h 172.0.2.84 -P 3309 -e  &quot;SELECT * FROM performance_schema.replication_connection_status \G&quot;;
+<pre tabindex="0"><code>mysqlw -h 172.0.2.84 -P 3309 -e &#34;start GROUP_REPLICATION USER=&#39;repl2&#39;, PASSWORD=&#39;repl.dba6&#39;&#34;
+mysqlw -h 172.0.2.84 -P 3309 -e &#34; SELECT * FROM performance_schema.replication_group_members &#34;;
+mysqlw -h 172.0.2.84 -P 3309 -e  &#34;SELECT * FROM performance_schema.replication_connection_status \G&#34;;
 </code></pre><ul>
 <li>检查集群状态</li>
 </ul>
-<pre><code>mysqlw -h 172.0.2.30 -P 3309 -e  &quot; SELECT * FROM performance_schema.replication_group_members &quot;;
-mysqlw -h 172.0.2.31 -P 3309 -e  &quot; SELECT * FROM performance_schema.replication_group_members &quot;;
-mysqlw -h 172.0.2.32 -P 3309 -e  &quot; SELECT * FROM performance_schema.replication_group_members &quot;;
+<pre tabindex="0"><code>mysqlw -h 172.0.2.30 -P 3309 -e  &#34; SELECT * FROM performance_schema.replication_group_members &#34;;
+mysqlw -h 172.0.2.31 -P 3309 -e  &#34; SELECT * FROM performance_schema.replication_group_members &#34;;
+mysqlw -h 172.0.2.32 -P 3309 -e  &#34; SELECT * FROM performance_schema.replication_group_members &#34;;
 
 
-mysqlw -h 172.0.2.30 -P 3309 -e &quot;show processlist&quot;
-mysqlw -h 172.0.2.31 -P 3309 -e &quot;show processlist&quot;
-mysqlw -h 172.0.2.32 -P 3309 -e &quot;show processlist&quot;
+mysqlw -h 172.0.2.30 -P 3309 -e &#34;show processlist&#34;
+mysqlw -h 172.0.2.31 -P 3309 -e &#34;show processlist&#34;
+mysqlw -h 172.0.2.32 -P 3309 -e &#34;show processlist&#34;
 </code></pre><h2 id="继续添加节点如果不是立即切换和迁移请保证集群中的节点数为奇数">继续添加节点（如果不是立即切换和迁移，请保证集群中的节点数为奇数）</h2>
 <p>&hellip;.</p>
 <h2 id="删除节点232">删除节点(2.32）</h2>
 <ul>
 <li>修改seed</li>
 </ul>
-<pre><code>mysqlw -h 172.0.2.30 -P 3309 -e &quot;set global group_replication_group_seeds='172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095'&quot;
-mysqlw -h 172.0.2.31 -P 3309 -e &quot;set global group_replication_group_seeds='172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095'&quot;
-mysqlw -h 172.0.2.32 -P 3309 -e &quot;set global group_replication_group_seeds='172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095'&quot;
-mysqlw -h 172.0.2.83 -P 3309 -e &quot;set global group_replication_group_seeds='172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095'&quot;
-mysqlw -h 172.0.2.84 -P 3309 -e &quot;set global group_replication_group_seeds='172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095'&quot;
-mysqlw -h 172.0.2.85 -P 3309 -e &quot;set global group_replication_group_seeds='172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095'&quot;
+<pre tabindex="0"><code>mysqlw -h 172.0.2.30 -P 3309 -e &#34;set global group_replication_group_seeds=&#39;172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095&#39;&#34;
+mysqlw -h 172.0.2.31 -P 3309 -e &#34;set global group_replication_group_seeds=&#39;172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095&#39;&#34;
+mysqlw -h 172.0.2.32 -P 3309 -e &#34;set global group_replication_group_seeds=&#39;172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095&#39;&#34;
+mysqlw -h 172.0.2.83 -P 3309 -e &#34;set global group_replication_group_seeds=&#39;172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095&#39;&#34;
+mysqlw -h 172.0.2.84 -P 3309 -e &#34;set global group_replication_group_seeds=&#39;172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095&#39;&#34;
+mysqlw -h 172.0.2.85 -P 3309 -e &#34;set global group_replication_group_seeds=&#39;172.0.2.30:33095,172.0.2.31:33095,172.0.2.83:33095,172.0.2.84:33095,172.0.2.85:33095&#39;&#34;
 </code></pre><ul>
 <li>停2.32</li>
 </ul>
-<pre><code>mysqlw -h 172.0.2.32 -P 3309 -e &quot;stop GROUP_REPLICATION&quot;
-
+<pre tabindex="0"><code>mysqlw -h 172.0.2.32 -P 3309 -e &#34;stop GROUP_REPLICATION&#34;
 </code></pre><ul>
 <li>检查集群状态</li>
 </ul>
-<pre><code>mysqlw -h 172.0.2.30 -P 3309 -e  &quot; SELECT * FROM performance_schema.replication_group_members &quot;;
-mysqlw -h 172.0.2.31 -P 3309 -e  &quot; SELECT * FROM performance_schema.replication_group_members &quot;;
-mysqlw -h 172.0.2.32 -P 3309 -e  &quot; SELECT * FROM performance_schema.replication_group_members &quot;;
+<pre tabindex="0"><code>mysqlw -h 172.0.2.30 -P 3309 -e  &#34; SELECT * FROM performance_schema.replication_group_members &#34;;
+mysqlw -h 172.0.2.31 -P 3309 -e  &#34; SELECT * FROM performance_schema.replication_group_members &#34;;
+mysqlw -h 172.0.2.32 -P 3309 -e  &#34; SELECT * FROM performance_schema.replication_group_members &#34;;
 
 
-mysqlw -h 172.0.2.30 -P 3309 -e &quot;show processlist&quot;
-mysqlw -h 172.0.2.31 -P 3309 -e &quot;show processlist&quot;
-mysqlw -h 172.0.2.32 -P 3309 -e &quot;show processlist&quot;
+mysqlw -h 172.0.2.30 -P 3309 -e &#34;show processlist&#34;
+mysqlw -h 172.0.2.31 -P 3309 -e &#34;show processlist&#34;
+mysqlw -h 172.0.2.32 -P 3309 -e &#34;show processlist&#34;
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -248,9 +232,8 @@ mysqlw -h 172.0.2.32 -P 3309 -e &quot;show processlist&quot;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

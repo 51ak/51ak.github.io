@@ -1,87 +1,59 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>innodb on Classic</title>
-    <link>/categories/innodb/</link>
-    <description>Recent content in innodb on Classic</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-cn</language>
-    <lastBuildDate>Sat, 13 Feb 2021 00:00:00 +0000</lastBuildDate><atom:link href="/categories/innodb/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>MySQL的锁:innodb锁粒度详解</title>
-      <link>/mysql/mysql%E9%94%81_innodb%E9%94%81%E7%B2%92%E5%BA%A6/</link>
-      <pubDate>Sat, 13 Feb 2021 00:00:00 +0000</pubDate>
-      
-      <guid>/mysql/mysql%E9%94%81_innodb%E9%94%81%E7%B2%92%E5%BA%A6/</guid>
-      <description>锁定义 lock_rec_not_gap锁  Record Locks
- A record lock is a lock on an index record. For example, SELECT c1 FROM t WHERE c1 = 10 FOR UPDATE; prevents any other transaction from inserting, updating, or deleting rows where the value of t.c1 is 10. Record locks always lock index records, even if a table is defined with no indexes. For such cases, InnoDB creates a hidden clustered index and uses this index for record locking.</description>
-    </item>
-    
-    <item>
-      <title>MySQL的innodb中Next-Key锁的解析</title>
-      <link>/dba/innodb_lock_2020/</link>
-      <pubDate>Tue, 05 Jan 2021 00:00:00 +0000</pubDate>
-      
-      <guid>/dba/innodb_lock_2020/</guid>
-      <description>去年的某个时候，一个朋友在微信上问我MySQL间隙锁的案例，当时正在赶一个项目，没来得及看那个CASE，后来找不到了。昨天看到这篇jahfer写的博客: https://jahfer.com/posts/innodb-locks/ 觉得在介绍Next-Key锁的这方面很有创意的使用了自制的动画（非常简陋的动画 没啥用，我换成了截图做标记了)，不管是创意还是内容都值得一看
-   作者:jahfer 翻译:51ak   &amp;ndash;翻译全文如下：
-最近，我在调试MySQL高并发问题时有机会深入理解了InnoDB的锁定机制，这篇文章是我学习innodb锁行为的一个总结。
-0.概念介绍 InnoDB只有几个锁定概念,但是它们的使用和行为取决于当前连接正在使用的事务隔离级别
- …the isolation level is the setting that fine-tunes the balance between performance and reliability, consistency, and reproducibility of results when multiple transactions are making changes and performing queries at the same time. 引自MySQL官方文档 https://dev.mysql.com/doc/refman/5.7/en/innodb-transaction-isolation-levels.html
- InnoDB一共有4种隔离级别（按最严格到最宽松的顺序）
- SERIALIZABLE 序列化 REPEATABLE READ (default) 可重复读 READ COMMITTED 读已提交 READ UNCOMMITTED 读未提交  每种隔离级别下的锁行为差异非常大，而我们现在只分析前两种隔离级别（SERIALIZABLE，REPEATABLE READ),首先让我们创建一个book 表。</description>
-    </item>
-    
-    <item>
-      <title>MySQL的行格式(Compact、Redundant、Dynamic和Compressed)</title>
-      <link>/mysql/mysql%E7%9A%84%E8%A1%8C%E6%A0%BC%E5%BC%8Fcompact_redundant_dynamic_compressed/</link>
-      <pubDate>Thu, 18 Jun 2020 00:00:00 +0000</pubDate>
-      
-      <guid>/mysql/mysql%E7%9A%84%E8%A1%8C%E6%A0%BC%E5%BC%8Fcompact_redundant_dynamic_compressed/</guid>
-      <description>前言  MySQL的默认存储引擎innodb是按16k大小的page来组织存储数据的 MySQL的*.ibd 数据文件，大小一定是能被16kB整除的 在逻辑上innodb是按btree来组织数据存储的 针对每一行具体的数据，共有4种存储方式可供选择：Compact、Redundant、Dynamic和Compressed 其中：Redundant 已经被淘汰了，不建议使用 Compact/Dynamic/Compressed 用的是同一个原理，只在细节上有点变化，不影响其实现逻辑 所以我们说行格式的时候，就可以从compact格式来分析，后两种是compact格式的变种   以下原理部分，都只说compact行格式。(?因为compact是基础，后两种都是基于它衍生出来的)
- 行格式在哪里看，怎么修改行格式 查看 mysql&amp;gt; show table status like &#39;%dbooptest%&#39; \G *************************** 1. row *************************** Name: dbooptest Engine: InnoDB Version: 10 Row_format: Dynamic Rows: 9 Avg_row_length: 1820 Data_length: 16384 Max_data_length: 0 Index_length: 0 Data_free: 0 Auto_increment: NULL Create_time: 2020-06-10 20:22:49 Update_time: 2020-06-10 20:22:49 Check_time: NULL Collation: utf8mb4_unicode_ci Checksum: NULL Create_options: Comment: 测试 1 row in set (0.</description>
-    </item>
-    
-    <item>
-      <title>MySQL的事务id:trx_id</title>
-      <link>/mysql/mysql%E7%9A%84%E4%BA%8B%E5%8A%A1id_trx_id/</link>
-      <pubDate>Sat, 02 May 2020 00:00:00 +0000</pubDate>
-      
-      <guid>/mysql/mysql%E7%9A%84%E4%BA%8B%E5%8A%A1id_trx_id/</guid>
-      <description>什么是事务id(trx_id)  可以理解为MySQL官方存储引擎innodb维护的一个全局自增变量:max_trx_id, 一个6字节长度的整数。(max_trx_id如果一直增长，理论上也是有溢出的可能性的，超过2的48次方后，会重新从0开始，这时候会破坏事务的顺序规则) 每当一个事务开始时，需要申请一个新的trx_id值时，就获取max_trx_id的最新值，然后将max_trx_id值加1。  事务id的作用  主要是用来记录事务开始的顺序 会用在各种事务冲突和mvcc中  如何查看事务id 查看当前事务的trx_id  select TRX_ID from INFORMATION_SCHEMA.INNODB_TRX where TRX_MYSQL_THREAD_ID = CONNECTION_ID() 查看当前的事务id列表（活动)  select TRX_ID from INFORMATION_SCHEMA.INNODB_TRX 查看当前的事务id列表（活动+非活动) 看innodb status 的TRANSACTIONS 部分
-show engine innodb status \G # 找到这一部分 TRANSACTIONS 部分 TRANSACTIONS Trx id counter 2419 -- 当前最大事务 ID Purge done for trx&#39;s n:o &amp;lt; 2419 undo n:o &amp;lt; 0 state: running but idle History list length 0 LIST OF TRANSACTIONS FOR EACH SESSION: ---TRANSACTION 421658589187480, not started 0 lock struct(s), heap size 1136, 0 row lock(s) ---TRANSACTION 421658589186624, not started 0 lock struct(s), heap size 1136, 0 row lock(s) ---TRANSACTION 421658589185768, not started 0 lock struct(s), heap size 1136, 0 row lock(s) 上面是我搭的测试环境，所以没有活跃事务， 需要注意的是几个事务id都非常大（例：421658589187480） 这个后面会解释说明</description>
-    </item>
-    
-    <item>
-      <title>MySQL原理_innodb存储格式详解(二)</title>
-      <link>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A32/</link>
-      <pubDate>Wed, 11 Mar 2020 00:00:00 +0000</pubDate>
-      
-      <guid>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A32/</guid>
-      <description>MySQL用page页来管理和存储数据文件，这些page页是如何被组织起来的，真实的数据(data,index) 真实是怎么存放在ibd文件和内存中的呢，了解存储格式，将帮助我们更好的理解MySQL是如何工作的，从而更好的理解其他数据库知识点（索引，MVCC,等等），本视频中我将利用Python脚本把这些难以理解的数据页解析出来并图形化展示给大家，望大家知其然而知其所以然
-视频较长，分两段录制，录制时音量较小，注意控制下声音大小。
-  下面是分析.idb文件的脚本，执行结果的明细部分</description>
-    </item>
-    
-    <item>
-      <title>MySQL原理_innodb存储格式详解(一)</title>
-      <link>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3/</link>
-      <pubDate>Tue, 10 Mar 2020 00:00:00 +0000</pubDate>
-      
-      <guid>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3/</guid>
-      <description>MySQL用page页来管理和存储数据文件，这些page页是如何被组织起来的，真实的数据(data,index) 真实是怎么存放在ibd文件和内存中的呢，了解存储格式，将帮助我们更好的理解MySQL是如何工作的，从而更好的理解其他数据库知识点（索引，MVCC,等等），本视频中我将利用Python脚本把这些难以理解的数据页解析出来并图形化展示给大家，望大家知其然而知其所以然
-视频较长，分两段录制，录制时音量较小，注意控制下声音大小。
-  核心问题：MySQL（*innodb)是如何组织，存储表数据的？
-innodb单表最大能到多少，为什么？
-为什么innodb数据文件的大小始终可以被16384整除？
-int 和bigint 差别有多大?
-varchar(10) 和varchar(100) 差别有多大？varchar(1000)呢? TEXT 呢?
-1页(page)=基本单位，存储和读取的核心，每页大小默认：16k
-1区(extend)=64页,64*16k=1M
-1组(space)=256区, 256*1M=256M
-每个page都有个编号，整型最大 2^32 x 16k = 64T （单表大小上限）
-下面是分析.idb文件的脚本，执行结果截图 </description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Innodb on Classic</title>
+		<link>/categories/innodb/</link>
+		<description>Recent content in Innodb on Classic</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 13 Feb 2021 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/categories/innodb/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>MySQL的锁:innodb锁粒度详解</title>
+				<link>/mysql/mysql%E9%94%81_innodb%E9%94%81%E7%B2%92%E5%BA%A6/</link>
+				<pubDate>Sat, 13 Feb 2021 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql%E9%94%81_innodb%E9%94%81%E7%B2%92%E5%BA%A6/</guid>
+				<description>&lt;h2 id=&#34;锁定义&#34;&gt;锁定义&lt;/h2&gt;&#xA;&lt;h3 id=&#34;lock_rec_not_gap锁&#34;&gt;lock_rec_not_gap锁&lt;/h3&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Record Locks&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;A record lock is a lock on an index record. For example, SELECT c1 FROM t WHERE c1 = 10 FOR UPDATE; prevents any other transaction from inserting, updating, or deleting rows where the value of t.c1 is 10.&lt;/li&gt;&#xA;&lt;li&gt;Record locks always lock index records, even if a table is defined with no indexes. For such cases, InnoDB creates a hidden clustered index and uses this index for record locking. See Section 15.6.2.1, “Clustered and Secondary Indexes”.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;中文名：记录锁，行锁&lt;/li&gt;&#xA;&lt;li&gt;又名：record lock&lt;/li&gt;&#xA;&lt;li&gt;锁定范围：锁定记录，但不锁gap。&lt;/li&gt;&#xA;&lt;li&gt;详细说明：仅锁住记录本身，不锁前面的gap&lt;/li&gt;&#xA;&lt;li&gt;常见于：&#xA;&lt;ul&gt;&#xA;&lt;li&gt;RC下的行锁大多数都是这个锁类型&lt;/li&gt;&#xA;&lt;li&gt;RR下的主键、唯一索引等值条件下加锁&lt;/li&gt;&#xA;&lt;li&gt;RR下的非唯一索引加锁时（lock_ordinary），也会同时回溯到主键上加lock_rec_not_gap锁。&lt;/li&gt;&#xA;&lt;li&gt;但唯一性约束检测时，即使是在RC下，总是要先加lock_s或者lock_ordinary锁。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;lock_gap锁&#34;&gt;lock_gap锁&lt;/h3&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Gap Locks&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;A gap lock is a lock on a gap between index records, or a lock on the gap before the first or after the last index record. For example, SELECT c1 FROM t WHERE c1 BETWEEN 10 and 20 FOR UPDATE; prevents other transactions from inserting a value of 15 into column t.c1, whether or not there was already any such value in the column, because the gaps between all existing values in the range are locked.&lt;/li&gt;&#xA;&lt;li&gt;A gap might span a single index value, multiple index values, or even be empty.&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Gap locks are part of the tradeoff between performance and concurrency, and are used in some transaction isolation levels and not others.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;Gap locking is not needed for statements that lock rows using a unique index to search for a unique row. (This does not include the case that the search condition includes only some columns of a multiple-column unique index; in that case, gap locking does occur.) For example, if the id column has a unique index, the following statement uses only an index-record lock for the row having id value 100 and it does not matter whether other sessions insert rows in the preceding gap:&lt;code&gt;SELECT * FROM child WHERE id = 100;&lt;/code&gt;&amp;gt; - If id is not indexed or has a nonunique index, the statement does lock the preceding gap.&lt;/li&gt;&#xA;&lt;li&gt;It is also worth noting here that conflicting locks can be held on a gap by different transactions. For example, transaction A can hold a shared gap lock (gap S-lock) on a gap while transaction B holds an exclusive gap lock (gap X-lock) on the same gap. The reason conflicting gap locks are allowed is that if a record is purged from an index, the gap locks held on the record by different transactions must be merged.&lt;/li&gt;&#xA;&lt;li&gt;Gap locks in InnoDB are “purely inhibitive”, which means that their only purpose is to prevent other transactions from inserting to the gap. Gap locks can co-exist. A gap lock taken by one transaction does not prevent another transaction from taking a gap lock on the same gap. There is no difference between shared and exclusive gap locks. They do not conflict with each other, and they perform the same function.&lt;/li&gt;&#xA;&lt;li&gt;Gap locking can be disabled explicitly. This occurs if you change the transaction isolation level to READ COMMITTED. In this case, gap locking is disabled for searches and index scans and is used only for foreign-key constraint checking and duplicate-key checking.&lt;/li&gt;&#xA;&lt;li&gt;There are also other effects of using the READ COMMITTED isolation level. Record locks for nonmatching rows are released after MySQL has evaluated the WHERE condition. For UPDATE statements, InnoDB does a “semi-consistent” read, such that it returns the latest committed version to MySQL so that MySQL can determine whether the row matches the WHERE condition of the UPDATE.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;</description>
+			</item>
+			<item>
+				<title>MySQL的innodb中Next-Key锁的解析</title>
+				<link>/dba/innodb_lock_2020/</link>
+				<pubDate>Tue, 05 Jan 2021 00:00:00 +0000</pubDate>
+				<guid>/dba/innodb_lock_2020/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;去年的某个时候，一个朋友在微信上问我MySQL间隙锁的案例，当时正在赶一个项目，没来得及看那个CASE，后来找不到了。昨天看到这篇jahfer写的博客:&#xA;&lt;a href=&#34;https://jahfer.com/posts/innodb-locks/&#34;&gt;https://jahfer.com/posts/innodb-locks/&lt;/a&gt;&#xA;觉得在介绍Next-Key锁的这方面很有创意的使用了自制的动画（非常简陋的动画 没啥用，我换成了截图做标记了)，不管是创意还是内容都值得一看&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;作者:jahfer&lt;/li&gt;&#xA;&lt;li&gt;翻译:51ak&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;&amp;ndash;翻译全文如下：&lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;最近，我在调试MySQL高并发问题时有机会深入理解了InnoDB的锁定机制，这篇文章是我学习innodb锁行为的一个总结。&lt;/em&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;0概念介绍&#34;&gt;0.概念介绍&lt;/h2&gt;&#xA;&lt;p&gt;InnoDB只有几个锁定概念,但是它们的使用和行为取决于当前连接正在使用的事务隔离级别&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;…the isolation level is the setting that fine-tunes the balance between performance and reliability, consistency, and reproducibility of results when multiple transactions are making changes and performing queries at the same time. 引自MySQL官方文档  &lt;a href=&#34;https://dev.mysql.com/doc/refman/5.7/en/innodb-transaction-isolation-levels.html&#34;&gt;https://dev.mysql.com/doc/refman/5.7/en/innodb-transaction-isolation-levels.html&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;InnoDB一共有4种隔离级别（按最严格到最宽松的顺序）&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;SERIALIZABLE 序列化&lt;/li&gt;&#xA;&lt;li&gt;REPEATABLE READ (default) 可重复读&lt;/li&gt;&#xA;&lt;li&gt;READ COMMITTED 读已提交&lt;/li&gt;&#xA;&lt;li&gt;READ UNCOMMITTED 读未提交&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;每种隔离级别下的锁行为差异非常大，而我们现在只分析前两种隔离级别（SERIALIZABLE，REPEATABLE READ),首先让我们创建一个&lt;code&gt;book&lt;/code&gt; 表。&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;CREATE TABLE `books` (&#xD;&#xA;  `id` bigint(20) NOT NULL AUTO_INCREMENT,&#xD;&#xA;  `author_id` bigint(20) NOT NULL,&#xD;&#xA;  `title` varchar(255) NOT NULL,&#xD;&#xA;  `borrowed` tinyint(1) DEFAULT &amp;#39;0&amp;#39;,&#xD;&#xA;  PRIMARY KEY (`id`),&#xD;&#xA;  KEY `idx_books_on_author_id` (`author_id`)&#xD;&#xA;);&#xD;&#xA;&#xD;&#xA;INSERT INTO `books` (`author_id`, `title`)&#xD;&#xA;VALUES&#xD;&#xA;  (101, &amp;#34;The Pragmatic Programmer&amp;#34;),&#xD;&#xA;  (102, &amp;#34;Clean Code&amp;#34;),&#xD;&#xA;  (102, &amp;#34;The Clean Coder&amp;#34;),&#xD;&#xA;  (104, &amp;#34;Ruby Under a Microscope&amp;#34;);&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;这张表像这样&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>MySQL的行格式(Compact、Redundant、Dynamic和Compressed)</title>
+				<link>/mysql/mysql%E7%9A%84%E8%A1%8C%E6%A0%BC%E5%BC%8Fcompact_redundant_dynamic_compressed/</link>
+				<pubDate>Thu, 18 Jun 2020 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql%E7%9A%84%E8%A1%8C%E6%A0%BC%E5%BC%8Fcompact_redundant_dynamic_compressed/</guid>
+				<description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;MySQL的默认存储引擎innodb是按16k大小的page来组织存储数据的&lt;/li&gt;&#xA;&lt;li&gt;MySQL的*.ibd 数据文件，大小一定是能被16kB整除的&lt;/li&gt;&#xA;&lt;li&gt;在逻辑上innodb是按btree来组织数据存储的&lt;/li&gt;&#xA;&lt;li&gt;针对每一行具体的数据，共有4种存储方式可供选择：Compact、Redundant、Dynamic和Compressed&lt;/li&gt;&#xA;&lt;li&gt;其中：Redundant 已经被淘汰了，不建议使用&lt;/li&gt;&#xA;&lt;li&gt;Compact/Dynamic/Compressed 用的是同一个原理，只在细节上有点变化，不影响其实现逻辑&lt;/li&gt;&#xA;&lt;li&gt;所以我们说行格式的时候，就可以从compact格式来分析，后两种是compact格式的变种&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;以下原理部分，都只说compact行格式。(?因为compact是基础，后两种都是基于它衍生出来的)&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;行格式在哪里看怎么修改行格式&#34;&gt;行格式在哪里看，怎么修改行格式&lt;/h2&gt;&#xA;&lt;h3 id=&#34;查看&#34;&gt;查看&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;mysql&amp;gt; show table status like &amp;#39;%dbooptest%&amp;#39; \G&#xA;*************************** 1. row ***************************&#xA;           Name: dbooptest&#xA;         Engine: InnoDB&#xA;        Version: 10&#xA;     Row_format: Dynamic&#xA;           Rows: 9&#xA; Avg_row_length: 1820&#xA;    Data_length: 16384&#xA;Max_data_length: 0&#xA;   Index_length: 0&#xA;      Data_free: 0&#xA; Auto_increment: NULL&#xA;    Create_time: 2020-06-10 20:22:49&#xA;    Update_time: 2020-06-10 20:22:49&#xA;     Check_time: NULL&#xA;      Collation: utf8mb4_unicode_ci&#xA;       Checksum: NULL&#xA; Create_options: &#xA;        Comment: 测试&#xA;1 row in set (0.00 sec)&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;修改&#34;&gt;修改&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;CREATE TABLE dbooptest (id int ....) ROW_FORMAT=Compact;&#xA;    &#xA;ALTER TABLE 表名 ROW_FORMAT=Compressed; #注意不要在轻易在线上环境修改行格式,基本上等同于：作死！&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;查看当前默认的row_format&#34;&gt;查看当前默认的row_format&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;mysql&amp;gt; show global variables like &amp;#39;innodb_default_row_format&amp;#39;;&#xA;+---------------------------+---------+&#xA;| Variable_name             | Value   |&#xA;+---------------------------+---------+&#xA;| innodb_default_row_format | dynamic |&#xA;+---------------------------+---------+&#xA;1 row in set (0.00 sec)&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;代入开发者来思考怎么存储一条数据&#34;&gt;代入开发者来思考怎么存储一条数据&lt;/h2&gt;&#xA;&lt;p&gt;理解compact格式的时候，你可以尝试代入Innnodb存储引擎的开发人员，怎么极限压缩存储空间。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>MySQL的事务id:trx_id</title>
+				<link>/mysql/mysql%E7%9A%84%E4%BA%8B%E5%8A%A1id_trx_id/</link>
+				<pubDate>Sat, 02 May 2020 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql%E7%9A%84%E4%BA%8B%E5%8A%A1id_trx_id/</guid>
+				<description>&lt;h2 id=&#34;什么是事务idtrx_id&#34;&gt;什么是事务id(trx_id)&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;可以理解为MySQL官方存储引擎innodb维护的一个全局自增变量:max_trx_id,&lt;/li&gt;&#xA;&lt;li&gt;一个6字节长度的整数。(max_trx_id如果一直增长，理论上也是有溢出的可能性的，超过2的48次方后，会重新从0开始，这时候会破坏事务的顺序规则)&lt;/li&gt;&#xA;&lt;li&gt;每当一个事务开始时，需要申请一个新的trx_id值时，就获取max_trx_id的最新值，然后将max_trx_id值加1。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;事务id的作用&#34;&gt;事务id的作用&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;主要是用来记录事务开始的顺序&lt;/li&gt;&#xA;&lt;li&gt;会用在各种事务冲突和mvcc中&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;如何查看事务id&#34;&gt;如何查看事务id&lt;/h2&gt;&#xA;&lt;h3 id=&#34;查看当前事务的trx_id&#34;&gt;查看当前事务的trx_id&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt; select TRX_ID from INFORMATION_SCHEMA.INNODB_TRX where TRX_MYSQL_THREAD_ID = CONNECTION_ID()&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;查看当前的事务id列表活动&#34;&gt;查看当前的事务id列表（活动)&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt; select TRX_ID from INFORMATION_SCHEMA.INNODB_TRX &#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;查看当前的事务id列表活动非活动&#34;&gt;查看当前的事务id列表（活动+非活动)&lt;/h3&gt;&#xA;&lt;p&gt;看innodb status 的TRANSACTIONS 部分&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;show engine innodb status \G&#xA;# 找到这一部分 TRANSACTIONS 部分&#xA;&#xA;&#xA;TRANSACTIONS&#xA;Trx id counter 2419 -- 当前最大事务 ID&#xA;Purge done for trx&amp;#39;s n:o &amp;lt; 2419 undo n:o &amp;lt; 0 state: running but idle&#xA;History list length 0&#xA;LIST OF TRANSACTIONS FOR EACH SESSION:&#xA;---TRANSACTION 421658589187480, not started&#xA;0 lock struct(s), heap size 1136, 0 row lock(s)&#xA;---TRANSACTION 421658589186624, not started&#xA;0 lock struct(s), heap size 1136, 0 row lock(s)&#xA;---TRANSACTION 421658589185768, not started&#xA;0 lock struct(s), heap size 1136, 0 row lock(s)&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;上面是我搭的测试环境，所以没有活跃事务， 需要注意的是几个事务id都非常大（例：421658589187480） 这个后面会解释说明&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>MySQL原理_innodb存储格式详解(二)</title>
+				<link>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A32/</link>
+				<pubDate>Wed, 11 Mar 2020 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A32/</guid>
+				<description>&lt;p&gt;MySQL用page页来管理和存储数据文件，这些page页是如何被组织起来的，真实的数据(data,index) 真实是怎么存放在ibd文件和内存中的呢，了解存储格式，将帮助我们更好的理解MySQL是如何工作的，从而更好的理解其他数据库知识点（索引，MVCC,等等），本视频中我将利用Python脚本把这些难以理解的数据页解析出来并图形化展示给大家，望大家知其然而知其所以然&lt;/p&gt;&#xA;&lt;p&gt;视频较长，分两段录制，录制时音量较小，注意控制下声音大小。&lt;/p&gt;&#xA;&#xA;&lt;div style=&#34;position:relative; padding-bottom:75%; width:100%; height:0&#34;&gt;&#xA;    &lt;iframe src=&#34;//player.bilibili.com/player.html?bvid=BV14B4y18763&amp;amp;page=&#34; scrolling=&#34;no&#34; border=&#34;0&#34; frameborder=&#34;no&#34; framespacing=&#34;0&#34; allowfullscreen=&#34;true&#34; style=&#34;position:absolute; height: 100%; width: 100%;&#34;&gt;&lt;/iframe&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;p&gt;下面是分析.idb文件的脚本，执行结果的明细部分&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2020/mysqlinnopage02.jpeg&#34; alt=&#34;mysqlinnopage02&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2020/mysqlinnopage03.jpeg&#34; alt=&#34;mysqlinnopage03&#34;&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>MySQL原理_innodb存储格式详解(一)</title>
+				<link>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3/</link>
+				<pubDate>Tue, 10 Mar 2020 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3/</guid>
+				<description>&lt;p&gt;MySQL用page页来管理和存储数据文件，这些page页是如何被组织起来的，真实的数据(data,index) 真实是怎么存放在ibd文件和内存中的呢，了解存储格式，将帮助我们更好的理解MySQL是如何工作的，从而更好的理解其他数据库知识点（索引，MVCC,等等），本视频中我将利用Python脚本把这些难以理解的数据页解析出来并图形化展示给大家，望大家知其然而知其所以然&lt;/p&gt;&#xA;&lt;p&gt;视频较长，分两段录制，录制时音量较小，注意控制下声音大小。&lt;/p&gt;&#xA;&#xA;&lt;div style=&#34;position:relative; padding-bottom:75%; width:100%; height:0&#34;&gt;&#xA;    &lt;iframe src=&#34;//player.bilibili.com/player.html?bvid=BV1dB4y187Tw&amp;amp;page=&#34; scrolling=&#34;no&#34; border=&#34;0&#34; frameborder=&#34;no&#34; framespacing=&#34;0&#34; allowfullscreen=&#34;true&#34; style=&#34;position:absolute; height: 100%; width: 100%;&#34;&gt;&lt;/iframe&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;p&gt;核心问题：MySQL（*innodb)是如何组织，存储表数据的？&lt;/p&gt;&#xA;&lt;p&gt;innodb单表最大能到多少，为什么？&lt;/p&gt;&#xA;&lt;p&gt;为什么innodb数据文件的大小始终可以被16384整除？&lt;/p&gt;&#xA;&lt;p&gt;int 和bigint 差别有多大?&lt;/p&gt;&#xA;&lt;p&gt;varchar(10) 和varchar(100) 差别有多大？varchar(1000)呢? TEXT 呢?&lt;/p&gt;&#xA;&lt;p&gt;1页(page)=基本单位，存储和读取的核心，每页大小默认：16k&lt;/p&gt;&#xA;&lt;p&gt;1区(extend)=64页,64*16k=1M&lt;/p&gt;&#xA;&lt;p&gt;1组(space)=256区, 256*1M=256M&lt;/p&gt;&#xA;&lt;p&gt;每个page都有个编号，整型最大 2^32 x 16k = 64T （单表大小上限）&lt;/p&gt;&#xA;&lt;p&gt;下面是分析.idb文件的脚本，执行结果截图&#xA;&lt;img src=&#34;/img/2020/mysqlinnopage01.jpeg&#34; alt=&#34;mysqlinnopage01&#34;&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

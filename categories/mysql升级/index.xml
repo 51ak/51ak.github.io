@@ -1,39 +1,31 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>mysql升级 on Classic</title>
-    <link>/categories/mysql%E5%8D%87%E7%BA%A7/</link>
-    <description>Recent content in mysql升级 on Classic</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-cn</language>
-    <lastBuildDate>Thu, 20 Apr 2023 00:00:00 +0000</lastBuildDate><atom:link href="/categories/mysql%E5%8D%87%E7%BA%A7/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>MySQL5.7升级到8.0(二):配置和参数</title>
-      <link>/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B42%E9%85%8D%E7%BD%AE%E5%92%8C%E5%8F%98%E5%8C%96/</link>
-      <pubDate>Thu, 20 Apr 2023 00:00:00 +0000</pubDate>
-      
-      <guid>/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B42%E9%85%8D%E7%BD%AE%E5%92%8C%E5%8F%98%E5%8C%96/</guid>
-      <description>研发：MySQL5.7升级到8.0(一):SQL语法变化
-  DBA：MySQL5.7升级到8.0(二):配置和参数
-   Note：这里面是升级到8.0,需要DBA参与修改部分或注意部分
- 1.配置文件.cnf变化 以下参数变化 expire-logs-days =&amp;gt; binlog_expire_logs_seconds # 替换 expire-logs-days tx_isolation =&amp;gt; transaction_isolation tx_read_only =&amp;gt; transaction_read_only innodb_undo_logs =&amp;gt; innodb_rollback_segments have_query_cache = no # 永远为 NO expire-logs-days 后续可能废弃, 使用 binlog_expire_logs_seconds (目前还支持) 以下参数不再支持 innodb_stats_sample_pages innodb_locks_unsafe_for_binlog innodb_file_format innodb_file_format_check innodb_file_format_max innodb_large_prefix ignore_builtin_innodb skip-symbolic-links # 默认即 skip-symbolic-links. sync_frm # 8.0 版本去掉了 .frm 文件, 内置在 ibd 文件中 sql_log_bin # 仅支持会话级别设置 query_cache_xxx # 缓存相关的系统变量 metadata_locks_cache_size metadata_locks_hash_instances date_format datetime_format time_format max_tmp_tables 2.</description>
-    </item>
-    
-    <item>
-      <title>MySQL5.7升级到8.0(一):SQL语法变化</title>
-      <link>/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B41sql%E8%AF%AD%E6%B3%95/</link>
-      <pubDate>Mon, 14 Feb 2022 00:00:00 +0000</pubDate>
-      
-      <guid>/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B41sql%E8%AF%AD%E6%B3%95/</guid>
-      <description>研发：MySQL5.7升级到8.0(一):SQL语法变化
-  DBA：MySQL5.7升级到8.0(二):配置和参数
-   Note：这里面是升级到8.0,需要开发人员参与修改部分或注意部分
-   不常用 废弃了 GROUP BY 分组的排序 ASC 和 DESC, 存储过程中包含此语法的无法正常执行;
-  不常用 最新版可能不支持 &amp;amp;&amp;amp;, ||, ! 的语法, 需要使用标准 SQL 的 AND, OR, NOT 进行替换;
-  不常用 外键的名字在整个 schema 中必须唯一;
-  常用 支持公共表表达式cte, 窗口函数 不再支持5.6，5.7 的土方法实现递规这种写法废了！不能再用了
- SELECT * FROM(SELECT @rn:= CASE WHEN @id = id THEN @rn + 1 ELSE 1 END AS rownum,@id:= id as id, volume, dateFROM(SELECT * from table_001 WHERE fdate &amp;lt;= &#39;2022-02-16&#39; ORDER BY id, date DESC) a ,(SELECT @rn=0, @id=0) b )aWHERE rownum &amp;lt;= 5   不常用 支持备份锁(backup lock)</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Mysql升级 on Classic</title>
+		<link>/categories/mysql%E5%8D%87%E7%BA%A7/</link>
+		<description>Recent content in Mysql升级 on Classic</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 20 Apr 2023 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/categories/mysql%E5%8D%87%E7%BA%A7/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>MySQL5.7升级到8.0(二):配置和参数</title>
+				<link>/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B42%E9%85%8D%E7%BD%AE%E5%92%8C%E5%8F%98%E5%8C%96/</link>
+				<pubDate>Thu, 20 Apr 2023 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B42%E9%85%8D%E7%BD%AE%E5%92%8C%E5%8F%98%E5%8C%96/</guid>
+				<description>&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;研发：&lt;a href=&#34;https://www.dboop.com/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B41sql%E8%AF%AD%E6%B3%95/&#34;&gt;MySQL5.7升级到8.0(一):SQL语法变化&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;DBA：&lt;a href=&#34;https://www.dboop.com/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B42%E9%85%8D%E7%BD%AE%E5%92%8C%E5%8F%98%E5%8C%96/&#34;&gt;MySQL5.7升级到8.0(二):配置和参数&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Note：这里面是升级到8.0,需要&lt;code&gt;DBA&lt;/code&gt;参与修改部分或注意部分&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;1配置文件cnf变化&#34;&gt;1.配置文件.cnf变化&lt;/h2&gt;&#xA;&lt;h3 id=&#34;以下参数变化&#34;&gt;以下参数变化&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;expire-logs-days  =&amp;gt;  binlog_expire_logs_seconds # 替换 expire-logs-days&#xA;tx_isolation      =&amp;gt;  transaction_isolation&#xA;tx_read_only      =&amp;gt;  transaction_read_only&#xA;innodb_undo_logs  =&amp;gt;  innodb_rollback_segments&#xA;have_query_cache  = no      # 永远为 NO&#xA;expire-logs-days 后续可能废弃, 使用 binlog_expire_logs_seconds  (目前还支持)&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;以下参数不再支持&#34;&gt;以下参数不再支持&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;innodb_stats_sample_pages&#xA;innodb_locks_unsafe_for_binlog&#xA;innodb_file_format   &#xA;innodb_file_format_check&#xA;innodb_file_format_max&#xA;innodb_large_prefix&#xA;ignore_builtin_innodb&#xA;skip-symbolic-links  # 默认即 skip-symbolic-links.&#xA;sync_frm             # 8.0 版本去掉了 .frm 文件, 内置在 ibd 文件中&#xA;sql_log_bin          # 仅支持会话级别设置&#xA;query_cache_xxx      # 缓存相关的系统变量&#xA;metadata_locks_cache_size&#xA;metadata_locks_hash_instances&#xA;date_format&#xA;datetime_format&#xA;time_format&#xA;max_tmp_tables&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;2系统表变化&#34;&gt;2.系统表变化&lt;/h2&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;INNODB_LOCKS      =&amp;gt; data_locks&#xA;INNODB_LOCK_WAITS =&amp;gt; data_lock_waits&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;3binlog变化&#34;&gt;3.binlog变化&lt;/h2&gt;&#xA;&lt;h4 id=&#34;binlog命令&#34;&gt;binlog命令&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;通过 mysqlbinlog 工具查看, 额外指定 &lt;code&gt;--base64-output&lt;/code&gt; 参数避免解析乱码:&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;mysqlbinlog --verbose --base64-output=decode-rows mysql-bin.0000xx&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h4 id=&#34;binlog格式&#34;&gt;binlog格式&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;binlog 头信息中增加了一些时间及版本信息:&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;# original_commit_timestamp=1587435300248124 (2020-04-21 10:15:00.248124 CST)&#xA;# immediate_commit_timestamp=1587435300248124 (2020-04-21 10:15:00.248124 CST)&#xA;/*!80001 SET @@session.original_commit_timestamp=1587435300248124*//*!*/;&#xA;/*!80014 SET @@session.original_server_version=80019*//*!*/;&#xA;/*!80014 SET @@session.immediate_server_version=80019*//*!*/;&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;4权限与密码&#34;&gt;4.权限与密码&lt;/h2&gt;&#xA;&lt;h4 id=&#34;权限&#34;&gt;权限&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;新版可能会废弃 SUPER 权限, 更多见 &lt;a href=&#34;https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/privileges-provided.html#dynamic-privileges-migration-from-super&#34;&gt;dynamic-privileges-migration-from-super&lt;/a&gt;, 如果需要管理 slave, 可以赋予  REPLICATION_SLAVE_ADMIN 权限;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;增加角色设置, 不同用户可以分配不同的角色连接数据库, 更多见 &lt;a href=&#34;https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/create-role.html&#34;&gt;create-role&lt;/a&gt;;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;默认加密插件变更为 caching_sha2_password;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;更多权限见 &lt;a href=&#34;https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/privileges-provided.html&#34;&gt;8.0-privileges-provided&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+			<item>
+				<title>MySQL5.7升级到8.0(一):SQL语法变化</title>
+				<link>/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B41sql%E8%AF%AD%E6%B3%95/</link>
+				<pubDate>Mon, 14 Feb 2022 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B41sql%E8%AF%AD%E6%B3%95/</guid>
+				<description>&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;研发：&lt;a href=&#34;https://www.dboop.com/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B41sql%E8%AF%AD%E6%B3%95/&#34;&gt;MySQL5.7升级到8.0(一):SQL语法变化&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;DBA：&lt;a href=&#34;https://www.dboop.com/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B42%E9%85%8D%E7%BD%AE%E5%92%8C%E5%8F%98%E5%8C%96/&#34;&gt;MySQL5.7升级到8.0(二):配置和参数&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Note：这里面是升级到8.0,需要开发人员参与修改部分或注意部分&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;不常用 废弃了 GROUP BY 分组的排序 ASC 和 DESC, 存储过程中包含此语法的无法正常执行;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;不常用 最新版可能不支持 &amp;amp;&amp;amp;, ||, ! 的语法, 需要使用标准 SQL 的 AND, OR, NOT 进行替换;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;不常用 外键的名字在整个 schema 中必须唯一;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;常用 &lt;!-- raw HTML omitted --&gt; 支持公共表表达式cte, 窗口函数&lt;!-- raw HTML omitted --&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;不再支持5.6，5.7 的土方法实现递规这种写法废了！不能再用了&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;SELECT * FROM(SELECT&#xA;@rn:= CASE WHEN @id = id THEN @rn + 1 ELSE 1 END AS rownum,@id:= id as id,&#xA;volume, dateFROM(SELECT * from table_001 WHERE fdate &amp;lt;= &amp;#39;2022-02-16&amp;#39; ORDER BY id, date DESC) a&#xA;,(SELECT @rn=0, @id=0) b&#xA;)aWHERE rownum &amp;lt;= 5&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;不常用 支持备份锁(backup lock)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;常用 &lt;!-- raw HTML omitted --&gt; 使用 select xxx into outfile xx from xxx 语法导出数据, select xx from xxx into outfile .. 语法可能废弃;&lt;!-- raw HTML omitted --&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;DBA常用 使用 set password for &amp;hellip; = &amp;rsquo;&amp;rsquo; 修改用户密码, password(..) 语法已经废弃;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;不常用 不支持 SELECT SQL_NO_CACHE &amp;hellip; 语法;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;DBA常用 sqllogbin 仅支持会话级别的设置;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;常用 使用 EXPLAIN 时, 不支持于 EXTENDED 和 PARTITIONS 关键字一起使用;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;DBA索引调优常用 索引增加 invisible index(隐藏索引), 一个索引被设置为 invisible 后, 优化器会忽略该索引. 适合性能调试;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;索引常用 索引支持 descending index(降序索引);&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;索引常用索引支持 functional index(函数索引)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;索引常用索引索引命中优化, 更多见 optimizer hints;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;建表语句没有整形宽度&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;code&gt;id int(11) NOT NULL&lt;/code&gt;&#xA;变成&#xA;&lt;code&gt;id int NOT NULL&lt;/code&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;8.0新增131个关键字 &lt;code&gt;ACTIVE,ADMIN,ARRAY,ATTRIBUTE,AUTHENTICATION,BUCKETS,CHALLENGE_RESPONSE,CLONE,COMPONENT,CUME_DIST,DEFINITION,DENSE_RANK,DESCRIPTION,EMPTY,ENFORCED,ENGINE_ATTRIBUTE,EXCEPT,EXCLUDE,FACTOR,FAILED_LOGIN_ATTEMPTS,FINISH,FIRST_VALUE,FOLLOWING,GEOMCOLLECTION,GET_MASTER_PUBLIC_KEY,GET_SOURCE_PUBLIC_KEY,GROUPING,GROUPS,GTID_ONLY,HISTOGRAM,HISTORY,INACTIVE,INITIAL,INITIATE,INVISIBLE,JSON_TABLE,JSON_VALUE,KEYRING,LAG,LAST_VALUE,LATERAL,LEAD,LOCKED,MASTER_COMPRESSION_ALGORITHMS,MASTER_PUBLIC_KEY_PATH,MASTER_TLS_CIPHERSUITES,MASTER_ZSTD_COMPRESSION_LEVEL,MEMBER,NESTED,NETWORK_NAMESPACE,NOWAIT,NTH_VALUE,NTILE,NULLS,OF,OFF,OJ,OLD,OPTIONAL,ORDINALITY,ORGANIZATION,OTHERS,OVER,PASSWORD_LOCK_TIME,PATH,PERCENT_RANK,PERSIST,PERSIST_ONLY,PRECEDING,PRIVILEGE_CHECKS_USER,PROCESS,RANDOM,RANK,RECURSIVE,REFERENCE,REGISTRATION,REPLICA,REPLICAS,REQUIRE_ROW_FORMAT,RESOURCE,RESPECT,RESTART,RETAIN,RETURNING,REUSE,ROLE,ROW_NUMBER,SECONDARY,SECONDARY_ENGINE,SECONDARY_ENGINE_ATTRIBUTE,SECONDARY_LOAD,SECONDARY_UNLOAD,SKIP,SOURCE_AUTO_POSITION,SOURCE_BIND,SOURCE_COMPRESSION_ALGORITHMS,SOURCE_CONNECT_RETRY,SOURCE_DELAY,SOURCE_HEARTBEAT_PERIOD,SOURCE_HOST,SOURCE_LOG_FILE,SOURCE_LOG_POS,SOURCE_PASSWORD,SOURCE_PORT,SOURCE_PUBLIC_KEY_PATH,SOURCE_RETRY_COUNT,SOURCE_SSL,SOURCE_SSL_CA,SOURCE_SSL_CAPATH,SOURCE_SSL_CERT,SOURCE_SSL_CIPHER,SOURCE_SSL_CRL,SOURCE_SSL_CRLPATH,SOURCE_SSL_KEY,SOURCE_SSL_VERIFY_SERVER_CERT,SOURCE_TLS_CIPHERSUITES,SOURCE_TLS_VERSION,SOURCE_USER,SOURCE_ZSTD_COMPRESSION_LEVEL,SRID,STREAM,SYSTEM,THREAD_PRIORITY,TIES,TLS,UNBOUNDED,UNREGISTER,VCPU,VISIBLE,WINDOW,ZONE &lt;/code&gt;&#xA;减少 6个关键字 &lt;code&gt;ANALYSE,DES_KEY_FILE,MASTER_SERVER_ID,PARSE_GCOL_EXPR,REDOFILE,SQL_CACHE&lt;/code&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+	</channel>
 </rss>

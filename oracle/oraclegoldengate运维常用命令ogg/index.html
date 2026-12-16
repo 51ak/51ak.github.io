@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">OracleGoldenGate运维常用命令</span></h1>
@@ -73,12 +58,12 @@
   <main>
     <h2 id="常用命令">常用命令</h2>
 <h3 id="1-管理mgr进程命令">1. 管理(MGR)进程命令</h3>
-<pre><code>INFO MANAGER         返回有关管理器端口和进程id的信息。
+<pre tabindex="0"><code>INFO MANAGER         返回有关管理器端口和进程id的信息。
 START MANAGER       开启管理进程
 STATUS MANAGER     返回管理进程状态
 STOP MANAGER         停止管理进程
 </code></pre><h3 id="2-采集extract进程命令">2. 采集(EXTRACT)进程命令</h3>
-<pre><code>ADD EXTRACT          添加一个采集组
+<pre tabindex="0"><code>ADD EXTRACT          添加一个采集组
 ALTER EXTRACT        更改采集组的属性
 CLEANUP EXTRACT    删除采集组的运行历史记录
 DELETE EXTRACT      删除采集组。
@@ -92,7 +77,7 @@ STOP EXTRACT           停止采集组。
 FORCEAPPEND           允许data pump在现有的初始加载文件上添加新的跟踪文件
 UNREGISTER EXTRACT       从Oracle数据库注销采集组。
 </code></pre><h3 id="3-回放replicat进程命令">3. 回放(Replicat)进程命令</h3>
-<pre><code>ADD REPLICAT          添加一个复制组
+<pre tabindex="0"><code>ADD REPLICAT          添加一个复制组
 ALTER REPLICAT       更改复制组的属性。
 CLEANUP REPLICAT     删除复制组的运行历史。
 DELETE REPLICAT    删除一个复制组。
@@ -105,7 +90,7 @@ STATS REPLICAT        返回处理一个复制组的统计信息。
 STATUS REPLICAT     返回一个复制组的状态。
 STOP REPLICAT        停止复制组。
 </code></pre><h3 id="4-er-命令">4. ER 命令</h3>
-<pre><code>INFO ER *        返回有关指定的通配符组的信息。
+<pre tabindex="0"><code>INFO ER *        返回有关指定的通配符组的信息。
 KILL ER *          强制终止指定的通配符组。
 LAG ER *          返回有关指定通配符组的滞后信息
 START ER *      启动指定的通配符组。
@@ -113,7 +98,7 @@ STATS ER *       返回处理指定通配符的统计信息组。
 STATUS ER *    返回指定的通配符组的状态。
 STOP ER *        停止指定的通配符组。
 </code></pre><h3 id="5-trail-文件相关命令">5. trail 文件相关命令</h3>
-<pre><code>ADD EXTTRAIL         添加到Oracle GoldenGate配置的本地跟踪。
+<pre tabindex="0"><code>ADD EXTTRAIL         添加到Oracle GoldenGate配置的本地跟踪。
 ADD RMTTRAIL       添加到Oracle GoldenGate配置的远程跟踪。
 ALTER EXTTRAIL     更改本地路径的属性。
 ALTER RMTTRAIL    更改远程跟踪的属性
@@ -122,17 +107,17 @@ DELETE RMTTRAIL    从Oracle GoldenGate配置中删除远程跟踪。
 INFO EXTTRAIL     返回关于本地路径的信息。
 INFO RMTTRAIL   返回关于远程跟踪的信息。
 </code></pre><h3 id="6-编辑配置相关">6. 编辑配置相关</h3>
-<pre><code>EDIT PARAMS    在默认文本编辑器中打开参数文件
+<pre tabindex="0"><code>EDIT PARAMS    在默认文本编辑器中打开参数文件
 SET EDITOR       设置用于编辑参数文件的默认文本编辑器程序。
 VIEW PARAMS   在屏幕上以只读模式显示参数文件的内容。
 INFO PARAM      返回参数定义信息。
 </code></pre><h3 id="7-检查点相关命令">7. 检查点相关命令</h3>
-<pre><code>ADD CHECKPOINTTABLE    创建一个检查点
+<pre tabindex="0"><code>ADD CHECKPOINTTABLE    创建一个检查点
 CLEANUP CHECKPOINTTABLE   删除不再需要的检查点记录。
 DELETE CHECKPOINTTABLE   删除检查点
 INFO CHECKPOINTTABLE     返回关于检查点的信息。
 </code></pre><h3 id="8-系统命令">8. 系统命令</h3>
-<pre><code>INFO ALL    显示系统上所有Oracle GoldenGate进程的状态和延迟。
+<pre tabindex="0"><code>INFO ALL    显示系统上所有Oracle GoldenGate进程的状态和延迟。
 OBEY     处理包含Oracle GoldenGate命令列表的文件。
 SHELL    在GGSCI接口中执行shell命令。
 SHOW   显示Oracle GoldenGate环境的属性。
@@ -159,9 +144,8 @@ VIEW REPORT  显示由Extract或Replicat生成的进程报告或丢弃文件。
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

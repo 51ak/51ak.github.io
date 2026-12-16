@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL复制参数_slave_rows_search_algorithms及无主键表的处理</span></h1>
@@ -86,7 +71,7 @@
 <p>线上MySQL实例，今天报大量延时，且卡住不动。（表现为seconds_behind_master不断上涨，从库gtid不动）</p>
 <p><img src="/img/2022/seconds_behind_master.png" alt="seconds_behind_master不断上涨"></p>
 <p>同时二级从库有复制SQL进程报错</p>
-<pre><code>[ERROR] [MY-010584] [Repl] Slave SQL for channel '': Could not execute Update_rows event on table 「表名」; Can't find record in '「表名」', Error_code: 1032; handler error HA_ERR_END_OF_FILE; the event's master log mysql-bin.000****, end_log_pos *******, Error_code: MY-001032
+<pre tabindex="0"><code>[ERROR] [MY-010584] [Repl] Slave SQL for channel &#39;&#39;: Could not execute Update_rows event on table 「表名」; Can&#39;t find record in &#39;「表名」&#39;, Error_code: 1032; handler error HA_ERR_END_OF_FILE; the event&#39;s master log mysql-bin.000****, end_log_pos *******, Error_code: MY-001032
 </code></pre><h2 id="1排查问题">1.排查问题</h2>
 <p>排查问题时</p>
 <ul>
@@ -94,7 +79,7 @@
 <li>先是看了一下从库的多线程复制是database级的，开启多线程复制到logical_clock ,问题并没有恢复
 <ul>
 <li>
-<pre><code class="language-stop" data-lang="stop"></code></pre></li>
+<pre tabindex="0"><code class="language-stop" data-lang="stop"></code></pre></li>
 </ul>
 </li>
 </ul>
@@ -146,7 +131,7 @@ start slave sql_thread;```</p>
 <li>这里不需要关注业务是否需要，单纯只是为了加快复制速度，所以加的索引未来可能会删掉</li>
 <li>加索引的步骤是从库和主库分别执行</li>
 <li>
-<pre><code class="language-set" data-lang="set"></code></pre></li>
+<pre tabindex="0"><code class="language-set" data-lang="set"></code></pre></li>
 </ul>
 </li>
 </ul>
@@ -191,9 +176,8 @@ set sql_log_bin=1;```</p>
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

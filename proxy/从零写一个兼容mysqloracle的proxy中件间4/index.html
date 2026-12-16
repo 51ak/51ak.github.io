@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">从零写一个兼容MySQL/Oracle的Proxy中件间（四）:性能测试和改进</span></h1>
@@ -103,7 +88,7 @@
 <p>分析性能下降的原因：</p>
 <p>因为在proxy存把经过的网络包都拆开来分析其中的内容，且把SQL语句存在日志里，这些步骤是比较费资源和时间的。</p>
 <p>为了提升Proxy性能，降低中间层的性能影响，我们加了个配置参数</p>
-<pre><code>cat /data/proxy/conf/proxy3308.cnf
+<pre tabindex="0"><code>cat /data/proxy/conf/proxy3308.cnf
 [basic]
 logfile = /data/proxy/log/3308.log
 daemon = true
@@ -117,14 +102,14 @@ iscatchquery = false  #增加是否“拆包” false时，Proxy进入高性能�
 iscatchlogin = false
 maxsquerylsize = 16384
 </code></pre><p>当 <code>iscatchquery</code>=false时，Proxy进入高性能模式</p>
-<pre><code>if Iscatchquery {
+<pre tabindex="0"><code>if Iscatchquery {
     #只有iscatchquery为true时才解析包。
     switch ProxyType {
-    case &quot;mysql&quot;:
-      log.Printf(&quot;mysql:sqlPipeMySQL\n&quot;)
+    case &#34;mysql&#34;:
+      log.Printf(&#34;mysql:sqlPipeMySQL\n&#34;)
       sqlPipeMySQL(srcCon, dstCon)
-    case &quot;oracle&quot;:
-      log.Printf(&quot;oracle:sqlPipeOracle\n&quot;)
+    case &#34;oracle&#34;:
+      log.Printf(&#34;oracle:sqlPipeOracle\n&#34;)
       sqlPipeOracle(srcCon, dstCon)
     }
   } else {
@@ -155,9 +140,8 @@ maxsquerylsize = 16384
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

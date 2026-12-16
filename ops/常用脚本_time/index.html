@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">常用脚本_date和time</span></h1>
@@ -80,21 +65,21 @@
 
   <main>
     <h2 id="日期加减">日期加减</h2>
-<pre><code>
+<pre tabindex="0"><code>
 ####昨天日期（1天以前）
 date -d last-day +%Y-%m-%d 
-date -d &quot;1 days ago&quot; +%Y-%m-%d
-date -d '-1 days' +%Y-%m-%d
+date -d &#34;1 days ago&#34; +%Y-%m-%d
+date -d &#39;-1 days&#39; +%Y-%m-%d
 
 ####下周一日期
-date -d 'next monday' +%Y-%m-%d 
+date -d &#39;next monday&#39; +%Y-%m-%d 
 
 ####明天日期
 date -d next-day +%Y-%m-%d
-date -d '1 days' +%Y-%m-%d
+date -d &#39;1 days&#39; +%Y-%m-%d
 
-####前天 （2天以前） ‘n days ago'  表示n天前的那一天
-date -d &quot;2 days ago&quot; +%Y-%m-%d
+####前天 （2天以前） ‘n days ago&#39;  表示n天前的那一天
+date -d &#34;2 days ago&#34; +%Y-%m-%d
 
 ####上个月的今天
 date -d last-month +%Y-%m-%d
@@ -110,7 +95,7 @@ date +%Y-%m-%d_%H_%M_%S
 date +%Y%-m%-d
 ##201766
 </code></pre><h2 id="日期方面-">日期方面 :</h2>
-<pre><code>%a : 星期几 (Sun..Sat)  
+<pre tabindex="0"><code>%a : 星期几 (Sun..Sat)  
 %A : 星期几 (Sunday..Saturday)  
 %b : 月份 (Jan..Dec)  
 %B : 月份 (January..December)  
@@ -127,7 +112,7 @@ date +%Y%-m%-d
 %y : 年份的最后两位数字 (00.99)  
 %Y : 完整年份 (0000..9999)
 </code></pre><h2 id="时间方面-">时间方面 :</h2>
-<pre><code>% : 印出  
+<pre tabindex="0"><code>% : 印出  
 % %n : 下一行  
 %t : 跳格  
 %H : 小时(00..23)  
@@ -141,7 +126,6 @@ date +%Y%-m%-d
 %T : 直接显示时间 (24 小时制)  
 %X : 相当于 %H:%M:%S  
 %Z : 显示时区  
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -162,9 +146,8 @@ date +%Y%-m%-d
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

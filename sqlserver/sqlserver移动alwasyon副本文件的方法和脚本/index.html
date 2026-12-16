@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">SQLServer移动ALWASYON副本文件的方法和脚本</span></h1>
@@ -87,14 +72,13 @@
 
   <main>
     <h2 id="1暂停alwayson数据传送">1.暂停ALWAYSON数据传送</h2>
-<pre><code>ALTER DATABASE [db1] SET HADR SUSPEND;
+<pre tabindex="0"><code>ALTER DATABASE [db1] SET HADR SUSPEND;
 
 ALTER DATABASE [db2] SET HADR SUSPEND;
 
 ALTER DATABASE [db3] SET HADR SUSPEND;
-
 </code></pre><h2 id="2生成脚本">2.生成脚本：</h2>
-<pre><code>
+<pre tabindex="0"><code>
 
 SELECT  database_id,
 
@@ -108,35 +92,32 @@ select database_id from sys.databases
 
 where
 
- NAME NOT IN ('....')
+ NAME NOT IN (&#39;....&#39;)
 
 )  
 
-AND physical_name LIKE 'E:\%' group  by database_id
+AND physical_name LIKE &#39;E:\%&#39; group  by database_id
 
 order by  2 desc
-
 </code></pre><h3 id="3生成脚本2">3.生成脚本2</h3>
-<pre><code>SELECT  name , 
+<pre tabindex="0"><code>SELECT  name , 
 
         physical_name AS CurrentLocation ,
 
         state_desc,(size*8/1024/1024) as usedGb
 
-,'ALTER DATABASE ['+DB_NAME(database_id)+'] MODIFY FILE ( NAME = '+name+' , FILENAME = '''+REPLACE(physical_name,'D:\','F:\')+''' )' 
+,&#39;ALTER DATABASE [&#39;+DB_NAME(database_id)+&#39;] MODIFY FILE ( NAME = &#39;+name+&#39; , FILENAME = &#39;&#39;&#39;+REPLACE(physical_name,&#39;D:\&#39;,&#39;F:\&#39;)+&#39;&#39;&#39; )&#39; 
 
 FROM    sys.master_files 
 
 WHERE   database_id in (17)  
 
-AND  SIZE&gt;1024*1024  AND physical_name LIKE 'E:\%' order by database_id
-
+AND  SIZE&gt;1024*1024  AND physical_name LIKE &#39;E:\%&#39; order by database_id
 </code></pre><h3 id="4停sqlserver服务">4.停SQLSERVER服务</h3>
 <h3 id="41剪切文件到新位置">4.1.剪切文件到新位置</h3>
 <h3 id="42启动sqlserver服务">4.2.启动SQLSERVER服务</h3>
 <h3 id="5恢复alwayson数据传送">5.恢复ALWAYSON数据传送</h3>
-<pre><code>ALTER DATABASE [bdg_sub2] SET HADR RESUME;
-
+<pre tabindex="0"><code>ALTER DATABASE [bdg_sub2] SET HADR RESUME;
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -157,9 +138,8 @@ AND  SIZE&gt;1024*1024  AND physical_name LIKE 'E:\%' order by database_id
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

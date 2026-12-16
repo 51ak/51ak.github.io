@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">git常用命令整理</span></h1>
@@ -81,7 +66,7 @@
 
   <main>
     <h2 id="重新初始化删掉历史版本记录">重新初始化，删掉历史版本记录</h2>
-<pre><code>  1、创建并切换到lastest_branch分支
+<pre tabindex="0"><code>  1、创建并切换到lastest_branch分支
 
   git checkout --orphan latest_branch
   2、添加所有文件
@@ -89,7 +74,7 @@
   git add -A
   3、提交更改
 
-  git commit -am &quot;删除历史版本记录，初始化仓库&quot;
+  git commit -am &#34;删除历史版本记录，初始化仓库&#34;
   4、删除分支
 
   git branch -D master
@@ -99,9 +84,8 @@
   6、强制更新存储库
 
   git push -f origin master
-
 </code></pre><h2 id="新建-git-仓库">新建 Git 仓库</h2>
-<pre><code># 把当前目录变更成一个 Git 仓库
+<pre tabindex="0"><code># 把当前目录变更成一个 Git 仓库
 $ git init
 
 # 新建一个目录，将其初始化为 Git 仓库
@@ -109,19 +93,18 @@ $ git init [project-name]
 
 # 克隆远程仓库
 $ git clone [url]
-
 </code></pre><h2 id="git-配置信息">Git 配置信息</h2>
-<pre><code># 显示当前的 Git 配置
+<pre tabindex="0"><code># 显示当前的 Git 配置
 $ git config --list
 
 # 编辑 Git 配置文件
 $ git config -e [--global]
 
 # 设置提交代码时的用户信息
-$ git config [--global] user.name &quot;[name]&quot;
-$ git config [--global] user.email &quot;[email address]&quot;
+$ git config [--global] user.name &#34;[name]&#34;
+$ git config [--global] user.email &#34;[email address]&#34;
 </code></pre><h2 id="git-分支管理">Git 分支管理</h2>
-<pre><code># 列出所有本地分支
+<pre tabindex="0"><code># 列出所有本地分支
 $ git branch
 
 # 列出所有远程分支
@@ -166,7 +149,6 @@ $ git branch -d [branch-name]
 # 删除远程分支
 $ git push origin --delete [branch-name]
 $ git branch -dr [remote/branch]
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -187,9 +169,8 @@ $ git branch -dr [remote/branch]
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

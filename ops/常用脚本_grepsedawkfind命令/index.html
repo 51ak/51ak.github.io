@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">常用脚本_grep,sed,awk,find命令</span></h1>
@@ -81,43 +66,43 @@
 
   <main>
     <h2 id="grep">grep</h2>
-<pre><code>##zcat 是用于查看压缩的文件 
+<pre tabindex="0"><code>##zcat 是用于查看压缩的文件 
 ##gzip 套件包含许多可以 “在原地” 处理压缩文件的实用程序。zcat、zgrep、zless、zdiff 等实用程序的作用分别与 cat、grep、less 和 diff 相同，但是它们操作压缩的文件。
 zcat web.log.gz | grep aqzt.com | head
  
-###Grep 'OR' 或操作
-grep &quot;pattern1\|pattern2&quot; file.txt
-grep -E &quot;pattern1|pattern2&quot; file.txt
+###Grep &#39;OR&#39; 或操作
+grep &#34;pattern1\|pattern2&#34; file.txt
+grep -E &#34;pattern1|pattern2&#34; file.txt
 grep -e pattern1 -e pattern2 file.txt
-egrep &quot;pattern1|pattern2&quot; file.txt
+egrep &#34;pattern1|pattern2&#34; file.txt
 
-awk '/pattern1|pattern2/' file.txt
-sed -e '/pattern1/b' -e '/pattern2/b' -e d file.txt
+awk &#39;/pattern1|pattern2/&#39; file.txt
+sed -e &#39;/pattern1/b&#39; -e &#39;/pattern2/b&#39; -e d file.txt
 
 #找出文件（filename）中包含123或者包含abc的行
-grep -E '123|abc' filename 
+grep -E &#39;123|abc&#39; filename 
 #用egrep同样可以实现
-egrep '123|abc' filename 
+egrep &#39;123|abc&#39; filename 
 #awk 的实现方式
-awk '/123|abc/' filename 
+awk &#39;/123|abc/&#39; filename 
 
-###Grep 'AND'  与操作
-grep -E 'pattern1.*pattern2' file.txt # in that order
-grep -E 'pattern1.*pattern2|pattern2.*pattern1' file.txt # in any order
-grep 'pattern1' file.txt | grep 'pattern2' # in any order
+###Grep &#39;AND&#39;  与操作
+grep -E &#39;pattern1.*pattern2&#39; file.txt # in that order
+grep -E &#39;pattern1.*pattern2|pattern2.*pattern1&#39; file.txt # in any order
+grep &#39;pattern1&#39; file.txt | grep &#39;pattern2&#39; # in any order
 
-awk '/pattern1.*pattern2/' file.txt # in that order
-awk '/pattern1/ &amp;&amp; /pattern2/' file.txt # in any order
-sed '/pattern1.*pattern2/!d' file.txt # in that order
-sed '/pattern1/!d; /pattern2/!d' file.txt # in any order
+awk &#39;/pattern1.*pattern2/&#39; file.txt # in that order
+awk &#39;/pattern1/ &amp;&amp; /pattern2/&#39; file.txt # in any order
+sed &#39;/pattern1.*pattern2/!d&#39; file.txt # in that order
+sed &#39;/pattern1/!d; /pattern2/!d&#39; file.txt # in any order
 
 #显示既匹配 pattern1 又匹配 pattern2 的行。
 grep pattern1 files | grep pattern2 
 
-###Grep 'NOT' 
-grep -v 'pattern1' file.txt
-awk '!/pattern1/' file.txt
-sed -n '/pattern1/!p' file.txt
+###Grep &#39;NOT&#39; 
+grep -v &#39;pattern1&#39; file.txt
+awk &#39;!/pattern1/&#39; file.txt
+sed -n &#39;/pattern1/!p&#39; file.txt
 
 ##删除两个文件相同部分
 grep -v -f file1 file2 &amp;&amp; grep -v -f file2 file1 
@@ -139,9 +124,9 @@ sort a b b | uniq -u
 comm -3 file1 file2
 
 ##删除两个文件相同部分  使用awk
-awk '{print NR, $0}' file1 file2 |sort -k2|uniq -u -f 1|sort -k1|awk '{print $2}'
+awk &#39;{print NR, $0}&#39; file1 file2 |sort -k2|uniq -u -f 1|sort -k1|awk &#39;{print $2}&#39;
 ##或者：
-awk '{print $0}' file1 file2 |sort|uniq -u
+awk &#39;{print $0}&#39; file1 file2 |sort|uniq -u
 
 ##其他操作
 #不区分大小写地搜索。默认情况区分大小写，
@@ -158,229 +143,221 @@ grep -C number pattern files
 #grep -A ：显示匹配行和之后的几行
 #-A -B -C 后面都跟阿拉伯数字，-A是显示匹配后和它后面的n行。-B是显示匹配行和它前面的n行。-C是匹配行和它前后各n行。总体来说，-C覆盖面最大。
 grep -A 5 wikipedia files.txt
-
-
-
-
 </code></pre><h2 id="sed">sed</h2>
-<pre><code>##查文件从32994到34871行内容
-sed -n '32994,34871p'  config_file
+<pre tabindex="0"><code>##查文件从32994到34871行内容
+sed -n &#39;32994,34871p&#39;  config_file
 
 ##删除文件从32994到34871行内容
-sed '32994,34871 d' config_file
+sed &#39;32994,34871 d&#39; config_file
 
 ##替换文件中performance_schema改为performance_schema_bak
-sed -i &quot;s/performance_schema/performance_schema_bak/g&quot; config_file
+sed -i &#34;s/performance_schema/performance_schema_bak/g&#34; config_file
 
 ##sed去除注释行
-sed -i -c -e '/^#/d' config_file
+sed -i -c -e &#39;/^#/d&#39; config_file
 
 ##sed去除空行
-sed -i -c -e '/^$/d' config_file
+sed -i -c -e &#39;/^$/d&#39; config_file
 
 ##sed去空行和注释行
-sed -i -c -e '/^$/d;/^#/' config_file
+sed -i -c -e &#39;/^$/d;/^#/&#39; config_file
 
 ##在某字符串下面一行增加一字符串
-sed -i '/fastcgi_path_info/a\fastcgi_param ENV_VAR_MY test;' test*.conf
+sed -i &#39;/fastcgi_path_info/a\fastcgi_param ENV_VAR_MY test;&#39; test*.conf
 
 #假设处理的文本为test.file
-#在每行的头添加字符，比如&quot;HEAD&quot;，命令如下：
-sed 's/^/HEAD&amp;/g' test.file
+#在每行的头添加字符，比如&#34;HEAD&#34;，命令如下：
+sed &#39;s/^/HEAD&amp;/g&#39; test.file
 
 #在每行的行尾添加字符，比如“TAIL”，命令如下：
-sed 's/$/&amp;TAIL/g' test.file
+sed &#39;s/$/&amp;TAIL/g&#39; test.file
 
 ##替换某些后缀文件中的字符
-sed -i &quot;s/text_to_replace/replacement/g&quot; `find . -type f -name &lt;filename&gt;`
-sed -i &quot;s/10.0.0.75/10.0.0.76/g&quot; `find . -type f -name &quot;*.properties&quot;`
-sed -i &quot;s/10.0.0.18/10.0.0.17/g&quot; `find . -type f -name &quot;*.properties&quot;`
-sed -i &quot;s/10.0.0.16/10.0.0.17/g&quot; `find . -type f -name &quot;*.php&quot;`
-sed -i &quot;s/d12/111222/g&quot; `find . -type f -name &quot;*.properties&quot;`
+sed -i &#34;s/text_to_replace/replacement/g&#34; `find . -type f -name &lt;filename&gt;`
+sed -i &#34;s/10.0.0.75/10.0.0.76/g&#34; `find . -type f -name &#34;*.properties&#34;`
+sed -i &#34;s/10.0.0.18/10.0.0.17/g&#34; `find . -type f -name &#34;*.properties&#34;`
+sed -i &#34;s/10.0.0.16/10.0.0.17/g&#34; `find . -type f -name &#34;*.php&#34;`
+sed -i &#34;s/d12/111222/g&#34; `find . -type f -name &#34;*.properties&#34;`
 
 #sed删除文件倒数10行
 #把文件倒序
-sed -i '1!G;$!h;$!d' filename  
+sed -i &#39;1!G;$!h;$!d&#39; filename  
 #删除10行
-sed -i '1,10d' filename     
+sed -i &#39;1,10d&#39; filename     
 #把文件倒序回来  
-sed -i '1!G;$!h;$!d' filename  
+sed -i &#39;1!G;$!h;$!d&#39; filename  
 
-nl file | tail -n 10 | awk 'NR == 1 '{print $1}' 
+nl file | tail -n 10 | awk &#39;NR == 1 &#39;{print $1}&#39; 
 
-awk 'BEGIN{CMD=&quot;wc -l file&quot;;CMD|getline i}NR&lt;=(i-10)' file
-sed -n ':a;1,10!{P;N;D;};N;ba' file
-
-
-
+awk &#39;BEGIN{CMD=&#34;wc -l file&#34;;CMD|getline i}NR&lt;=(i-10)&#39; file
+sed -n &#39;:a;1,10!{P;N;D;};N;ba&#39; file
 </code></pre><h2 id="awk">awk</h2>
-<pre><code>
+<pre tabindex="0"><code>
 ##按第六列  重复的删除，并保留一行
-awk '!arr[$6]++' file
+awk &#39;!arr[$6]++&#39; file
 
 ##按第2列和第三  重复的删除，并保留一行
-awk '!arr[$2$3]++'  test.log
-awk '!arr[$2_$3]++'  test.log
+awk &#39;!arr[$2$3]++&#39;  test.log
+awk &#39;!arr[$2_$3]++&#39;  test.log
 
 ##提取两个文件第一列相同的行
-awk -F',' 'NR==FNR{a[$1]=$0;next}NR&gt;FNR{if($1 in a)print $0&quot;\n&quot;a[$1]}' 1.log 2.log
+awk -F&#39;,&#39; &#39;NR==FNR{a[$1]=$0;next}NR&gt;FNR{if($1 in a)print $0&#34;\n&#34;a[$1]}&#39; 1.log 2.log
 
-awk 'NR==FNR{a[$1]++}NR&gt;FNR&amp;&amp;a[$1]&gt;1' 111.txt 111.txt
+awk &#39;NR==FNR{a[$1]++}NR&gt;FNR&amp;&amp;a[$1]&gt;1&#39; 111.txt 111.txt
 
-awk 'a[$1]++==1' 
+awk &#39;a[$1]++==1&#39; 
 
-cat 111.txt | awk -F '[:|]' '{print $2}' &gt; 111.txt
+cat 111.txt | awk -F &#39;[:|]&#39; &#39;{print $2}&#39; &gt; 111.txt
 
 ##awk 按某个位置的字符分隔的方法
-awk -F &quot;:&quot; '{ for(i=1;i&lt;=3;i++) printf(&quot;%s:&quot;,$i)}'
-awk -F':' '{print $1 &quot;:&quot; $2 &quot;:&quot; $3; print $4}'
-awk -F':' '{print $1 &quot;:&quot; $2 &quot;:&quot; $3; for(i=1;i&lt;=3;i++)$i=&quot;&quot;; print}'
+awk -F &#34;:&#34; &#39;{ for(i=1;i&lt;=3;i++) printf(&#34;%s:&#34;,$i)}&#39;
+awk -F&#39;:&#39; &#39;{print $1 &#34;:&#34; $2 &#34;:&#34; $3; print $4}&#39;
+awk -F&#39;:&#39; &#39;{print $1 &#34;:&#34; $2 &#34;:&#34; $3; for(i=1;i&lt;=3;i++)$i=&#34;&#34;; print}&#39;
 
 ##awk打印用户和密码
-cat test.log  |awk -F '[ ]+' '{print $1 &quot;   &quot; $2}'
+cat test.log  |awk -F &#39;[ ]+&#39; &#39;{print $1 &#34;   &#34; $2}&#39;
 
 ##排序显示重复项目
-cat test.log |awk -F '[ ]+' '{print $1}'| sort | uniq -c | sort -nr
+cat test.log |awk -F &#39;[ ]+&#39; &#39;{print $1}&#39;| sort | uniq -c | sort -nr
 
-#awk -F '\t'来表示分隔符，比如
-awk -F '\t' '{print $1}' file1.txt 
+#awk -F &#39;\t&#39;来表示分隔符，比如
+awk -F &#39;\t&#39; &#39;{print $1}&#39; file1.txt 
 
 ##多个空格分隔的方法
-awk -F '[ ]+' '{print $9}'
-ls -lh /etc/sysconfig/network-scripts/ifcfg-* | awk -F '[ ]+' '{print $9}'
+awk -F &#39;[ ]+&#39; &#39;{print $9}&#39;
+ls -lh /etc/sysconfig/network-scripts/ifcfg-* | awk -F &#39;[ ]+&#39; &#39;{print $9}&#39;
 
-##指定分隔符既可以为空格，又可以为冒号，那么处理将会变得简单。可以使用正则表达式来指定多个分隔符，格式为 -F'[空格:]+' 如下
-awk -F'[ :]+' '{print $NF&quot;\t&quot;$(NF-2)}'  file1.txt 
-
-
-1、awk '/101/'    file      显示文件file中包含101的匹配行。 
-   awk '/101/,/105/'  file 
-   awk '$1 == 5'    file 
-   awk '$1 == &quot;CT&quot;'    file    注意必须带双引号 
-   awk '$1 * $2 &gt;100 '   file  
-   awk '$2 &gt;5 &amp;&amp; $2&lt;=15'  file
+##指定分隔符既可以为空格，又可以为冒号，那么处理将会变得简单。可以使用正则表达式来指定多个分隔符，格式为 -F&#39;[空格:]+&#39; 如下
+awk -F&#39;[ :]+&#39; &#39;{print $NF&#34;\t&#34;$(NF-2)}&#39;  file1.txt 
 
 
-2、awk '{print NR,NF,$1,$NF,}' file     显示文件file的当前记录号、域数和每一行的第一个和最后一个域。 
-   awk '/101/ {print $1,$2 + 10}' file       显示文件file的匹配行的第一、二个域加10。 
-   awk '/101/ {print $1$2}'  file 
-   awk '/101/ {print $1 $2}' file       显示文件file的匹配行的第一、二个域，但显示时域中间没有分隔符。
+1、awk &#39;/101/&#39;    file      显示文件file中包含101的匹配行。 
+   awk &#39;/101/,/105/&#39;  file 
+   awk &#39;$1 == 5&#39;    file 
+   awk &#39;$1 == &#34;CT&#34;&#39;    file    注意必须带双引号 
+   awk &#39;$1 * $2 &gt;100 &#39;   file  
+   awk &#39;$2 &gt;5 &amp;&amp; $2&lt;=15&#39;  file
 
 
-3、df | awk '$4&gt;1000000 '         通过管道符获得输入，如：显示第4个域满足条件的行。
+2、awk &#39;{print NR,NF,$1,$NF,}&#39; file     显示文件file的当前记录号、域数和每一行的第一个和最后一个域。 
+   awk &#39;/101/ {print $1,$2 + 10}&#39; file       显示文件file的匹配行的第一、二个域加10。 
+   awk &#39;/101/ {print $1$2}&#39;  file 
+   awk &#39;/101/ {print $1 $2}&#39; file       显示文件file的匹配行的第一、二个域，但显示时域中间没有分隔符。
 
 
-4、awk -F &quot;|&quot; '{print $1}'   file         按照新的分隔符“|”进行操作。 
-   awk  'BEGIN { FS=&quot;[: \t|]&quot; } 
-   {print $1,$2,$3}'       file         通过设置输入分隔符（FS=&quot;[: \t|]&quot;）修改输入分隔符。 
+3、df | awk &#39;$4&gt;1000000 &#39;         通过管道符获得输入，如：显示第4个域满足条件的行。
 
-   Sep=&quot;|&quot; 
-   awk -F $Sep '{print $1}'  file   按照环境变量Sep的值做为分隔符。    
-   awk -F '[ :\t|]' '{print $1}' file   按照正则表达式的值做为分隔符，这里代表空格、:、TAB、|同时做为分隔符。 
-   awk -F '[][]'    '{print $1}' file   按照正则表达式的值做为分隔符，这里代表[、]
+
+4、awk -F &#34;|&#34; &#39;{print $1}&#39;   file         按照新的分隔符“|”进行操作。 
+   awk  &#39;BEGIN { FS=&#34;[: \t|]&#34; } 
+   {print $1,$2,$3}&#39;       file         通过设置输入分隔符（FS=&#34;[: \t|]&#34;）修改输入分隔符。 
+
+   Sep=&#34;|&#34; 
+   awk -F $Sep &#39;{print $1}&#39;  file   按照环境变量Sep的值做为分隔符。    
+   awk -F &#39;[ :\t|]&#39; &#39;{print $1}&#39; file   按照正则表达式的值做为分隔符，这里代表空格、:、TAB、|同时做为分隔符。 
+   awk -F &#39;[][]&#39;    &#39;{print $1}&#39; file   按照正则表达式的值做为分隔符，这里代表[、]
 
 
 5、awk -f awkfile    file         通过文件awkfile的内容依次进行控制。 
    cat awkfile 
-/101/{print &quot;\047 Hello! \047&quot;}    --遇到匹配行以后打印 ' Hello! '.  \047代表单引号。 
+/101/{print &#34;\047 Hello! \047&#34;}    --遇到匹配行以后打印 &#39; Hello! &#39;.  \047代表单引号。 
 {print $1,$2}                      --因为没有模式控制，打印每一行的前两个域。
 
 
-6、awk '$1 ~ /101/ {print $1}' file         显示文件中第一个域匹配101的行（记录）。
+6、awk &#39;$1 ~ /101/ {print $1}&#39; file         显示文件中第一个域匹配101的行（记录）。
 
 
-7、awk   'BEGIN { OFS=&quot;%&quot;} 
-   {print $1,$2}'  file           通过设置输出分隔符（OFS=&quot;%&quot;）修改输出格式。
+7、awk   &#39;BEGIN { OFS=&#34;%&#34;} 
+   {print $1,$2}&#39;  file           通过设置输出分隔符（OFS=&#34;%&#34;）修改输出格式。
 
 
-8、awk   'BEGIN { max=100 ;print &quot;max=&quot; max}             BEGIN 表示在处理任意行之前进行的操作。 
-   {max=($1 &gt;max ?$1:max); print $1,&quot;Now max is &quot;max}' file           取得文件第一个域的最大值。 
+8、awk   &#39;BEGIN { max=100 ;print &#34;max=&#34; max}             BEGIN 表示在处理任意行之前进行的操作。 
+   {max=($1 &gt;max ?$1:max); print $1,&#34;Now max is &#34;max}&#39; file           取得文件第一个域的最大值。 
    （表达式1?表达式2:表达式3 相当于： 
    if (表达式1) 
        表达式2 
    else 
        表达式3 
-   awk '{print ($1&gt;4 ? &quot;high &quot;$1: &quot;low &quot;$1)}' file 
+   awk &#39;{print ($1&gt;4 ? &#34;high &#34;$1: &#34;low &#34;$1)}&#39; file 
 
 
-9、awk '$1 * $2 &gt;100 {print $1}' file         显示文件中第一个域匹配101的行（记录）。
+9、awk &#39;$1 * $2 &gt;100 {print $1}&#39; file         显示文件中第一个域匹配101的行（记录）。
 
 
-10、awk '{$1 == 'Chi' {$3 = 'China'; print}' file        找到匹配行后先将第3个域替换后再显示该行（记录）。 
-    awk '{$7 %= 3; print $7}'  file           将第7域被3除，并将余数赋给第7域再打印。
+10、awk &#39;{$1 == &#39;Chi&#39; {$3 = &#39;China&#39;; print}&#39; file        找到匹配行后先将第3个域替换后再显示该行（记录）。 
+    awk &#39;{$7 %= 3; print $7}&#39;  file           将第7域被3除，并将余数赋给第7域再打印。
 
 
-11、awk '/tom/ {wage=$2+$3; printf wage}' file          找到匹配行后为变量wage赋值并打印该变量。
+11、awk &#39;/tom/ {wage=$2+$3; printf wage}&#39; file          找到匹配行后为变量wage赋值并打印该变量。
 
 
-12、awk '/tom/ {count++;}  
-         END {print &quot;tom was found &quot;count&quot; times&quot;}' file            END表示在所有输入行处理完后进行处理。
+12、awk &#39;/tom/ {count++;}  
+         END {print &#34;tom was found &#34;count&#34; times&#34;}&#39; file            END表示在所有输入行处理完后进行处理。
 
 
-13、awk 'gsub(/\$/,&quot;&quot;);gsub(/,/,&quot;&quot;); cost+=$4; 
-         END {print &quot;The total is $&quot; cost&gt;&quot;filename&quot;}'    file             gsub函数用空串替换$和,再将结果输出到filename中。 
+13、awk &#39;gsub(/\$/,&#34;&#34;);gsub(/,/,&#34;&#34;); cost+=$4; 
+         END {print &#34;The total is $&#34; cost&gt;&#34;filename&#34;}&#39;    file             gsub函数用空串替换$和,再将结果输出到filename中。 
     1 2 3 $1,200.00 
     1 2 3 $2,300.00 
     1 2 3 $4,000.00 
 
-    awk '{gsub(/\$/,&quot;&quot;);gsub(/,/,&quot;&quot;); 
+    awk &#39;{gsub(/\$/,&#34;&#34;);gsub(/,/,&#34;&#34;); 
     if ($4&gt;1000&amp;&amp;$4&lt;2000) c1+=$4; 
     else if ($4&gt;2000&amp;&amp;$4&lt;3000) c2+=$4; 
     else if ($4&gt;3000&amp;&amp;$4&lt;4000) c3+=$4; 
     else c4+=$4; } 
-    END {printf  &quot;c1=[%d];c2=[%d];c3=[%d];c4=[%d]\n&quot;,c1,c2,c3,c4}&quot;' file 
+    END {printf  &#34;c1=[%d];c2=[%d];c3=[%d];c4=[%d]\n&#34;,c1,c2,c3,c4}&#34;&#39; file 
     通过if和else if完成条件语句 
 
-    awk '{gsub(/\$/,&quot;&quot;);gsub(/,/,&quot;&quot;); 
+    awk &#39;{gsub(/\$/,&#34;&#34;);gsub(/,/,&#34;&#34;); 
     if ($4&gt;3000&amp;&amp;$4&lt;4000) exit; 
     else c4+=$4; } 
-    END {printf  &quot;c1=[%d];c2=[%d];c3=[%d];c4=[%d]\n&quot;,c1,c2,c3,c4}&quot;' file 
+    END {printf  &#34;c1=[%d];c2=[%d];c3=[%d];c4=[%d]\n&#34;,c1,c2,c3,c4}&#34;&#39; file 
     通过exit在某条件时退出，但是仍执行END操作。 
-    awk '{gsub(/\$/,&quot;&quot;);gsub(/,/,&quot;&quot;); 
+    awk &#39;{gsub(/\$/,&#34;&#34;);gsub(/,/,&#34;&#34;); 
     if ($4&gt;3000) next; 
     else c4+=$4; } 
-    END {printf  &quot;c4=[%d]\n&quot;,c4}&quot;' file 
+    END {printf  &#34;c4=[%d]\n&#34;,c4}&#34;&#39; file 
     通过next在某条件时跳过该行，对下一行执行操作。 
 
 
-14、awk '{ print FILENAME,$0 }' file1 file2 file3&gt;fileall              把file1、file2、file3的文件内容全部写到fileall中，格式为 
+14、awk &#39;{ print FILENAME,$0 }&#39; file1 file2 file3&gt;fileall              把file1、file2、file3的文件内容全部写到fileall中，格式为 
     打印文件并前置文件名。
 
 
-15、awk ' $1!=previous { close(previous); previous=$1 }    
-    {print substr($0,index($0,&quot; &quot;) +1)&gt;$1}' fileall           把合并后的文件重新分拆为3个文件。并与原文件一致。
+15、awk &#39; $1!=previous { close(previous); previous=$1 }    
+    {print substr($0,index($0,&#34; &#34;) +1)&gt;$1}&#39; fileall           把合并后的文件重新分拆为3个文件。并与原文件一致。
 
 
-16、awk 'BEGIN {&quot;date&quot;|getline d; print d}'         通过管道把date的执行结果送给getline，并赋给变量d，然后打印。 
+16、awk &#39;BEGIN {&#34;date&#34;|getline d; print d}&#39;         通过管道把date的执行结果送给getline，并赋给变量d，然后打印。 
 
 
-17、awk 'BEGIN {system(&quot;echo \&quot;Input your name:\\c\&quot;&quot;); getline d;print &quot;\nYour name is&quot;,d,&quot;\b!\n&quot;}' 
+17、awk &#39;BEGIN {system(&#34;echo \&#34;Input your name:\\c\&#34;&#34;); getline d;print &#34;\nYour name is&#34;,d,&#34;\b!\n&#34;}&#39; 
     通过getline命令交互输入name，并显示出来。 
-    awk 'BEGIN {FS=&quot;:&quot;; while(getline&lt; &quot;/etc/passwd&quot; &gt;0) { if($1~&quot;050[0-9]_&quot;) print $1}}' 
+    awk &#39;BEGIN {FS=&#34;:&#34;; while(getline&lt; &#34;/etc/passwd&#34; &gt;0) { if($1~&#34;050[0-9]_&#34;) print $1}}&#39; 
     打印/etc/passwd文件中用户名包含050x_的用户名。 
 
-18、awk '{ i=1;while(i&lt;NF) {print NF,$i;i++}}' file 通过while语句实现循环。 
-    awk '{ for(i=1;i&lt;NF;i++) {print NF,$i}}'   file 通过for语句实现循环。     
-    type file|awk -F &quot;/&quot; ' 
+18、awk &#39;{ i=1;while(i&lt;NF) {print NF,$i;i++}}&#39; file 通过while语句实现循环。 
+    awk &#39;{ for(i=1;i&lt;NF;i++) {print NF,$i}}&#39;   file 通过for语句实现循环。     
+    type file|awk -F &#34;/&#34; &#39; 
     { for(i=1;i&lt;NF;i++) 
-    { if(i==NF-1) { printf &quot;%s&quot;,$i } 
-    else { printf &quot;%s/&quot;,$i } }}'               显示一个文件的全路径。 
+    { if(i==NF-1) { printf &#34;%s&#34;,$i } 
+    else { printf &#34;%s/&#34;,$i } }}&#39;               显示一个文件的全路径。 
     用for和if显示日期 
-    awk  'BEGIN { 
+    awk  &#39;BEGIN { 
 for(j=1;j&lt;=12;j++) 
 { flag=0; 
-  printf &quot;\n%d月份\n&quot;,j; 
+  printf &#34;\n%d月份\n&#34;,j; 
         for(i=1;i&lt;=31;i++) 
         { 
         if (j==2&amp;&amp;i&gt;28) flag=1; 
         if ((j==4||j==6||j==9||j==11)&amp;&amp;i&gt;30) flag=1; 
-        if (flag==0) {printf &quot;%02d%02d &quot;,j,i} 
+        if (flag==0) {printf &#34;%02d%02d &#34;,j,i} 
         } 
 } 
-}'
-
+}&#39;
 </code></pre><h2 id="find">find</h2>
-<pre><code>
+<pre tabindex="0"><code>
 
 #find . {-atime/-ctime/-mtime/-amin/-cmin/-mmin} [-/+]num
 #atime：访问时间（access time），指的是文件最后被读取的时间，可以使用touch命令更改为当前时间；
@@ -473,14 +450,14 @@ find logs -type f -mtime +5 -exec   -ok   rm {} \;
 
 
 ##匹配字符串，找出存在字符串文件
-find /data -name &quot;*.php&quot; -type f -print0|xargs -0 egrep &quot;(phpspy|c99sh|milw0rm|eval\(base64_decode|spider_bc)&quot;|awk -F: '{print $1}'|sort|uniq
-find /data -name &quot;*.php&quot; -type f -print0|xargs -0 egrep &quot;aaa&quot;|awk -F: '{print $1}'|sort|uniq
-find . -name &quot;*.php&quot; -type f -print0| xargs -0 egrep  &quot;aaa|bbb&quot;| egrep &quot;aaa&quot;
+find /data -name &#34;*.php&#34; -type f -print0|xargs -0 egrep &#34;(phpspy|c99sh|milw0rm|eval\(base64_decode|spider_bc)&#34;|awk -F: &#39;{print $1}&#39;|sort|uniq
+find /data -name &#34;*.php&#34; -type f -print0|xargs -0 egrep &#34;aaa&#34;|awk -F: &#39;{print $1}&#39;|sort|uniq
+find . -name &#34;*.php&#34; -type f -print0| xargs -0 egrep  &#34;aaa|bbb&#34;| egrep &#34;aaa&#34;
 
-find . -name &quot;*.php&quot; | xargs grep &quot;aaa&quot;
+find . -name &#34;*.php&#34; | xargs grep &#34;aaa&#34;
 
 ##cd  /var/cache/yum找*.rpm移动到一个文件夹
-find  . -name  &quot;*.rpm&quot; -exec cp {} /root/111 \;
+find  . -name  &#34;*.rpm&#34; -exec cp {} /root/111 \;
 
 ##找到*.log日志全部删除
 find . -name *.log | xargs rm
@@ -491,8 +468,8 @@ find /data/file1 -name .git -print0 | xargs -0 rm -r -f
 #删除5天之前的日志
 find /data/nginx/log/ -ctime +5 -exec rm -f {} \;
 find /data/logs -ctime +5 -exec rm -f {} \;
-find /data/logs -name &quot;localhost_access_log*.txt&quot; -type f -mtime +5 -print -exec rm -f {} \;
-find /data/zookeeper/logs -name &quot;log.*&quot; -type f -mtime +5 -print -exec rm -f {} \;
+find /data/logs -name &#34;localhost_access_log*.txt&#34; -type f -mtime +5 -print -exec rm -f {} \;
+find /data/zookeeper/logs -name &#34;log.*&#34; -type f -mtime +5 -print -exec rm -f {} \;
 
 ##删除目录下所有的 .svn 隐藏子目录
 find . -name .svn -print0 | xargs -0 rm -r -f
@@ -517,7 +494,7 @@ find /temp/ -type f -mtime +3 -print
 
 ##找出并删除 7 天前的文件
 find /temp/ -type f -mtime +7 -print -exec rm -f {} \;
-find /temp/ &quot;ut*.log&quot; -type f -mtime +7 -print -exec rm -f {} \;
+find /temp/ &#34;ut*.log&#34; -type f -mtime +7 -print -exec rm -f {} \;
 
 ##注：-exec 指出要执行后面的系统命令
 ##rm -f 删除找出的文件
@@ -543,8 +520,6 @@ find /temp/ -mtime +7-type f | xargs /bin/rm -f
 
 ##查找所有的mp3文件，并修改所有的大写字母为小写字母：
 find /home/me/music/ -type f -name *.mp3 -exec rename ‘y/[A-Z]/[a-z]/’ ‘{}’ \;
-
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -565,9 +540,8 @@ find /home/me/music/ -type f -name *.mp3 -exec rename ‘y/[A-Z]/[a-z]/’ ‘{}
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

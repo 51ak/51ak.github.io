@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL的参数对比方法</span></h1>
@@ -107,12 +92,12 @@
 </ul>
 <h3 id="大量数据库实例的对比需要用脚本工具实现">大量数据库实例的对比，需要用脚本工具实现</h3>
 <h4 id="第一步建一个收集表">第一步，建一个收集表</h4>
-<pre><code>CREATE TABLE `info_variables` (
-  `instanceid` int NOT NULL DEFAULT '0',
-  `var_key` varchar(100) NOT NULL DEFAULT '',
-  `var_value` varchar(1000) NOT NULL DEFAULT '',
-   `linkname` varchar(50) NOT NULL DEFAULT '',
-  clustertype varchar(10) not null default '',
+<pre tabindex="0"><code>CREATE TABLE `info_variables` (
+  `instanceid` int NOT NULL DEFAULT &#39;0&#39;,
+  `var_key` varchar(100) NOT NULL DEFAULT &#39;&#39;,
+  `var_value` varchar(1000) NOT NULL DEFAULT &#39;&#39;,
+   `linkname` varchar(50) NOT NULL DEFAULT &#39;&#39;,
+  clustertype varchar(10) not null default &#39;&#39;,
    `_timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`instanceid`,`var_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -121,16 +106,15 @@
 <li>我是在dboop平台上配置的，执行show global variables再 insert 到info_variables表</li>
 </ul>
 <h4 id="第三步清理指标">第三步，清理指标</h4>
-<pre><code>delete from info_variables where var_key like 'wsrep%';
-delete from info_variables where var_key like 'performance_schema_%';
-delete from info_variables where var_key like 'ssl_%';
-delete from info_variables where var_key like 'log%';
-delete from info_variables where var_key like 'group%';
-delete from info_variables where var_key like 'validate%';
-delete from info_variables where var_key like 'gtid%';
-delete from info_variables where var_value like '%/%';    
-delete from  info_variables where var_key in ( 'datadir                   ', 'hostname                  ', 'innodb_data_home_dir      ', 'innodb_log_group_home_dir ', 'innodb_undo_directory     ', 'port                      ', 'relay_log                 ', 'relay_log_basename        ', 'relay_log_index           ', 'report_port               ', 'server_id                 ', 'slave_load_tmpdir         ', 'socket                    ', 'tmpdir                    ' );
-
+<pre tabindex="0"><code>delete from info_variables where var_key like &#39;wsrep%&#39;;
+delete from info_variables where var_key like &#39;performance_schema_%&#39;;
+delete from info_variables where var_key like &#39;ssl_%&#39;;
+delete from info_variables where var_key like &#39;log%&#39;;
+delete from info_variables where var_key like &#39;group%&#39;;
+delete from info_variables where var_key like &#39;validate%&#39;;
+delete from info_variables where var_key like &#39;gtid%&#39;;
+delete from info_variables where var_value like &#39;%/%&#39;;    
+delete from  info_variables where var_key in ( &#39;datadir                   &#39;, &#39;hostname                  &#39;, &#39;innodb_data_home_dir      &#39;, &#39;innodb_log_group_home_dir &#39;, &#39;innodb_undo_directory     &#39;, &#39;port                      &#39;, &#39;relay_log                 &#39;, &#39;relay_log_basename        &#39;, &#39;relay_log_index           &#39;, &#39;report_port               &#39;, &#39;server_id                 &#39;, &#39;slave_load_tmpdir         &#39;, &#39;socket                    &#39;, &#39;tmpdir                    &#39; );
 </code></pre><h4 id="第四步形成报告">第四步，形成报告</h4>
 <ul>
 <li>可以按需求出报告或报表</li>
@@ -192,9 +176,8 @@ delete from  info_variables where var_key in ( 'datadir                   ', 'ho
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

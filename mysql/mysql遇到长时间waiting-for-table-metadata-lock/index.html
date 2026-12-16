@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL遇到长时间Waiting for table metadata lock</span></h1>
@@ -119,7 +104,7 @@
 <li>这就相当于说开车起点到终点的时间如果超过30分钟就很慢了</li>
 <li>但我们说的30分钟不包括路上堵车和等红绿灯的时间</li>
 </ul>
-<pre><code># @long_query_time ：我们设置了慢日志记录时间
+<pre tabindex="0"><code># @long_query_time ：我们设置了慢日志记录时间
 # sqltime ：mysql判断一个sql的执行用时
 # cur_utime ：这条sql从开始执行到结束，实际消耗的时间
 # utime_after_lock：锁等待消耗时间
@@ -133,16 +118,15 @@ else:
 <ul>
 <li>修改my.cnf</li>
 </ul>
-<pre><code>[mysqld]
+<pre tabindex="0"><code>[mysqld]
 slow_query_log = 1
 slow_query_log_file = /data/mysql3306/mysql-slow.log #指定了慢查询日志的输出文件路径；
 long_query_time = 1 # 超过多长时间（秒）的SQL 被记录
-
 </code></pre><h3 id="修改">修改</h3>
 <ul>
 <li>慢日志的几个项都可以在线联机修改的</li>
 </ul>
-<pre><code>set global long_query_time=0.5 #500毫秒
+<pre tabindex="0"><code>set global long_query_time=0.5 #500毫秒
 
 
 # 同样的以下参数值得被关注
@@ -160,10 +144,8 @@ long_query_time = 1 # 超过多长时间（秒）的SQL 被记录
 
 - log_slow_extra
 - 参数log_slow_extra从MySQL 8.0.14开始可用，当启用时，将记录与慢sql相关的额外信息，如状态参数Handler_%。参数默认值为off，建议打开，将参数设置为on。
-
 </code></pre><h3 id="查看">查看</h3>
-<pre><code>tail /data/mysql3306/mysql-slow.log 
-
+<pre tabindex="0"><code>tail /data/mysql3306/mysql-slow.log 
 </code></pre><h2 id="3slowlog的分析工具">3.SlowLog的分析工具</h2>
 <h3 id="方式一自研的实时慢日志分析工作">方式一：自研的实时慢日志分析工作</h3>
 <ul>
@@ -185,7 +167,7 @@ long_query_time = 1 # 超过多长时间（秒）的SQL 被记录
 <li>这是pt工具包里的，可能也是早几年最常见的慢日志分析工具</li>
 <li>使用方式如下</li>
 </ul>
-<pre><code>#使用
+<pre tabindex="0"><code>#使用
 pt-query-digest [OPTIONS] [DSN]
 
 pt-query-digest --help
@@ -209,11 +191,11 @@ pt-query-digest --help
 <ul>
 <li>使用方式：</li>
 </ul>
-<pre><code>mysqldumpslow   /data/mysql3306/mysql-slow.log
+<pre tabindex="0"><code>mysqldumpslow   /data/mysql3306/mysql-slow.log
 </code></pre><ul>
 <li>返回结果：</li>
 </ul>
-<pre><code>主要功能是, 统计不同慢sql的
+<pre tabindex="0"><code>主要功能是, 统计不同慢sql的
 出现次数(Count),
 执行最长时间(Time),
 累计总耗费时间(Time),
@@ -225,24 +207,23 @@ pt-query-digest --help
 <ul>
 <li>使用方式</li>
 </ul>
-<pre><code>#查询记录最多的10条，可以指定具体的数据库 
-mysqlsla -lt slow -sort t_sum   -sf  &quot;+select,update,INSERT&quot; -db dboop  -top 10  /data/mysql3306/mysql-slow.log
+<pre tabindex="0"><code>#查询记录最多的10条，可以指定具体的数据库 
+mysqlsla -lt slow -sort t_sum   -sf  &#34;+select,update,INSERT&#34; -db dboop  -top 10  /data/mysql3306/mysql-slow.log
 
 #查询记录最多的20个sql语句
 mysqlsla -lt slow --sort t_sum --top 20  /data/mysql3306/mysql-slow.log
 
 #统计所有select的慢查询sql，并显示执行时间最长的100条sql，并写到sql_select.log中去
 
-mysqlsla -lt slow  -sf &quot;+select&quot; -top 100 /data/mysql3306/mysql-slow.log
+mysqlsla -lt slow  -sf &#34;+select&#34; -top 100 /data/mysql3306/mysql-slow.log
 
 #统计dboop库中所有select和update的慢查询sql，并查询次数最多的100条sql
 
-mysqlsla -lt slow  -sf &quot;+select,update&quot; -top 100 -sort c_sum  -db dboop /data/mysql3306/mysql-slow.log
-
+mysqlsla -lt slow  -sf &#34;+select,update&#34; -top 100 -sort c_sum  -db dboop /data/mysql3306/mysql-slow.log
 </code></pre><ul>
 <li>返回参数如下</li>
 </ul>
-<pre><code>Count, sql的执行次数及占总的slow log数量的百分比.
+<pre tabindex="0"><code>Count, sql的执行次数及占总的slow log数量的百分比.
 Time, 执行时间, 包括总时间, 平均时间, 最小, 最大时间, 时间占到总慢sql时间的百分比.
 95% of Time, 去除最快和最慢的sql, 覆盖率占95%的sql的执行时间.
 Lock Time, 等待锁的时间.95% of Lock , 95%的慢sql等待锁时间.Rows sent, 结果行统计数量, 包括平均, 最小, 最大数量.
@@ -278,9 +259,8 @@ Query sample, sql语句
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

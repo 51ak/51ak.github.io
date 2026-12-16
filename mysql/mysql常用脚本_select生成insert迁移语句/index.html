@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL常用脚本_select生成insert迁移语句</span></h1>
@@ -96,7 +81,7 @@
 <li>拿到这个insert 语句就可以去任意地方去执行</li>
 </ul>
 <h2 id="代码">代码：</h2>
-<pre><code>#!/usr/bin/env python
+<pre tabindex="0"><code>#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
 import re
@@ -104,17 +89,17 @@ import sys
 import argparse
 
 def parse_create_table(create_table_sql):
-    &quot;&quot;&quot;解析CREATE TABLE语句，提取列名和数据类型&quot;&quot;&quot;
+    &#34;&#34;&#34;解析CREATE TABLE语句，提取列名和数据类型&#34;&#34;&#34;
     # 移除注释和多余空白
-    sql = re.sub(r'--.*?\n|/\*.*?\*/', '', create_table_sql, flags=re.DOTALL)
-    sql = re.sub(r'\s+', ' ', sql).strip()
+    sql = re.sub(r&#39;--.*?\n|/\*.*?\*/&#39;, &#39;&#39;, create_table_sql, flags=re.DOTALL)
+    sql = re.sub(r&#39;\s+&#39;, &#39; &#39;, sql).strip()
     
     # 提取表名
-    table_name_match = re.search(r'CREATE\s+TABLE\s+(?:`?([^`]+)`?|([^\s(]+))', sql, re.IGNORECASE)
+    table_name_match = re.search(r&#39;CREATE\s+TABLE\s+(?:`?([^`]+)`?|([^\s(]+))&#39;, sql, re.IGNORECASE)
     table_name = table_name_match.group(1) or table_name_match.group(2) if table_name_match else None
     
     # 提取列定义
-    columns_part = re.search(r'\((.+)\)\s*(?:ENGINE|;|$)', sql, re.IGNORECASE | re.DOTALL)
+    columns_part = re.search(r&#39;\((.+)\)\s*(?:ENGINE|;|$)&#39;, sql, re.IGNORECASE | re.DOTALL)
     if not columns_part:
         return table_name, {}
     
@@ -123,17 +108,17 @@ def parse_create_table(create_table_sql):
     # 分割列定义，处理逗号但忽略括号内的逗号
     column_defs = []
     bracket_level = 0
-    current_def = &quot;&quot;
+    current_def = &#34;&#34;
     
     for char in columns_text:
-        if char == '(' or char == '[':
+        if char == &#39;(&#39; or char == &#39;[&#39;:
             bracket_level += 1
-        elif char == ')' or char == ']':
+        elif char == &#39;)&#39; or char == &#39;]&#39;:
             bracket_level -= 1
         
-        if char == ',' and bracket_level == 0:
+        if char == &#39;,&#39; and bracket_level == 0:
             column_defs.append(current_def.strip())
-            current_def = &quot;&quot;
+            current_def = &#34;&#34;
         else:
             current_def += char
     
@@ -144,11 +129,11 @@ def parse_create_table(create_table_sql):
     columns = {}
     for col_def in column_defs:
         # 跳过主键、外键等非列定义
-        if re.match(r'^(?:PRIMARY|UNIQUE|FOREIGN)\s+KEY|^KEY|^INDEX|^CONSTRAINT', col_def, re.IGNORECASE):
+        if re.match(r&#39;^(?:PRIMARY|UNIQUE|FOREIGN)\s+KEY|^KEY|^INDEX|^CONSTRAINT&#39;, col_def, re.IGNORECASE):
             continue
         
         # 提取列名和数据类型
-        col_match = re.match(r'`?([^`\s]+)`?\s+([^\s,]+)', col_def)
+        col_match = re.match(r&#39;`?([^`\s]+)`?\s+([^\s,]+)&#39;, col_def)
         if col_match:
             col_name = col_match.group(1)
             data_type = col_match.group(2).upper()
@@ -157,9 +142,9 @@ def parse_create_table(create_table_sql):
     return table_name, columns
 
 def generate_select_for_insert(table_name, columns_dict, selected_columns=None, oracle_compatible=False):
-    &quot;&quot;&quot;生成用于导出INSERT语句的SELECT语句&quot;&quot;&quot;
+    &#34;&#34;&#34;生成用于导出INSERT语句的SELECT语句&#34;&#34;&#34;
     if not table_name:
-        return &quot;错误：无法解析表名&quot;
+        return &#34;错误：无法解析表名&#34;
     
     # 如果没有指定列，使用所有列
     if not selected_columns:
@@ -168,80 +153,80 @@ def generate_select_for_insert(table_name, columns_dict, selected_columns=None, 
         # 确保所有指定的列都存在
         for col in selected_columns:
             if col not in columns_dict:
-                return f&quot;错误：列 '{col}' 不存在于表定义中&quot;
+                return f&#34;错误：列 &#39;{col}&#39; 不存在于表定义中&#34;
     
     # 构建SELECT语句
     select_parts = []
     for col in selected_columns:
-        data_type = columns_dict.get(col, '').upper()
+        data_type = columns_dict.get(col, &#39;&#39;).upper()
         
         # 根据数据类型和Oracle兼容性处理列
         if oracle_compatible:
-            if 'DATE' in data_type or 'TIME' in data_type:
-                if 'TIMESTAMP' in data_type or ('DATE' in data_type and 'TIME' in data_type):
-                    select_parts.append(f&quot;CONCAT('TO_DATE(\'', DATE_FORMAT({col}, '%Y-%m-%d %H:%i:%s'), '\', \'YYYY-MM-DD HH24:MI:SS\')')&quot;)
+            if &#39;DATE&#39; in data_type or &#39;TIME&#39; in data_type:
+                if &#39;TIMESTAMP&#39; in data_type or (&#39;DATE&#39; in data_type and &#39;TIME&#39; in data_type):
+                    select_parts.append(f&#34;CONCAT(&#39;TO_DATE(\&#39;&#39;, DATE_FORMAT({col}, &#39;%Y-%m-%d %H:%i:%s&#39;), &#39;\&#39;, \&#39;YYYY-MM-DD HH24:MI:SS\&#39;)&#39;)&#34;)
                 else:
-                    select_parts.append(f&quot;CONCAT('TO_DATE(\'', DATE_FORMAT({col}, '%Y-%m-%d'), '\', \'YYYY-MM-DD\')')&quot;)
-            elif 'BOOL' in data_type or data_type == 'TINYINT(1)':
+                    select_parts.append(f&#34;CONCAT(&#39;TO_DATE(\&#39;&#39;, DATE_FORMAT({col}, &#39;%Y-%m-%d&#39;), &#39;\&#39;, \&#39;YYYY-MM-DD\&#39;)&#39;)&#34;)
+            elif &#39;BOOL&#39; in data_type or data_type == &#39;TINYINT(1)&#39;:
                 select_parts.append(col)  # Oracle没有布尔类型，使用数字
             else:
                 # 字符串类型需要添加引号和转义
-                if any(t in data_type for t in ['CHAR', 'TEXT', 'VARCHAR', 'ENUM', 'SET']):
-                    select_parts.append(f&quot;CONCAT('\'', REPLACE({col}, '\'', '\'\'\''), '\'')&quot;)
+                if any(t in data_type for t in [&#39;CHAR&#39;, &#39;TEXT&#39;, &#39;VARCHAR&#39;, &#39;ENUM&#39;, &#39;SET&#39;]):
+                    select_parts.append(f&#34;CONCAT(&#39;\&#39;&#39;, REPLACE({col}, &#39;\&#39;&#39;, &#39;\&#39;\&#39;\&#39;&#39;), &#39;\&#39;&#39;)&#34;)
                 else:
                     select_parts.append(col)
         else:
             # MySQL格式
-            if any(t in data_type for t in ['CHAR', 'TEXT', 'VARCHAR', 'ENUM', 'SET']):
-                select_parts.append(f&quot;CONCAT('\'', REPLACE({col}, '\'', '\'\'\''), '\'')&quot;)
-            elif 'DATE' in data_type or 'TIME' in data_type:
-                select_parts.append(f&quot;CONCAT('\'', DATE_FORMAT({col}, '%Y-%m-%d %H:%i:%s'), '\'')&quot;)
-            elif data_type == 'TINYINT(1)' or 'BOOL' in data_type:
+            if any(t in data_type for t in [&#39;CHAR&#39;, &#39;TEXT&#39;, &#39;VARCHAR&#39;, &#39;ENUM&#39;, &#39;SET&#39;]):
+                select_parts.append(f&#34;CONCAT(&#39;\&#39;&#39;, REPLACE({col}, &#39;\&#39;&#39;, &#39;\&#39;\&#39;\&#39;&#39;), &#39;\&#39;&#39;)&#34;)
+            elif &#39;DATE&#39; in data_type or &#39;TIME&#39; in data_type:
+                select_parts.append(f&#34;CONCAT(&#39;\&#39;&#39;, DATE_FORMAT({col}, &#39;%Y-%m-%d %H:%i:%s&#39;), &#39;\&#39;&#39;)&#34;)
+            elif data_type == &#39;TINYINT(1)&#39; or &#39;BOOL&#39; in data_type:
                 select_parts.append(col)
             else:
-                select_parts.append(f&quot;IFNULL({col}, 'NULL')&quot;)
+                select_parts.append(f&#34;IFNULL({col}, &#39;NULL&#39;)&#34;)
     
     # 构建完整的SELECT语句
-    columns_str = ', '.join(select_parts)
+    columns_str = &#39;, &#39;.join(select_parts)
     
     if oracle_compatible:
         # Oracle格式的INSERT语句
         table_name_upper = table_name.upper()
-        return f&quot;SELECT CONCAT('INSERT INTO {table_name_upper} VALUES (', {columns_str}, ');') AS insert_statement FROM {table_name};&quot;
+        return f&#34;SELECT CONCAT(&#39;INSERT INTO {table_name_upper} VALUES (&#39;, {columns_str}, &#39;);&#39;) AS insert_statement FROM {table_name};&#34;
     else:
         # MySQL格式的INSERT语句
-        return f&quot;SELECT CONCAT('INSERT INTO `{table_name}` VALUES (', {columns_str}, ');') AS insert_statement FROM {table_name};&quot;
+        return f&#34;SELECT CONCAT(&#39;INSERT INTO `{table_name}` VALUES (&#39;, {columns_str}, &#39;);&#39;) AS insert_statement FROM {table_name};&#34;
 
 def main():
-    parser = argparse.ArgumentParser(description='生成从MySQL表导出INSERT语句的SQL')
-    parser.add_argument('--table', '-t', required=True, help='MySQL表名')
-    parser.add_argument('--create-sql', '-c', required=True, help='MySQL建表SQL语句或包含SQL的文件路径')
-    parser.add_argument('--columns', '-l', help='需要导出的列名，用逗号分隔')
-    parser.add_argument('--oracle', '-o', action='store_true', help='生成兼容Oracle的INSERT语句')
+    parser = argparse.ArgumentParser(description=&#39;生成从MySQL表导出INSERT语句的SQL&#39;)
+    parser.add_argument(&#39;--table&#39;, &#39;-t&#39;, required=True, help=&#39;MySQL表名&#39;)
+    parser.add_argument(&#39;--create-sql&#39;, &#39;-c&#39;, required=True, help=&#39;MySQL建表SQL语句或包含SQL的文件路径&#39;)
+    parser.add_argument(&#39;--columns&#39;, &#39;-l&#39;, help=&#39;需要导出的列名，用逗号分隔&#39;)
+    parser.add_argument(&#39;--oracle&#39;, &#39;-o&#39;, action=&#39;store_true&#39;, help=&#39;生成兼容Oracle的INSERT语句&#39;)
     
     args = parser.parse_args()
     
     # 读取CREATE TABLE SQL
     create_sql = args.create_sql
-    if create_sql.endswith('.sql') or '/' in create_sql or '\\' in create_sql:
+    if create_sql.endswith(&#39;.sql&#39;) or &#39;/&#39; in create_sql or &#39;\\&#39; in create_sql:
         try:
-            with open(create_sql, 'r', encoding='utf-8') as f:
+            with open(create_sql, &#39;r&#39;, encoding=&#39;utf-8&#39;) as f:
                 create_sql = f.read()
         except Exception as e:
-            print(f&quot;错误：无法读取SQL文件 - {e}&quot;, file=sys.stderr)
+            print(f&#34;错误：无法读取SQL文件 - {e}&#34;, file=sys.stderr)
             return 1
     
     # 解析列名
     selected_columns = None
     if args.columns:
-        selected_columns = [col.strip() for col in args.columns.split(',')]
+        selected_columns = [col.strip() for col in args.columns.split(&#39;,&#39;)]
     
     # 解析CREATE TABLE语句
     table_name, columns_dict = parse_create_table(create_sql)
     
     # 如果未指定表名，使用从SQL解析出的表名
     if args.table != table_name and table_name:
-        print(f&quot;警告：SQL中的表名 '{table_name}' 与指定的表名 '{args.table}' 不匹配，将使用指定的表名。&quot;, file=sys.stderr)
+        print(f&#34;警告：SQL中的表名 &#39;{table_name}&#39; 与指定的表名 &#39;{args.table}&#39; 不匹配，将使用指定的表名。&#34;, file=sys.stderr)
         table_name = args.table
     elif not table_name:
         table_name = args.table
@@ -252,11 +237,10 @@ def main():
     print(select_sql)
     return 0
 
-if __name__ == '__main__':
+if __name__ == &#39;__main__&#39;:
     sys.exit(main())
-
 </code></pre><h2 id="执行">执行：</h2>
-<pre><code># 基本用法
+<pre tabindex="0"><code># 基本用法
 python3.9 generate_insert_sql.py --table 表名 --create-sql /path/to/create_table.sql 
 
 # 从文件读取CREATE TABLE语句,生成兼容Oracle的INSERT语句
@@ -268,54 +252,54 @@ python3.9 generate_insert_sql.py --table 表名 --create-sql /path/to/create_tab
 <li>你也可以先生成mysql的insert语句，然后用下面的脚本改：</li>
 </ul>
 <h3 id="把mysql的insert脚本转成oralce兼容格式">把mysql的insert脚本转成oralce兼容格式：</h3>
-<pre><code>#!/bin/bash
+<pre tabindex="0"><code>#!/bin/bash
 
 # 检查参数
 if [ $# -lt 1 ]; then
-    echo &quot;用法: $0 &lt;mysql_sql_file&gt; [output_file]&quot;
+    echo &#34;用法: $0 &lt;mysql_sql_file&gt; [output_file]&#34;
     exit 1
 fi
 
 INPUT_FILE=$1
-OUTPUT_FILE=${2:-&quot;${INPUT_FILE%.sql}_oracle.sql&quot;}
+OUTPUT_FILE=${2:-&#34;${INPUT_FILE%.sql}_oracle.sql&#34;}
 
 # 检查输入文件是否存在
-if [ ! -f &quot;$INPUT_FILE&quot; ]; then
-    echo &quot;错误: 输入文件 '$INPUT_FILE' 不存在&quot;
+if [ ! -f &#34;$INPUT_FILE&#34; ]; then
+    echo &#34;错误: 输入文件 &#39;$INPUT_FILE&#39; 不存在&#34;
     exit 1
 fi
 
-echo &quot;正在将MySQL INSERT语句转换为Oracle格式...&quot;
-echo &quot;输入文件: $INPUT_FILE&quot;
-echo &quot;输出文件: $OUTPUT_FILE&quot;
+echo &#34;正在将MySQL INSERT语句转换为Oracle格式...&#34;
+echo &#34;输入文件: $INPUT_FILE&#34;
+echo &#34;输出文件: $OUTPUT_FILE&#34;
 
 # 创建临时文件
 TMP_FILE=$(mktemp)
 
 # 处理MySQL INSERT语句转换为Oracle格式
-cat &quot;$INPUT_FILE&quot; | sed '  
+cat &#34;$INPUT_FILE&#34; | sed &#39;  
 # 将表名转换为大写并移除反引号
 s/INSERT INTO `\([^`]*\)`/INSERT INTO \U\1\E/g
 
 # 处理日期时间格式: 将MySQL格式 YYYY-MM-DD HH:MM:SS 转换为 Oracle格式 TO_DATE()
-s/&quot;\([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\} [0-9]\{2\}:[0-9]\{2\}:[0-9]\{2\}\)&quot;/TO_DATE(&quot;\1&quot;, &quot;YYYY-MM-DD HH24:MI:SS&quot;)/g
+s/&#34;\([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\} [0-9]\{2\}:[0-9]\{2\}:[0-9]\{2\}\)&#34;/TO_DATE(&#34;\1&#34;, &#34;YYYY-MM-DD HH24:MI:SS&#34;)/g
 
 # 处理日期格式: 将MySQL格式 YYYY-MM-DD 转换为 Oracle格式 TO_DATE()
-s/&quot;\([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}\)&quot;/TO_DATE(&quot;\1&quot;, &quot;YYYY-MM-DD&quot;)/g
+s/&#34;\([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}\)&#34;/TO_DATE(&#34;\1&#34;, &#34;YYYY-MM-DD&#34;)/g
 
 # 处理布尔值: 0/1 转换为 0/1
-# 注意: 这里我们保留数字格式，如果需要转为字符串可以修改为 &quot;0&quot;/&quot;1&quot;
-s/,\([0-9]\+\),&quot;\([^&quot;]*\)&quot;,\([0-9]\+\),\([0-9]\+\),/,\1,&quot;\2&quot;,\3,\4,/g
+# 注意: 这里我们保留数字格式，如果需要转为字符串可以修改为 &#34;0&#34;/&#34;1&#34;
+s/,\([0-9]\+\),&#34;\([^&#34;]*\)&#34;,\([0-9]\+\),\([0-9]\+\),/,\1,&#34;\2&#34;,\3,\4,/g
 
 # 处理NULL值，确保格式一致
 s/,NULL)/,NULL)/g
 
 # 添加分号结束每条语句
 s/;$/;/g
-' &gt; &quot;$TMP_FILE&quot;
+&#39; &gt; &#34;$TMP_FILE&#34;
 
 # 添加Oracle特定的设置到输出文件开头
-cat &gt; &quot;$OUTPUT_FILE&quot; &lt;&lt; 'EOL'
+cat &gt; &#34;$OUTPUT_FILE&#34; &lt;&lt; &#39;EOL&#39;
 -- Oracle兼容设置
 SET DEFINE OFF;
 SET VERIFY OFF;
@@ -323,23 +307,22 @@ SET FEEDBACK OFF;
 SET SERVEROUTPUT ON;
 
 BEGIN
-    EXECUTE IMMEDIATE 'PURGE RECYCLEBIN';
+    EXECUTE IMMEDIATE &#39;PURGE RECYCLEBIN&#39;;
 END;
 /
 
 EOL
 
 # 将处理后的内容追加到输出文件
-cat &quot;$TMP_FILE&quot; &gt;&gt; &quot;$OUTPUT_FILE&quot;
+cat &#34;$TMP_FILE&#34; &gt;&gt; &#34;$OUTPUT_FILE&#34;
 
 # 添加提交事务到输出文件结尾
-echo &quot;\n-- 提交事务\nCOMMIT;&quot; &gt;&gt; &quot;$OUTPUT_FILE&quot;
+echo &#34;\n-- 提交事务\nCOMMIT;&#34; &gt;&gt; &#34;$OUTPUT_FILE&#34;
 
 # 清理临时文件
-rm -f &quot;$TMP_FILE&quot;
+rm -f &#34;$TMP_FILE&#34;
 
-echo &quot;转换完成! Oracle兼容的SQL已保存到: $OUTPUT_FILE&quot;
-
+echo &#34;转换完成! Oracle兼容的SQL已保存到: $OUTPUT_FILE&#34;
 </code></pre><ul>
 <li>这是个非常轻量化的临时数据同步方法</li>
 <li>快速而简洁</li>
@@ -364,9 +347,8 @@ echo &quot;转换完成! Oracle兼容的SQL已保存到: $OUTPUT_FILE&quot;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

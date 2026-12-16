@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL创建远程链接服务器LinkServer步骤</span></h1>
@@ -90,7 +75,7 @@
 <ul>
 <li>执行<code>show engines;</code></li>
 </ul>
-<pre><code>
+<pre tabindex="0"><code>
 mysql&gt; show engines;
 +--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
 | Engine             | Support | Comment                                                        | Transactions | XA   | Savepoints |
@@ -106,12 +91,11 @@ mysql&gt; show engines;
 | ARCHIVE            | YES     | Archive storage engine                                         | NO           | NO   | NO         |
 +--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
 9 rows in set (0.35 sec)
-
 </code></pre><h3 id="情况1-没有federated这个引擎">情况1: 没有FEDERATED这个引擎</h3>
 <ul>
 <li>处理：安装FEDERATED插件</li>
 </ul>
-<pre><code>install plugin federated soname 'ha_federated.so';
+<pre tabindex="0"><code>install plugin federated soname &#39;ha_federated.so&#39;;
 
 show plugin;
 
@@ -124,11 +108,11 @@ show engines;
 <li>在[mysqld]这一段里加上FEDERATED</li>
 <li>示例：</li>
 </ul>
-<pre><code>...
+<pre tabindex="0"><code>...
 
 [mysqld]
 federated
-default-time_zone = '+8:00'
+default-time_zone = &#39;+8:00&#39;
 character_set_server = utf8mb4
 ... ...
 </code></pre><ul>
@@ -138,7 +122,7 @@ character_set_server = utf8mb4
 <ul>
 <li>这种情况就表示环境已就绪，可以创建linkserver了</li>
 </ul>
-<pre><code>mysql&gt; show engines;
+<pre tabindex="0"><code>mysql&gt; show engines;
 +--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
 | Engine             | Support | Comment                                                        | Transactions | XA   | Savepoints |
 +--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
@@ -152,38 +136,36 @@ character_set_server = utf8mb4
 | PERFORMANCE_SCHEMA | YES     | Performance Schema                                             | NO           | NO   | NO         |
 | FEDERATED          | YES     | Federated MySQL storage engine                                 | NO           | NO   | NO         |
 +--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
-
 </code></pre><h2 id="创建链接服务器">创建链接服务器</h2>
 <ul>
 <li>创建linkserver的语法比较简单，如果是mysql到mysql</li>
 </ul>
-<pre><code>
+<pre tabindex="0"><code>
 CREATE SERVER {servername}
 FOREIGN DATA WRAPPER mysql
-OPTIONS (HOST '{远程域名或ip}',PORT {端口号},DATABASE ' {dbname}',USER '{用户名}', PASSWORD '{密码}');
+OPTIONS (HOST &#39;{远程域名或ip}&#39;,PORT {端口号},DATABASE &#39; {dbname}&#39;,USER &#39;{用户名}&#39;, PASSWORD &#39;{密码}&#39;);
 
 # 示例：
 
 CREATE SERVER my02testdb
 FOREIGN DATA WRAPPER mysql
-OPTIONS (HOST '172.10.2.02',PORT 3308,DATABASE 'testdb',USER 'testdb_reader', PASSWORD 'Abcde.123456');
+OPTIONS (HOST &#39;172.10.2.02&#39;,PORT 3308,DATABASE &#39;testdb&#39;,USER &#39;testdb_reader&#39;, PASSWORD &#39;Abcde.123456&#39;);
 </code></pre><h2 id="使用链接服务器">使用链接服务器</h2>
 <ul>
 <li>需要在本地建一张映射表</li>
 <li>建议的使用方式如下：</li>
 </ul>
-<pre><code>
+<pre tabindex="0"><code>
 create database dbremote;
 use dbremote;
 
-create table t1(`id` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `user_no` varchar(50) NOT NULL DEFAULT '' COMMENT '用户工号',
-  `user_name` varchar(50) NOT NULL DEFAULT '' COMMENT '用户姓名',
-    `creation_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `modified_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+create table t1(`id` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT &#39;id&#39;,
+  `user_no` varchar(50) NOT NULL DEFAULT &#39;&#39; COMMENT &#39;用户工号&#39;,
+  `user_name` varchar(50) NOT NULL DEFAULT &#39;&#39; COMMENT &#39;用户姓名&#39;,
+    `creation_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT &#39;创建时间&#39;,
+  `modified_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT &#39;修改时间&#39;,
   PRIMARY KEY (`id`) 
-)  ENGINE=FEDERATED CONNECTION='my02testdb';
-
+)  ENGINE=FEDERATED CONNECTION=&#39;my02testdb&#39;;
 </code></pre><ul>
 <li>注意这里的t1表和远程服务器上的t1表结构最好是相同的，可以少字段，不能多字段</li>
 </ul>
@@ -215,9 +197,8 @@ create table t1(`id` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">利用OracleGoldenGate(ogg) 从Oracle同步数据到MySQL</span></h1>
@@ -73,18 +58,16 @@
   <main>
     <h2 id="案例a增加增量同步">案例A：增加增量同步</h2>
 <h3 id="1增加extract进程">1.增加extract进程</h3>
-<pre><code>dblogin userid GOLDENGATE@{{ Oracle server url }},password {{ Oracle Password }}
+<pre tabindex="0"><code>dblogin userid GOLDENGATE@{{ Oracle server url }},password {{ Oracle Password }}
 register extract E02 database
 add extract E02,integrated tranlog, begin now
 add EXTTRAIL /data/ogg19oracle/dirdat/eb, extract E02,MEGABYTES 100
 add schematrandata {{ oracle.Schema }}
-
-
 </code></pre><h4 id="编辑ogg文件">编辑ogg文件</h4>
 <ul>
 <li>vim /data/ogg19oracle/dirprm/e02.prm</li>
 </ul>
-<pre><code>extract e02
+<pre tabindex="0"><code>extract e02
 setenv (NLS_LANG=AMERICAN_AMERICA.ZHS16GBK)
 userid GOLDENGATE@{{ Oracle server url }},password {{ Oracle Password }}
 exttrail /data/ogg19oracle/dirdat/eb
@@ -94,22 +77,19 @@ NOCOMPRESSDELETES
 NOCOMPRESSUPDATES
 table {{ SCOTT.AAAA }};
 table {{ SCOTT.BBBB }};
-
 </code></pre><h3 id="2增加pump进程">2.增加pump进程</h3>
-<pre><code>
+<pre tabindex="0"><code>
 add extract p02 exttrailsource /data/ogg19oracle/dirdat/eb
 add rmttrail /data/ogg19mysql/dirdat/eb, extract p02
-
 </code></pre><h3 id="3增加replicat进程">3.增加replicat进程</h3>
-<pre><code>dblogin sourcedb goldengate@{{ MySQL server url }}, userid ogg,password {{ MySQL server password }}
+<pre tabindex="0"><code>dblogin sourcedb goldengate@{{ MySQL server url }}, userid ogg,password {{ MySQL server password }}
 add checkpointtable goldengate.checkpoint
 add replicat r02,exttrail /data/ogg19mysql/dirdat/eb,checkpointtable goldengate.checkpoint
-
 </code></pre><h4 id="编辑rep参数">编辑rep参数</h4>
 <ul>
 <li>vim /data/ogg19mysql/dirprm/r02.prm</li>
 </ul>
-<pre><code> #mysql rep 参数文件写入
+<pre tabindex="0"><code> #mysql rep 参数文件写入
 replicat r02
 targetdb goldengate@{{ MySQL server url }}, userid ogg,password {{ MySQL server password }}
 sourcedefs /data/ogg19mysql/dirdef/ora_to_my_r02.def override
@@ -120,7 +100,7 @@ MAP {{ SCOTT.BBBB }} ,target {{ mytest.bbbb }};
 <ul>
 <li>vim /data/ogg19oracle/dirprm/ora_to_my_r02.prm</li>
 </ul>
-<pre><code>defsfile /data/ogg19mysql/dirdef/ora_to_my_r02.def
+<pre tabindex="0"><code>defsfile /data/ogg19mysql/dirdef/ora_to_my_r02.def
 userid GOLDENGATE@{{ Oracle server url }},password {{ Oracle Password }}
 table {{ SCOTT.AAAA }};
 table {{ SCOTT.BBBB }};
@@ -130,7 +110,7 @@ table {{ SCOTT.BBBB }};
 <ul>
 <li>vim /data/ogg19oracle/dirprm/E02_in.prm</li>
 </ul>
-<pre><code>
+<pre tabindex="0"><code>
 extract E02_in
 userid GOLDENGATE@{{ Oracle server url }},password {{ Oracle Password }}
 rmthost {{ ogg oracle serverip }},mgrport 7869,COMPRESS
@@ -139,30 +119,26 @@ reportcount every 60 seconds, rate
 table {{ SCOTT.AAAA }};
 table {{ SCOTT.BBBB }};
 </code></pre><h4 id="增加进程">增加进程</h4>
-<pre><code>add extract E02_in,SourceisTable
+<pre tabindex="0"><code>add extract E02_in,SourceisTable
 start E02_in
-
 </code></pre><h3 id="2订阅进程">2.订阅进程</h3>
 <h4 id="编辑param-1">编辑param</h4>
 <ul>
 <li>vim /data/ogg19mysql/dirprm/r02_in.prm</li>
 </ul>
-<pre><code>replicat r02_in
+<pre tabindex="0"><code>replicat r02_in
 targetdb goldengate@{{ MySQL server url }}, userid ogg,password {{ MySQL server password }}
 sourcedefs /data/ogg19mysql/dirdef/ora_to_my_r02.def override
 discardfile /data/ogg19mysql/dirrpt/r02_in.dsc,append,megabytes 1024
 MAP {{ SCOTT.AAAA }} ,target {{ mytest.aaaa }};
 MAP {{ SCOTT.BBBB }} ,target {{ mytest.bbbb }};
-
-
 </code></pre><h4 id="增加进程-1">增加进程</h4>
-<pre><code>dblogin sourcedb goldengate@{{ MySQL server url }}, userid ogg,password {{ MySQL server password }}
+<pre tabindex="0"><code>dblogin sourcedb goldengate@{{ MySQL server url }}, userid ogg,password {{ MySQL server password }}
 add replicat r02_in,exttrail /data/ogg19mysql/dirdat/sb,NODBCHECKPOINT
 start r02_in
 </code></pre><h3 id="3验证">3.验证</h3>
-<pre><code>select count(*) from  {{ mytest.aaaa }};
+<pre tabindex="0"><code>select count(*) from  {{ mytest.aaaa }};
 select count(*) from  {{ mytest.bbbb }};
-
 </code></pre><h2 id="常见错误">常见错误：</h2>
 <h3 id="sql-error-1062-mapping--to--sql-error-1062duplicate-entry-for-key">SQL error 1062 mapping  to  [SQL error 1062]Duplicate entry for key</h3>
 <ul>
@@ -189,9 +165,8 @@ select count(*) from  {{ mytest.bbbb }};
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

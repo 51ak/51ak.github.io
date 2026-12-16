@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL复制故障修复_无主键表大事务卡住</span></h1>
@@ -96,7 +81,7 @@
 <li>从上面的现象卡，基本上可以推断是大事务卡住了，</li>
 <li>我看的时候法爷已经把relaylog解出来了，也很明显的看到有很多的delete。</li>
 <li>根据以上推断我们去主库上查时间点的日志，发现了：</li>
-<li>一个SQL是 delete from t1 where c1=''  删除了65万行数据
+<li>一个SQL是 delete from t1 where c1=&rsquo;&rsquo;  删除了65万行数据
 于是问题定位：<strong>生产环境的windows机器上有同事用navicat删除了线上MySQL的数据。</strong></li>
 </ul>
 <p>简单的一个SQL ，但是因为一些原因综合在一起引起了雪崩</p>
@@ -117,18 +102,18 @@
 <h2 id="3问题修复">3.问题修复</h2>
 <p>共有3个从节点，我和另外两个DBA用了三种不同的方式来修复</p>
 <h2 id="方法一我用的方法就很暴力的在从库上reset-master-再set-跳过这个事务">方法一：我用的方法，就很暴力的在从库上reset master 再set 跳过这个事务</h2>
-<pre><code>use db_test;
+<pre tabindex="0"><code>use db_test;
 truncate table t1;
 stop slave ;
 reset master;
-set @@GLOBAL.GTID_PURGED='59939d78-de2d-11eb-ac46-e43d1a074d20:16020676'
+set @@GLOBAL.GTID_PURGED=&#39;59939d78-de2d-11eb-ac46-e43d1a074d20:16020676&#39;
 start slave;
 </code></pre><h2 id="方法二法爷用了相对温和的方法模拟一个事务的方法">方法二：法爷用了相对温和的方法，模拟一个事务的方法。</h2>
-<pre><code>use db_test;
+<pre tabindex="0"><code>use db_test;
 stop slave;
-SET gtid_next='59939d78-de2d-11eb-ac46-e43d1a074d20:16020676'
+SET gtid_next=&#39;59939d78-de2d-11eb-ac46-e43d1a074d20:16020676&#39;
 truncate table t1;
-SET  gtid_next='automatic';
+SET  gtid_next=&#39;automatic&#39;;
 start slave;
 </code></pre><p>我和法爷讨论了一下，相对来说这个是更安全的方法。保证了事务的连续，偷换了一个事务的内容</p>
 <h2 id="方法三波哥用从主节点拉全备还原">方法三：波哥用从主节点拉全备还原</h2>
@@ -155,9 +140,8 @@ start slave;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

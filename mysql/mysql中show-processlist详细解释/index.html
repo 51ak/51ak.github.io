@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL中show processlist详细解释</span></h1>
@@ -93,46 +78,46 @@
     <h2 id="0概况">0.概况</h2>
 <p>MySQL执行SHOW PROCESSLIST命令后，显示的各个字段的含义如下所示：</p>
 <table>
-<thead>
-<tr>
-<th style="text-align:left">列</th>
-<th style="text-align:left">说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">id</td>
-<td style="text-align:left">一个标识，要kill一个语句的时候有用。</td>
-</tr>
-<tr>
-<td style="text-align:left">user</td>
-<td style="text-align:left">显示当前用户</td>
-</tr>
-<tr>
-<td style="text-align:left">host</td>
-<td style="text-align:left">这条语句是从那个服务器的哪个端口上发出的，可以用来追踪出问题语句的用户</td>
-</tr>
-<tr>
-<td style="text-align:left">db</td>
-<td style="text-align:left">当前连接连接使用哪个数据库</td>
-</tr>
-<tr>
-<td style="text-align:left">command</td>
-<td style="text-align:left">显示当前连接的执行的命令，一般就是休眠（sleep），查询（query），连接（connect）</td>
-</tr>
-<tr>
-<td style="text-align:left">time</td>
-<td style="text-align:left">状态持续的时间，单位是秒。</td>
-</tr>
-<tr>
-<td style="text-align:left">state</td>
-<td style="text-align:left">当前连接的sql语句的状态，很重要的列</td>
-</tr>
-<tr>
-<td style="text-align:left">info</td>
-<td style="text-align:left">sql语句。</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th style="text-align: left">列</th>
+					<th style="text-align: left">说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">id</td>
+					<td style="text-align: left">一个标识，要kill一个语句的时候有用。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">user</td>
+					<td style="text-align: left">显示当前用户</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">host</td>
+					<td style="text-align: left">这条语句是从那个服务器的哪个端口上发出的，可以用来追踪出问题语句的用户</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">db</td>
+					<td style="text-align: left">当前连接连接使用哪个数据库</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">command</td>
+					<td style="text-align: left">显示当前连接的执行的命令，一般就是休眠（sleep），查询（query），连接（connect）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">time</td>
+					<td style="text-align: left">状态持续的时间，单位是秒。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">state</td>
+					<td style="text-align: left">当前连接的sql语句的状态，很重要的列</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">info</td>
+					<td style="text-align: left">sql语句。</td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="1详细说明">1.详细说明</h2>
 <h3 id="id">id</h3>
@@ -185,7 +170,7 @@
 <h3 id="info">info</h3>
 <p>SQL语句</p>
 <h3 id="实际dba工作中如果要更明细的信息或分类一般用以下命令">实际DBA工作中，如果要更明细的信息或分类，一般用以下命令</h3>
-<pre><code>## 查看当前正在执行的SQL数，超过10个，就应该要重视了，可能有问题
+<pre tabindex="0"><code>## 查看当前正在执行的SQL数，超过10个，就应该要重视了，可能有问题
 Select count(*) from information_schema.processlist where info is not null;
 
 #查看正在执行的SQL详细
@@ -200,18 +185,18 @@ from information_schema.processlist
 group by  User,Host,db
 
 #按主机/ip汇总
-SELECT USER,DB,SUBSTRING_INDEX(HOST,':',1) AS IP,COUNT(1) AS Total FROM INFORMATION_SCHEMA.PROCESSLIST
-where user not in ('replication','system user') AND HOST NOT LIKE '127.0.0.1%'
+SELECT USER,DB,SUBSTRING_INDEX(HOST,&#39;:&#39;,1) AS IP,COUNT(1) AS Total FROM INFORMATION_SCHEMA.PROCESSLIST
+where user not in (&#39;replication&#39;,&#39;system user&#39;) AND HOST NOT LIKE &#39;127.0.0.1%&#39;
 GROUP BY IP,DB,USER ORDER BY Total DESC;
 
 #指定db的ip
-SELECT USER,DB,SUBSTRING_INDEX(HOST,':',1) AS IP,COUNT(1) AS Total FROM INFORMATION_SCHEMA.PROCESSLIST
-where db='abc'
+SELECT USER,DB,SUBSTRING_INDEX(HOST,&#39;:&#39;,1) AS IP,COUNT(1) AS Total FROM INFORMATION_SCHEMA.PROCESSLIST
+where db=&#39;abc&#39;
 GROUP BY IP,DB,USER ORDER BY Total DESC;
 
 #按来源Ip汇总
-SELECT  SUBSTRING_INDEX(HOST,':',1) AS IP,COUNT(1) AS Total FROM INFORMATION_SCHEMA.PROCESSLIST
-whereuser not in ('replication','system user') AND HOST NOT LIKE '127.0.0.1%'
+SELECT  SUBSTRING_INDEX(HOST,&#39;:&#39;,1) AS IP,COUNT(1) AS Total FROM INFORMATION_SCHEMA.PROCESSLIST
+whereuser not in (&#39;replication&#39;,&#39;system user&#39;) AND HOST NOT LIKE &#39;127.0.0.1%&#39;
 GROUP BY IP ORDER BY Total DESC;
 </code></pre>
     <a href="/"> >> Home</a>
@@ -233,9 +218,8 @@ GROUP BY IP ORDER BY Total DESC;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

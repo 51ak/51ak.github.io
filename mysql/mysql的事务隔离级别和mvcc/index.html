@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL的事务隔离和MVCC</span></h1>
@@ -128,30 +113,28 @@
 <li>事务隔离级别:REPEATABLE-READ  (默认隔离级别)</li>
 </ul>
 <h3 id="建一张表dboopuser并insert几条数据">建一张表dboopuser并insert几条数据</h3>
-<pre><code>drop table dboopuser;
+<pre tabindex="0"><code>drop table dboopuser;
 create table dboopuser(
 userid int unsigned  not null primary key ,
 age smallint unsigned not null  default 0,
-username varchar(20) not null default '',
-userimg varchar(255) not null default ''
-) ENGINE=InnoDB  COMMENT='测试user表--用于mvcc测试20220727' ;
+username varchar(20) not null default &#39;&#39;,
+userimg varchar(255) not null default &#39;&#39;
+) ENGINE=InnoDB  COMMENT=&#39;测试user表--用于mvcc测试20220727&#39; ;
 
 
-insert into dboopuser(userid,age,username,userimg) values(9527,25,'cccccccccc','http://www.dboop.com/img/user/2002_innodbtrx_527.jpg');
-insert into dboopuser(userid,age,username,userimg) values(9528,15,'dddddddddddddd','http://www.dboop.com/img/user/2002_innodbtrx_528.jpg');
-insert into dboopuser(userid,age,username,userimg) values(9529,25,'eeeeeeeeeeeeeeeee','http://www.dboop.com/img/user/2002_innodbtrx_529.jpg');
-insert into dboopuser(userid,age,username,userimg) values(9530,26,'zhangsan01','http://www.dboop.com/img/user/2002_innodbtrx_530.jpg');
-insert into dboopuser(userid,age,username,userimg) values(9531,27,'zhangsan02','http://www.dboop.com/img/user/2002_innodbtrx_531.jpg');
-insert into dboopuser(userid,age,username,userimg) values(9532,28,'zhangsan03','http://www.dboop.com/img/user/2002_innodbtrx_532.jpg');
-insert into dboopuser(userid,age,username,userimg) values(9533,29,'zhangsan04','http://www.dboop.com/img/user/2002_innodbtrx_533.jpg');
-insert into dboopuser(userid,age,username,userimg) values(9534,29,'zhangsan05','http://www.dboop.com/img/user/2002_innodbtrx_534.jpg');
-insert into dboopuser(userid,age,username,userimg) values(9535,29,'zhangsan06','http://www.dboop.com/img/user/2002_innodbtrx_535.jpg');
-
-
+insert into dboopuser(userid,age,username,userimg) values(9527,25,&#39;cccccccccc&#39;,&#39;http://www.dboop.com/img/user/2002_innodbtrx_527.jpg&#39;);
+insert into dboopuser(userid,age,username,userimg) values(9528,15,&#39;dddddddddddddd&#39;,&#39;http://www.dboop.com/img/user/2002_innodbtrx_528.jpg&#39;);
+insert into dboopuser(userid,age,username,userimg) values(9529,25,&#39;eeeeeeeeeeeeeeeee&#39;,&#39;http://www.dboop.com/img/user/2002_innodbtrx_529.jpg&#39;);
+insert into dboopuser(userid,age,username,userimg) values(9530,26,&#39;zhangsan01&#39;,&#39;http://www.dboop.com/img/user/2002_innodbtrx_530.jpg&#39;);
+insert into dboopuser(userid,age,username,userimg) values(9531,27,&#39;zhangsan02&#39;,&#39;http://www.dboop.com/img/user/2002_innodbtrx_531.jpg&#39;);
+insert into dboopuser(userid,age,username,userimg) values(9532,28,&#39;zhangsan03&#39;,&#39;http://www.dboop.com/img/user/2002_innodbtrx_532.jpg&#39;);
+insert into dboopuser(userid,age,username,userimg) values(9533,29,&#39;zhangsan04&#39;,&#39;http://www.dboop.com/img/user/2002_innodbtrx_533.jpg&#39;);
+insert into dboopuser(userid,age,username,userimg) values(9534,29,&#39;zhangsan05&#39;,&#39;http://www.dboop.com/img/user/2002_innodbtrx_534.jpg&#39;);
+insert into dboopuser(userid,age,username,userimg) values(9535,29,&#39;zhangsan06&#39;,&#39;http://www.dboop.com/img/user/2002_innodbtrx_535.jpg&#39;);
 </code></pre><h3 id="初始状态">初始状态</h3>
 <h4 id="文件信息">文件信息</h4>
 <p>我们在文件系统中看到data目录多了一个<code>dboopuser.ibd</code>文件</p>
-<pre><code>ll /data/mysql3406/data/dboop_test
+<pre tabindex="0"><code>ll /data/mysql3406/data/dboop_test
 total 80
 -rw-r----- 1 mysql mysql 114688 Jul 28 20:19 dboopuser.ibd
 </code></pre><p>注意这里的文件大小：<!-- raw HTML omitted -->114688<!-- raw HTML omitted -->  用它除以16384（16k) 刚好等于 <!-- raw HTML omitted -->7<!-- raw HTML omitted --></p>
@@ -172,7 +155,7 @@ total 80
 </ul>
 <h4 id="分析具体的一条record记录">分析具体的一条record记录</h4>
 <p>上面的图上，我们找到了这个想要的9条记录，现在来分析它</p>
-<pre><code>Row:007f,delete_flag:0,min_rec:0,row_id:9527,trx_id:2387,roll_pointer:1,2,225,272,data:(25,cccccccccc..),next_offset:0x58--&gt;0xd7
+<pre tabindex="0"><code>Row:007f,delete_flag:0,min_rec:0,row_id:9527,trx_id:2387,roll_pointer:1,2,225,272,data:(25,cccccccccc..),next_offset:0x58--&gt;0xd7
 Row:00d7,delete_flag:0,min_rec:0,row_id:9528,trx_id:2389,roll_pointer:1,1,226,272,data:(15,dddddddddd..),next_offset:0x5c--&gt;0x133
 Row:0133,delete_flag:0,min_rec:0,row_id:9529,trx_id:2396,roll_pointer:1,1,230,272,data:(25,eeeeeeeeee..),next_offset:0x5f--&gt;0x192
 Row:0192,delete_flag:0,min_rec:0,row_id:9530,trx_id:2398,roll_pointer:1,2,231,272,data:(26,zhangsan01..),next_offset:0x58--&gt;0x1ea
@@ -181,7 +164,6 @@ Row:0242,delete_flag:0,min_rec:0,row_id:9532,trx_id:2406,roll_pointer:1,2,235,27
 Row:029a,delete_flag:0,min_rec:0,row_id:9533,trx_id:2408,roll_pointer:1,1,235,272,data:(29,zhangsan04..),next_offset:0x58--&gt;0x2f2
 Row:02f2,delete_flag:0,min_rec:0,row_id:9534,trx_id:2410,roll_pointer:1,2,236,272,data:(29,zhangsan05..),next_offset:0x58--&gt;0x34a
 Row:034a,delete_flag:0,min_rec:0,row_id:9535,trx_id:2412,roll_pointer:1,1,236,272,data:(29,zhangsan06..),next_offset:-0x2da--&gt;0x0
-
 </code></pre><p>需要记住以下几个关键的信息</p>
 <ul>
 <li>delete_flag:是否删除</li>
@@ -274,7 +256,7 @@ Row:034a,delete_flag:0,min_rec:0,row_id:9535,trx_id:2412,roll_pointer:1,1,236,27
 <h2 id="实例演示rr级别">实例演示（RR级别）</h2>
 <h3 id="初始状态-1">初始状态</h3>
 <p>我们来看真实的<code>dboopuser</code>这张表的情况</p>
-<pre><code>mysql&gt; select * from dboopuser;
+<pre tabindex="0"><code>mysql&gt; select * from dboopuser;
 +--------+-----+-------------------+------------------------------------------------------+
 | userid | age | username          | userimg                                              |
 +--------+-----+-------------------+------------------------------------------------------+
@@ -303,7 +285,7 @@ Row:034a,delete_flag:0,min_rec:0,row_id:9535,trx_id:2412,roll_pointer:1,1,236,27
 </code></pre><h3 id="测试步骤1">测试步骤1</h3>
 <h4 id="线程1beginselect--from-dboopuser">线程1：begin；select * from dboopuser;</h4>
 <p>返回结果：</p>
-<pre><code>mysql&gt; begin;
+<pre tabindex="0"><code>mysql&gt; begin;
 Query OK, 0 rows affected (0.00 sec)
 
 mysql&gt; select * from dboopuser;
@@ -338,10 +320,9 @@ show engine innodb status \G
 TRANSACTIONS
 ------------
 Trx id counter 2431
-
 </code></pre><h4 id="线程2beginupdate-dboopuser-set-age35-where-userid9528commit">线程2：begin;update dboopuser set age=35 where userid=9528;commit;</h4>
 <p>返回结果：</p>
-<pre><code>mysql&gt; begin;
+<pre tabindex="0"><code>mysql&gt; begin;
 Query OK, 0 rows affected (0.00 sec)
 
 mysql&gt; update dboopuser set age=35 where userid=9528;
@@ -358,10 +339,9 @@ mysql&gt; select TRX_ID from INFORMATION_SCHEMA.INNODB_TRX where TRX_MYSQL_THREA
 
 mysql&gt; commit;
 Query OK, 0 rows affected (0.02 sec)
-
 </code></pre><h4 id="线程3依次执行-beginselectupdatedeleteselect但不commit">线程3:依次执行 begin;select/update/delete/select，但不commit</h4>
 <p>返回结果：</p>
-<pre><code>mysql&gt; begin;
+<pre tabindex="0"><code>mysql&gt; begin;
 Query OK, 0 rows affected (0.00 sec)
 
 mysql&gt; select * from dboopuser;
@@ -380,7 +360,7 @@ mysql&gt; select * from dboopuser;
 +--------+-----+-------------------+------------------------------------------------------+
 9 rows in set (0.00 sec)
 
-mysql&gt; update dboopuser set username='aaaaaa' where userid=9529;
+mysql&gt; update dboopuser set username=&#39;aaaaaa&#39; where userid=9529;
 Query OK, 1 row affected (0.00 sec)
 Rows matched: 1  Changed: 1  Warnings: 0
 
@@ -401,10 +381,9 @@ mysql&gt; select * from dboopuser;
 |   9535 |  29 | zhangsan06     | http://www.dboop.com/img/user/2002_innodbtrx_535.jpg |
 +--------+-----+----------------+------------------------------------------------------+
 8 rows in set (0.00 sec)
-
 </code></pre><h4 id="线程1再次执行select--from-dboopuser">线程1：再次执行select * from dboopuser;</h4>
 <p>返回结果：</p>
-<pre><code>
+<pre tabindex="0"><code>
 mysql&gt; select * from dboopuser;
 +--------+-----+-------------------+------------------------------------------------------+
 | userid | age | username          | userimg                                              |
@@ -420,7 +399,6 @@ mysql&gt; select * from dboopuser;
 |   9535 |  29 | zhangsan06        | http://www.dboop.com/img/user/2002_innodbtrx_535.jpg |
 +--------+-----+-------------------+------------------------------------------------------+
 9 rows in set (0.00 sec)
-
 </code></pre><h3 id="真实存储分析">真实存储分析</h3>
 <h4 id="图解">图解：</h4>
 <p><img src="/img/2022/innodb_mvcc05.png" alt="innodb_mvcc05"></p>
@@ -464,9 +442,8 @@ mysql&gt; select * from dboopuser;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

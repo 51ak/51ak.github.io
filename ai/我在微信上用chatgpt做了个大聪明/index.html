@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">我在微信上用chatGPT做了个大聪明</span></h1>
@@ -146,15 +131,15 @@
 <ul>
 <li>把问题写出来，然后 @大聪明。等个几十秒大聪明调用GPT3.5接口后（确实是慢哈&hellip;）。就会出来回复你。例如：</li>
 </ul>
-<pre><code>@大聪明 帮我写一封欢迎新同学的邮件
+<pre tabindex="0"><code>@大聪明 帮我写一封欢迎新同学的邮件
 </code></pre><ul>
 <li>如果想体验GPT-4 可以@gpt4 开头，大聪明也会回答的，不过会用GPT-4接口回复。例如：</li>
 </ul>
-<pre><code>@gpt4 帮我写一封欢迎新同学的邮件
+<pre tabindex="0"><code>@gpt4 帮我写一封欢迎新同学的邮件
 </code></pre><ul>
 <li>如果想体验文心一言 可以@文心一言 开头，大聪明也会用文心一言回答。例如：</li>
 </ul>
-<pre><code>@文心一言 帮我写一封欢迎新同学的邮件
+<pre tabindex="0"><code>@文心一言 帮我写一封欢迎新同学的邮件
 </code></pre><ul>
 <li>需要注意的理GPT-4接口借用了微软New Bing的壳，所以反应更慢，稳定性也差一些。如果不是想要最新的数据，建议用@大聪明</li>
 </ul>
@@ -163,7 +148,7 @@
 <li>会话会自动关联上下文，不同的人在群里提问的问题，对机器人来说，是一个人在问（这个不好理解，倒也不重要）</li>
 <li>跟大聪明的对话中，如果同样的问题在与最近5条提问重复了，会被当成重复问题丢弃，这个需要格外注意，例如</li>
 </ul>
-<pre><code>A提问：@大聪明 请帮我写一篇800 字的小作文，关于春游的。
+<pre tabindex="0"><code>A提问：@大聪明 请帮我写一篇800 字的小作文，关于春游的。
 @大聪明回复：....
 
 A提问：@大聪明 继续
@@ -210,9 +195,8 @@ A提问：@大聪明 继续
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

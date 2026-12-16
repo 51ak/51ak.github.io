@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">不要再让时间溜走了，让AI来管理你的时间！</span></h1>
@@ -100,12 +85,12 @@
 <li>然后要求AI返回这个工作项的分类</li>
 <li>prompt如下：</li>
 </ul>
-<pre><code>work_prompt=f&quot;&quot;&quot;&quot;工作内容&quot;和[工作分类]的对应关系如下:
+<pre tabindex="0"><code>work_prompt=f&#34;&#34;&#34;&#34;工作内容&#34;和[工作分类]的对应关系如下:
             {contentstr}
 
             请在以下分类中:{typestr}
-            为 &quot; %s &quot; 选择一个分类
-            &quot;&quot;&quot;
+            为 &#34; %s &#34; 选择一个分类
+            &#34;&#34;&#34;
 </code></pre><h2 id="得到的报表">得到的报表</h2>
 <ul>
 <li>我们说每天的，每个人的工作内容，是无规律的：信息</li>
@@ -140,9 +125,8 @@
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

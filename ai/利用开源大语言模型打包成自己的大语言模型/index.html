@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">利用开源大语言模型打包成自己的大语言模型</span></h1>
@@ -105,42 +90,40 @@
 <ul>
 <li>步骤1.下载开源模型</li>
 </ul>
-<pre><code>wget &quot;https://huggingface.co/shenzhi-wang/Llama3-8B-Chinese-Chat-GGUF-8bit/blob/main/Llama3-8B-Chinese-Chat-q8.gguf&quot;&quot;
+<pre tabindex="0"><code>wget &#34;https://huggingface.co/shenzhi-wang/Llama3-8B-Chinese-Chat-GGUF-8bit/blob/main/Llama3-8B-Chinese-Chat-q8.gguf&#34;&#34;
 ll -h 
 -rw-r--r-- 1 root root 8.0G Apr 21 10:21 Llama3-8B-Chinese-Chat-q8.gguf
 -rw-r--r-- 1 root root  662 Apr 21 14:57 Modelfile
 </code></pre><ul>
 <li>步骤2.编辑Modelfile</li>
 </ul>
-<pre><code>vim Modelfile
+<pre tabindex="0"><code>vim Modelfile
 
 #类型如下
-FROM &quot;/data/gguf/Llama3-8B-Chinese-Chat-q8.gguf&quot;
-TEMPLATE &quot;&quot;&quot;{{ if .System }}&lt;|start_header_id|&gt;system&lt;|end_header_id|&gt;
+FROM &#34;/data/gguf/Llama3-8B-Chinese-Chat-q8.gguf&#34;
+TEMPLATE &#34;&#34;&#34;{{ if .System }}&lt;|start_header_id|&gt;system&lt;|end_header_id|&gt;
 
 {{ .System }}&lt;|eot_id|&gt;{{ end }}{{ if .Prompt }}&lt;|start_header_id|&gt;user&lt;|end_header_id|&gt;
 
 {{ .Prompt }}&lt;|eot_id|&gt;{{ end }}&lt;|start_header_id|&gt;assistant&lt;|end_header_id|&gt;
 
 {{ .Response }}&lt;|eot_id|&gt;
-&quot;&quot;&quot;
+&#34;&#34;&#34;
 PARAMETER num_keep 24
-PARAMETER stop &quot;&lt;|start_header_id|&gt;&quot;
-PARAMETER stop &quot;&lt;|end_header_id|&gt;&quot;
-PARAMETER stop &quot;&lt;|eot_id|&gt;&quot;
-SYSTEM &quot;&quot;&quot;
+PARAMETER stop &#34;&lt;|start_header_id|&gt;&#34;
+PARAMETER stop &#34;&lt;|end_header_id|&gt;&#34;
+PARAMETER stop &#34;&lt;|eot_id|&gt;&#34;
+SYSTEM &#34;&#34;&#34;
 - Think step by step.
 - Be precise, no preamble, get to the point.
 - Always answer in Chinese unless the user is in English.
 - My name is 51ak. 
 - My last training session took place on April 25th, 2024.
-&quot;&quot;&quot;
-
-
+&#34;&#34;&#34;
 </code></pre><ul>
 <li>步骤3: 打包</li>
 </ul>
-<pre><code>ollama create 51akGPT -f &quot;/data/gguf/Modelfile&quot;
+<pre tabindex="0"><code>ollama create 51akGPT -f &#34;/data/gguf/Modelfile&#34;
 </code></pre><ul>
 <li>等待一会，就会出现一个模型，51akGPT</li>
 </ul>
@@ -166,9 +149,8 @@ SYSTEM &quot;&quot;&quot;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

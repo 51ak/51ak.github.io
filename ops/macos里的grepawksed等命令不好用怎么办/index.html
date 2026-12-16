@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MacOS里的grep,sed,awk等命令不好用怎么办</span></h1>
@@ -84,9 +69,9 @@ Classically, sed does not support numeric offsets, forwards or backwards. You&rs
 </blockquote>
 <h2 id="解决">解决</h2>
 <h3 id="使用以下命令安装gnu命令套件">使用以下命令安装GNU命令套件：</h3>
-<pre><code>brew install coreutils
+<pre tabindex="0"><code>brew install coreutils
 </code></pre><h3 id="使用以下命令安装gnu-sed">使用以下命令安装gnu-sed：</h3>
-<pre><code>brew install gnu-sed --with-default-names
+<pre tabindex="0"><code>brew install gnu-sed --with-default-names
 </code></pre><h3 id="以上命令安装的gnu套件的命令都是带有g前缀的">以上命令安装的gnu套件的命令都是带有g前缀的</h3>
 <ul>
 <li>gcat &ndash;&gt; linux里的cat</li>
@@ -96,10 +81,10 @@ Classically, sed does not support numeric offsets, forwards or backwards. You&rs
 <li>&hellip;</li>
 </ul>
 <h3 id="如果想直接代替不输入g前缀则">如果想直接代替，不输入g前缀则</h3>
-<pre><code>vim .bash_profile 
+<pre tabindex="0"><code>vim .bash_profile 
 加上
-export PATH=&quot;/usr/local/opt/coreutils/libexec/gnubin:$PATH&quot;
-export MANPATH=&quot;/usr/local/opt/coreutils/libexec/gnuman:$MANPATH&quot;
+export PATH=&#34;/usr/local/opt/coreutils/libexec/gnubin:$PATH&#34;
+export MANPATH=&#34;/usr/local/opt/coreutils/libexec/gnuman:$MANPATH&#34;
 </code></pre><p>然后source一下。</p>
 <h2 id="意外处理">意外处理</h2>
 <ul>
@@ -128,9 +113,8 @@ export MANPATH=&quot;/usr/local/opt/coreutils/libexec/gnuman:$MANPATH&quot;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

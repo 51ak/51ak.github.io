@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">Centos7安装minnconda和常用命令</span></h1>
@@ -78,20 +63,17 @@
 <li><img src="/img/2024/071000000071141726207482.png" alt="minnconda下载页"></li>
 <li>这里演示的是x86服务器</li>
 </ul>
-<pre><code>mkdir -p ~/miniconda3
+<pre tabindex="0"><code>mkdir -p ~/miniconda3
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
 bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
 rm ~/miniconda3/miniconda.sh
-
-
 </code></pre><h2 id="使用">使用</h2>
 <h3 id="常用命令">常用命令</h3>
 <ul>
 <li>验证安装</li>
 </ul>
-<pre><code>source ~/miniconda3/bin/activate
+<pre tabindex="0"><code>source ~/miniconda3/bin/activate
 conda --version
-
 </code></pre><ul>
 <li>安装包</li>
 </ul>
@@ -153,7 +135,7 @@ conda --version
 <blockquote>
 <p><code>conda create --name makeimg python=3.12</code></p>
 </blockquote>
-<pre><code>The following packages will be downloaded:
+<pre tabindex="0"><code>The following packages will be downloaded:
 
     package                    |            build
     ---------------------------|-----------------
@@ -237,19 +219,19 @@ Executing transaction: done
 <li>如果不需要minnconda可以直接安装python3</li>
 </ul>
 <h3 id="准备工作">准备工作</h3>
-<pre><code>yum groupinstall -y &quot;Development Tools&quot;
+<pre tabindex="0"><code>yum groupinstall -y &#34;Development Tools&#34;
 yum install -y openssl-devel bzip2-devel libffi-devel
 mkdir /usr/local/python312
 </code></pre><h3 id="更新到openssl到11版本">更新到openssl到1.1版本</h3>
 <ul>
 <li>检查</li>
 </ul>
-<pre><code>openssl version
+<pre tabindex="0"><code>openssl version
 OpenSSL 1.0.2k-fips  26 Jan 2017
 </code></pre><ul>
 <li>更新</li>
 </ul>
-<pre><code>wget https://openssl.org/source/old/1.1.1/openssl-1.1.1w.tar.gz
+<pre tabindex="0"><code>wget https://openssl.org/source/old/1.1.1/openssl-1.1.1w.tar.gz
 #如果上面的地址不可用了，到这里找：https://openssl.org/source/old/1.1.1/index.html
 tar -zxvf openssl-1.1.1w.tar.gz
 cd openssl-1.1.1w/
@@ -266,24 +248,24 @@ cd openssl-1.1.1w/
 <ul>
 <li>报错处理：</li>
 </ul>
-<pre><code>ln -s /usr/local/openssl/lib/libssl.so.1.1 /usr/lib64/libssl.so.1.1
+<pre tabindex="0"><code>ln -s /usr/local/openssl/lib/libssl.so.1.1 /usr/lib64/libssl.so.1.1
 ln -s /usr/local/openssl/lib/libcrypto.so.1.1 /usr/lib64/libcrypto.so.1.1
 </code></pre><ul>
 <li>覆盖原版本</li>
 </ul>
-<pre><code>cd /usr/bin/
+<pre tabindex="0"><code>cd /usr/bin/
 mv openssl openssl.bak2024
 ln -s /usr/local/openssl/bin/openssl /usr/bin/openssl
 </code></pre><ul>
 <li>验证</li>
 <li><code>openssl version</code></li>
 </ul>
-<pre><code>openssl version
+<pre tabindex="0"><code>openssl version
 OpenSSL 1.1.1w  11 Sep 2023
 
 # 成功
 </code></pre><h3 id="安装python312">安装python3.12</h3>
-<pre><code>cd /usr/local/python312
+<pre tabindex="0"><code>cd /usr/local/python312
 wget https://www.python.org/ftp/python/3.12.6/Python-3.12.6.tar.xz
 tar xvf Python-3.12.6.tar.xz
 cd Python-3.12.6
@@ -318,9 +300,8 @@ pip3 install --upgrade pip -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

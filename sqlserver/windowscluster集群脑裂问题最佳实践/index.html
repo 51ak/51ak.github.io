@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">windowsCluster集群脑裂问题最佳实践</span></h1>
@@ -80,11 +65,11 @@
 </ul>
 <h1 id="错误日志">错误日志</h1>
 <p>从日志上来看，当时应该在这个时段节点dboopawo91和dboopawo92两台服务器发生了网络错误，我们看到在日志中显示，两台服务器互相联不通对方了，所以在他们的日志中显示，由于这些机器都无法联通，所以他们都被从群集中踢出。</p>
-<pre><code>------------------------------------------------------------------------------
+<pre tabindex="0"><code>------------------------------------------------------------------------------
 
 节点dboopawo91报由于网络问题联系上不dboopawo92。
 ---------------------
-11/06/2015          12:13:02 AM         Critical    dboopawo91.server.dboop.com      1135       Microsoft-Windows-FailoverClustering                Node Mgr              NT AUTHORITY\SYSTEM           Cluster node 'dboopawo92' was removed from the active failover cluster membership. The Cluster service on this node may have stopped. This could also be due to the node having lost communication with other active nodes in the failover cluster. Run the Validate a Configuration wizard to check your network configuration. If the condition persists, check for hardware or software errors related to the network adapters on this node. Also check for failures in any other network components to which the node is connected such as hubs, switches, or bridges.                                            
+11/06/2015          12:13:02 AM         Critical    dboopawo91.server.dboop.com      1135       Microsoft-Windows-FailoverClustering                Node Mgr              NT AUTHORITY\SYSTEM           Cluster node &#39;dboopawo92&#39; was removed from the active failover cluster membership. The Cluster service on this node may have stopped. This could also be due to the node having lost communication with other active nodes in the failover cluster. Run the Validate a Configuration wizard to check your network configuration. If the condition persists, check for hardware or software errors related to the network adapters on this node. Also check for failures in any other network components to which the node is connected such as hubs, switches, or bridges.                                            
 
  
 
@@ -96,15 +81,15 @@ Line 12347: 0050dba0.0050b590::2015/11/06-16:06:05.079 INFO  [IM] Marking Route 
 Line 16204: 0050dba0.0050b590::2015/11/06-16:12:54.023 INFO  [IM] Marking Route from 192.168.110.51:~3343~ to 192.168.110.85:~3343~ as down
 Line 12360: 0050dba0.0050da7c::2015/11/06-16:06:05.079 INFO  [CHANNEL fe80::d1be:1295:374e:f3b1%20:~3343~] graceful close, status (of previous failure, may not indicate problem) ERROR_IO_PENDING(997)
 
-Line 12374: 0050dba0.0050da7c::2015/11/06-16:06:05.079 WARN  [PULLER dboopawo91] ReadObject failed with GracefulClose(1226)' because of 'channel to remote endpoint fe80::d1be:1295:374e:f3b1%20:~3343~ is closed'
+Line 12374: 0050dba0.0050da7c::2015/11/06-16:06:05.079 WARN  [PULLER dboopawo91] ReadObject failed with GracefulClose(1226)&#39; because of &#39;channel to remote endpoint fe80::d1be:1295:374e:f3b1%20:~3343~ is closed&#39;
 
-Line 12379: 0050dba0.0050da7c::2015/11/06-16:06:05.079 ERR   [NODE] Node 1: Connection to Node 5 is broken. Reason GracefulClose(1226)' because of 'channel to remote endpoint fe80::d1be:1295:374e:f3b1%20:~3343~ is closed'
+Line 12379: 0050dba0.0050da7c::2015/11/06-16:06:05.079 ERR   [NODE] Node 1: Connection to Node 5 is broken. Reason GracefulClose(1226)&#39; because of &#39;channel to remote endpoint fe80::d1be:1295:374e:f3b1%20:~3343~ is closed&#39;
 
                
 
 节点dboopawo92报由于网络问题联系上不dboopawo91。
 ---------------------
-11/06/2015          12:06:01 AM         Critical    dboopawo92.server.dboop.com      1135       Microsoft-Windows-FailoverClustering                Node Mgr              NT AUTHORITY\SYSTEM           Cluster node 'dboopawo91' was removed from the active failover cluster membership. The Cluster service on this node may have stopped. This could also be due to the node having lost communication with other active nodes in the failover cluster. Run the Validate a Configuration wizard to check your network configuration. If the condition persists, check for hardware or software errors related to the network adapters on this node. Also check for failures in any other network components to which the node is connected such as hubs, switches, or bridges.                                                                           
+11/06/2015          12:06:01 AM         Critical    dboopawo92.server.dboop.com      1135       Microsoft-Windows-FailoverClustering                Node Mgr              NT AUTHORITY\SYSTEM           Cluster node &#39;dboopawo91&#39; was removed from the active failover cluster membership. The Cluster service on this node may have stopped. This could also be due to the node having lost communication with other active nodes in the failover cluster. Run the Validate a Configuration wizard to check your network configuration. If the condition persists, check for hardware or software errors related to the network adapters on this node. Also check for failures in any other network components to which the node is connected such as hubs, switches, or bridges.                                                                           
 
  
 
@@ -119,11 +104,9 @@ Line 21077: 00000c0c.00001f10::2015/11/06-16:12:52.865 INFO  [IM] Marking Route 
 
 Line 19120: 00000c0c.000021c8::2015/11/06-16:06:05.162 INFO  [CHANNEL fe80::d1be:1295:374e:f3b1%19:~33451~] graceful close, status (of previous failure, may not indicate problem) ERROR_IO_PENDING(997)
 
-Line 19124: 00000c0c.000021c8::2015/11/06-16:06:05.162 WARN  [PULLER dboopawo91] ReadObject failed with GracefulClose(1226)' because of 'channel to remote endpoint fe80::d1be:1295:374e:f3b1%19:~33451~ is closed'
+Line 19124: 00000c0c.000021c8::2015/11/06-16:06:05.162 WARN  [PULLER dboopawo91] ReadObject failed with GracefulClose(1226)&#39; because of &#39;channel to remote endpoint fe80::d1be:1295:374e:f3b1%19:~33451~ is closed&#39;
 
-Line 19125: 00000c0c.000021c8::2015/11/06-16:06:05.162 ERR   [NODE] Node 7: Connection to Node 5 is broken. Reason GracefulClose(1226)' because of 'channel to remote endpoint fe80::d1be:1295:374e:f3b1%19:~33451~ is closed'
-
-
+Line 19125: 00000c0c.000021c8::2015/11/06-16:06:05.162 ERR   [NODE] Node 7: Connection to Node 5 is broken. Reason GracefulClose(1226)&#39; because of &#39;channel to remote endpoint fe80::d1be:1295:374e:f3b1%19:~33451~ is closed&#39;
 </code></pre><h1 id="定位问题">定位问题</h1>
 <p>1135错误显示网络设备故障，请首先联系网络方检查下相关网络硬件的状态，包括网卡，网线，交换机；</p>
 <p>最终定位于：<!-- raw HTML omitted -->TCP/IP的新特性，比如SNP feature（将cpu的东西offload 到网卡上，减轻cpu 负载，如果兼容性有问题，会产生比较奇怪的问题）
@@ -134,7 +117,7 @@ Line 19125: 00000c0c.000021c8::2015/11/06-16:06:05.162 ERR   [NODE] Node 7: Conn
 </ol>
 <p><a href="http://support.microsoft.com/kb/951037">http://support.microsoft.com/kb/951037</a></p>
 <p>a.用如下命令查看默认配置</p>
-<pre><code>netsh int tcp show global
+<pre tabindex="0"><code>netsh int tcp show global
 
 -----------------------------
 
@@ -150,7 +133,7 @@ Chimney Offload State     : automatic
 
 NetDMA State         : enabled
 </code></pre><p>b.使用管理员权限运行cmd，设置如下。</p>
-<pre><code>netsh int tcp set global chimney=disabled
+<pre tabindex="0"><code>netsh int tcp set global chimney=disabled
 
 netsh int tcp set global netdma=disabled
 
@@ -163,7 +146,7 @@ netsh int ip set global taskoffload=disabled
 <p>在群集中，以管理员身份运行powershell命令行，将网段内与跨网段的群集心跳延迟时间分别调到2000ms ,4000ms，并且将心跳丢包临界值调到10次。</p>
 </li>
 </ol>
-<pre><code>Import-module failoverclusters
+<pre tabindex="0"><code>Import-module failoverclusters
 
 (get-cluster).SameSubnetThreshold = 10
 
@@ -196,9 +179,8 @@ netsh int ip set global taskoffload=disabled
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

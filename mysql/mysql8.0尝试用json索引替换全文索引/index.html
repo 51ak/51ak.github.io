@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL8.0尝试用json索引替换全文索引</span></h1>
@@ -87,7 +72,7 @@
 <li>程序中会匹配用户id进行查询</li>
 <li>用到的SQL如下：</li>
 </ul>
-<pre><code># 查询
+<pre tabindex="0"><code># 查询
 select users from task limit 2;
 | users |
 |300511164303031, 310406164883350, 151134164673502, 330203164377115, 310633164035316, 310408164888300, 170515164003106, 150636164603618, 310510164335822, 151336164653174, 310508164331806, 301115164423156 |
@@ -95,9 +80,7 @@ select users from task limit 2;
 -- 数据和表名，列名已做掩码转换。非真实数据
 
 # 示例
-select * from  task where  MATCH(users) AGAINST('19323422341234' );	 
-
-
+select * from  task where  MATCH(users) AGAINST(&#39;19323422341234&#39; );	 
 </code></pre><ul>
 <li>表的数据量不多40多万条记录</li>
 <li>但是频繁的出现慢查询(超过500毫秒)</li>
@@ -117,21 +100,19 @@ select * from  task where  MATCH(users) AGAINST('19323422341234' );
 <li>开始拉群开整</li>
 </ul>
 <h2 id="验证和测试">验证和测试</h2>
-<pre><code># 加json字段
+<pre tabindex="0"><code># 加json字段
 alter table task add users_list json ; 
 
 # 填值
-update task set  users_list = concat('[' ,TRIM(BOTH ',' FROM users),']')  where users is not null and users != '';	
+update task set  users_list = concat(&#39;[&#39; ,TRIM(BOTH &#39;,&#39; FROM users),&#39;]&#39;)  where users is not null and users != &#39;&#39;;	
 
 # 加索引1
-ALTER Table task ADD INDEX idx_task_dba ( ( CAST( users_list -&gt; '$[*]' as unsigned ARRAY) );
-- 对应 where  19323422341234 MEMBER OF(users_list-&gt;'$[*]')
+ALTER Table task ADD INDEX idx_task_dba ( ( CAST( users_list -&gt; &#39;$[*]&#39; as unsigned ARRAY) );
+- 对应 where  19323422341234 MEMBER OF(users_list-&gt;&#39;$[*]&#39;)
 # 加索引2
 #ALTER Table abc ADD INDEX idx_abc(( CAST(`users_list` as bigint(20) unsigned ARRAY) ));
 - 对应：where   19323422341234 MEMBER OF (users_list)  
 # 这里用的加索引是用了方法1，方法2经验证，会经常跳过索引走全表扫描
-
-
 </code></pre><ul>
 <li>测试和验证结果是：和全文索引比效果差不多</li>
 <li>没有显著提升</li>
@@ -159,9 +140,8 @@ ALTER Table task ADD INDEX idx_task_dba ( ( CAST( users_list -&gt; '$[*]' as uns
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

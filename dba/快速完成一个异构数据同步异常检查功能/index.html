@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">快速完成一个异构数据同步异常检查功能</span></h1>
@@ -114,40 +99,39 @@
 <li>需要一个报警任务：异常数据时，发送报警</li>
 </ul>
 <h2 id="任务1建表">任务1:建表</h2>
-<pre><code> CREATE TABLE `msync_config` (
+<pre tabindex="0"><code> CREATE TABLE `msync_config` (
   `sync_name` varchar(50) NOT NULL,
   `source_linkconnstr` varchar(100) NOT NULL,
   `target_linkconnstr` varchar(100) NOT NULL,
   `source_sqlstr` varchar(2000) NOT NULL,
   `target_sqlstr` varchar(2000) NOT NULL,
-  `alert_count` int NOT NULL DEFAULT '5',
-  `alert_maxid` int NOT NULL DEFAULT '5',
-  `alert_delaysecond` int NOT NULL DEFAULT '60',
-  `alert_userlist` varchar(100) NOT NULL DEFAULT '',
+  `alert_count` int NOT NULL DEFAULT &#39;5&#39;,
+  `alert_maxid` int NOT NULL DEFAULT &#39;5&#39;,
+  `alert_delaysecond` int NOT NULL DEFAULT &#39;60&#39;,
+  `alert_userlist` varchar(100) NOT NULL DEFAULT &#39;&#39;,
   `add_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  `alert_type` varchar(50) NOT NULL DEFAULT 'count+time' COMMENT 'count,id,time三种组合,+代表and,-代表or'
+  `alert_type` varchar(50) NOT NULL DEFAULT &#39;count+time&#39; COMMENT &#39;count,id,time三种组合,+代表and,-代表or&#39;
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3  
 
 CREATE TABLE `msync_history` (
   `addtime` datetime NOT NULL,
   `sync_name` varchar(50) NOT NULL,
-  `source_count` bigint NOT NULL DEFAULT '0',
-  `target_count` bigint NOT NULL DEFAULT '0',
-  `source_maxid` bigint NOT NULL DEFAULT '0',
-  `target_maxid` bigint NOT NULL DEFAULT '0',
-  `source_maxtime` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
-  `target_maxtime` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `source_count` bigint NOT NULL DEFAULT &#39;0&#39;,
+  `target_count` bigint NOT NULL DEFAULT &#39;0&#39;,
+  `source_maxid` bigint NOT NULL DEFAULT &#39;0&#39;,
+  `target_maxid` bigint NOT NULL DEFAULT &#39;0&#39;,
+  `source_maxtime` datetime NOT NULL DEFAULT &#39;0000-00-00 00:00:00&#39;,
+  `target_maxtime` datetime NOT NULL DEFAULT &#39;0000-00-00 00:00:00&#39;,
   PRIMARY KEY (`addtime`,`sync_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3
-
 </code></pre><h3 id="任务2配置采集任务">任务2:配置采集任务</h3>
-<pre><code>&lt;action result=&quot;allcount,okcount,errcount&quot; type=&quot;sql_loop&quot; &gt;
+<pre tabindex="0"><code>&lt;action result=&#34;allcount,okcount,errcount&#34; type=&#34;sql_loop&#34; &gt;
    &lt;connstr&gt;link:dboop_db&lt;/connstr&gt;
   &lt;sqlstr&gt;select sync_name,source_linkconnstr,target_linkconnstr,source_sqlstr,target_sqlstr from msync_config&lt;/sqlstr&gt;
        
 
-      &lt;action result=&quot;sync_name,source_linkconnstr,target_linkconnstr,source_sqlstr,target_sqlstr&quot; type=&quot;sql_select&quot; &gt;
+      &lt;action result=&#34;sync_name,source_linkconnstr,target_linkconnstr,source_sqlstr,target_sqlstr&#34; type=&#34;sql_select&#34; &gt;
         &lt;connstr&gt;link:dboop_db&lt;/connstr&gt;
         &lt;sqlstr&gt;select sync_name,source_linkconnstr,target_linkconnstr,source_sqlstr,target_sqlstr from msync_config where  sync_name=%s&lt;/sqlstr&gt;
         &lt;sqlpara&gt;{__0}&lt;/sqlpara&gt;
@@ -156,7 +140,7 @@ CREATE TABLE `msync_history` (
 
 
       &lt;!--target--&gt;
-      &lt;action  result=&quot;isok,okcount,errcount,errmess&quot; type=&quot;sql_to_sql&quot;&gt;   
+      &lt;action  result=&#34;isok,okcount,errcount,errmess&#34; type=&#34;sql_to_sql&#34;&gt;   
         &lt;from_server&gt;{target_linkconnstr}&lt;/from_server&gt;  
         &lt;to_server&gt;link:dboop_db&lt;/to_server&gt;
         &lt;from_sqlstr&gt;{target_sqlstr}&lt;/from_sqlstr&gt;
@@ -172,7 +156,7 @@ CREATE TABLE `msync_history` (
 
 
       &lt;!--source--&gt;
-      &lt;action  result=&quot;isok,okcount,errcount,errmess&quot; type=&quot;sql_to_sql&quot;&gt;   
+      &lt;action  result=&#34;isok,okcount,errcount,errmess&#34; type=&#34;sql_to_sql&#34;&gt;   
         &lt;from_server&gt;{source_linkconnstr}&lt;/from_server&gt;  
         &lt;to_server&gt;link:dboop_db&lt;/to_server&gt;
           &lt;from_sqlstr&gt;{source_sqlstr}&lt;/from_sqlstr&gt;
@@ -194,9 +178,6 @@ CREATE TABLE `msync_history` (
 
 
 &lt;/action&gt;
-
-
-
 </code></pre><ul>
 <li>将此任务设置成每5分钟运行一次</li>
 <li>该任务会分别去目标库和源库执行一段msync_config里配置好的SQL</li>
@@ -205,7 +186,7 @@ CREATE TABLE `msync_history` (
 <img src="/img/2022auto/2023-12-05-15-40-44.png" alt="采集异构数据任务"></li>
 </ul>
 <h3 id="任务3配置一张报表">任务3:配置一张报表</h3>
-<pre><code> &lt;para&gt;
+<pre tabindex="0"><code> &lt;para&gt;
   &lt;name&gt;btime&lt;/name&gt;
   &lt;title&gt;开始时间&lt;/title&gt;
   &lt;type&gt;datetime&lt;/type&gt;
@@ -229,7 +210,7 @@ CREATE TABLE `msync_history` (
   &lt;type&gt;select&lt;/type&gt;
     &lt;connstr&gt;link:dboop_db&lt;/connstr&gt;
    &lt;sqlstr&gt;&lt;![CDATA[
-select '' as qavalue,'----ALL----' as qatext union all 
+select &#39;&#39; as qavalue,&#39;----ALL----&#39; as qatext union all 
 select  `sync_name`,`sync_name` from msync_config
 ]]&gt;
       &lt;/sqlstr&gt;
@@ -246,15 +227,15 @@ select  `sync_name`,`sync_name` from msync_config
     &lt;viewtype&gt;line&lt;/viewtype&gt;
    &lt;width&gt;1040px&lt;/width&gt;
    &lt;height&gt;280px&lt;/height&gt;
-     &lt;chart_title&gt;title : {text: '异构数据同步延时监控(单位:行数)',x:'center',y:20},&lt;/chart_title&gt;
+     &lt;chart_title&gt;title : {text: &#39;异构数据同步延时监控(单位:行数)&#39;,x:&#39;center&#39;,y:20},&lt;/chart_title&gt;
      &lt;chart_datazoom&gt;60&lt;/chart_datazoom&gt;
               &lt;connstr&gt;link:dboop_db&lt;/connstr&gt;
               &lt;sqlstr&gt;&lt;![CDATA[
 select 
-date_format(addtime,'%%m-%%d %%H:%%i')  as addtime
+date_format(addtime,&#39;%%m-%%d %%H:%%i&#39;)  as addtime
 ,sync_name,abs(source_count- target_count) as diffcount
 from msync_history where addtime between %s and %s
-and (%s ='' or sync_name=%s)
+and (%s =&#39;&#39; or sync_name=%s)
 order by addtime
                 ]]&gt;
               &lt;/sqlstr&gt;
@@ -287,9 +268,9 @@ order by addtime
               &lt;connstr&gt;link:dboop_db&lt;/connstr&gt;
               &lt;sqlstr&gt;&lt;![CDATA[
       select a.addtime,a.sync_name
- ,concat('&lt;span class=&quot;f_666&quot;&gt;',source_count,'-',target_count,'=&lt;/span&gt;&lt;span class=&quot;',case when diffcount&gt;b.alert_count or diffcount&lt;0 then 'f_red' when diffcount&gt;0 then '' else 'f_green' end ,'&quot;&gt;',diffcount,'&lt;/span&gt;行') as '行数差异_count(*)'
- ,concat('&lt;span class=&quot;f_666&quot;&gt;',source_maxid,'-',target_maxid,'=&lt;/span&gt;&lt;span class=&quot;',case when diffmaxid&gt;b.alert_maxid  or diffmaxid&lt;0 then 'f_red' when diffmaxid&gt;0 then '' else 'f_green' end ,'&quot;&gt;',diffmaxid,'&lt;/span&gt;') as 'maxid差异_max(id)'
- ,concat('&lt;span class=&quot;f_666&quot;&gt;',source_time,'-',target_time,'=&lt;/span&gt;&lt;span class=&quot;',case when difftime&gt;b.alert_delaysecond  or difftime&lt;0 then 'f_red' when difftime&gt;0 then '' else 'f_green' end ,'&quot;&gt;',difftime,'&lt;/span&gt;秒') as '最后修改时间差异_max(mdf_time)'
+ ,concat(&#39;&lt;span class=&#34;f_666&#34;&gt;&#39;,source_count,&#39;-&#39;,target_count,&#39;=&lt;/span&gt;&lt;span class=&#34;&#39;,case when diffcount&gt;b.alert_count or diffcount&lt;0 then &#39;f_red&#39; when diffcount&gt;0 then &#39;&#39; else &#39;f_green&#39; end ,&#39;&#34;&gt;&#39;,diffcount,&#39;&lt;/span&gt;行&#39;) as &#39;行数差异_count(*)&#39;
+ ,concat(&#39;&lt;span class=&#34;f_666&#34;&gt;&#39;,source_maxid,&#39;-&#39;,target_maxid,&#39;=&lt;/span&gt;&lt;span class=&#34;&#39;,case when diffmaxid&gt;b.alert_maxid  or diffmaxid&lt;0 then &#39;f_red&#39; when diffmaxid&gt;0 then &#39;&#39; else &#39;f_green&#39; end ,&#39;&#34;&gt;&#39;,diffmaxid,&#39;&lt;/span&gt;&#39;) as &#39;maxid差异_max(id)&#39;
+ ,concat(&#39;&lt;span class=&#34;f_666&#34;&gt;&#39;,source_time,&#39;-&#39;,target_time,&#39;=&lt;/span&gt;&lt;span class=&#34;&#39;,case when difftime&gt;b.alert_delaysecond  or difftime&lt;0 then &#39;f_red&#39; when difftime&gt;0 then &#39;&#39; else &#39;f_green&#39; end ,&#39;&#34;&gt;&#39;,difftime,&#39;&lt;/span&gt;秒&#39;) as &#39;最后修改时间差异_max(mdf_time)&#39;
 
 from (
 select addtime,sync_name,source_count,target_count,source_maxid,target_maxid,source_maxtime as source_time,target_maxtime as target_time
@@ -297,7 +278,7 @@ select addtime,sync_name,source_count,target_count,source_maxid,target_maxid,sou
 ,source_maxid-target_maxid as diffmaxid
 ,TIMESTAMPDIFF(second,target_maxtime,source_maxtime) as difftime
 from msync_history  where addtime between %s and %s
-and (%s ='' or sync_name=%s)
+and (%s =&#39;&#39; or sync_name=%s)
 
 ) a 
 join msync_config b on a.sync_name=b.sync_name
@@ -312,7 +293,6 @@ order by a.addtime desc
                   &lt;sqlpara&gt;#3&lt;/sqlpara&gt;
             &lt;/page&gt;
             
-
 </code></pre><ul>
 <li>该报表会将收集到的数据用图形和表格的方式展示出来
 <img src="/img/2022auto/2023-12-05-15-43-34.png" alt="异构数据同步对比展示表"></li>
@@ -321,16 +301,16 @@ order by a.addtime desc
 <ul>
 <li>这里我们直接在采集任务的底部增加一个action即可</li>
 </ul>
-<pre><code>
-&lt;action  result=&quot;isok,okcount,errcount,errmess&quot; type=&quot;sql_to_sql&quot;&gt;   
+<pre tabindex="0"><code>
+&lt;action  result=&#34;isok,okcount,errcount,errmess&#34; type=&#34;sql_to_sql&#34;&gt;   
   &lt;from_server&gt;link:********&lt;/from_server&gt;  
   &lt;to_server&gt;link:********&lt;/to_server&gt;
     &lt;from_sqlstr&gt;&lt;![CDATA[
 select a.sync_name,
 concat(
-case when diffcount&gt;0 then concat('少',diffcount,'条数据.') else '' end ,
-case when diffmaxid&gt;0 then concat('ID差',diffmaxid,'.') else '' end ,
-case when difftime&gt;0 then concat('修改时间差',difftime,'秒') else '' end) as diffdisplay 
+case when diffcount&gt;0 then concat(&#39;少&#39;,diffcount,&#39;条数据.&#39;) else &#39;&#39; end ,
+case when diffmaxid&gt;0 then concat(&#39;ID差&#39;,diffmaxid,&#39;.&#39;) else &#39;&#39; end ,
+case when difftime&gt;0 then concat(&#39;修改时间差&#39;,difftime,&#39;秒&#39;) else &#39;&#39; end) as diffdisplay 
 from (
 select sync_name,source_count,target_count,source_maxid,target_maxid,source_maxtime,target_maxtime
 ,source_count-target_count as diffcount
@@ -340,8 +320,8 @@ from msync_history  where addtime =%s
 ) a 
 join msync_config b on a.sync_name=b.sync_name
  where
-     ( b.alert_type='count+time' and  (a.diffcount&gt;b.alert_count or a.diffmaxid&gt;b.alert_delaysecond ))
- or  ( b.alert_type='count-time' and  (a.diffcount&gt;b.alert_count or a.diffmaxid&gt;b.alert_delaysecond ))
+     ( b.alert_type=&#39;count+time&#39; and  (a.diffcount&gt;b.alert_count or a.diffmaxid&gt;b.alert_delaysecond ))
+ or  ( b.alert_type=&#39;count-time&#39; and  (a.diffcount&gt;b.alert_count or a.diffmaxid&gt;b.alert_delaysecond ))
 or  ....
 
 
@@ -349,10 +329,10 @@ or  ....
 &lt;/from_sqlstr&gt;
   &lt;from_sqlpara&gt;{addtime}&lt;/from_sqlpara&gt;
       &lt;to_sqlstr&gt;&lt;![CDATA[insert into alert_log_db
-set altertype='msync',
-idtype='sync_name',
+set altertype=&#39;msync&#39;,
+idtype=&#39;sync_name&#39;,
 dbid=%s,
-reciveuser='',
+reciveuser=&#39;&#39;,
 mess=%s, 
 messdetail=%s,
 errorlevel=5
@@ -369,8 +349,6 @@ errorlevel=5
 ]]&gt;&lt;/to_sqlpara&gt;
   
 &lt;/action&gt;
-
-
 </code></pre><h2 id="小结">小结</h2>
 <ul>
 <li>这里我们快速的配置了一个任务和报表，完成了异构数据同步过程中从数据层面进行对比的简易功能</li>
@@ -397,9 +375,8 @@ errorlevel=5
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

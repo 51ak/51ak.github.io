@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">国内大语言模型现状之法律篇</span></h1>
@@ -91,7 +76,7 @@
     </li>
     <li><a href="#法律ai应用">法律AI应用</a>
       <ul>
-        <li><a href="#1-metalaw秘塔--收费">1. MetaLaw（秘塔）&ndash;收费</a></li>
+        <li><a href="#1-metalaw秘塔收费">1. MetaLaw（秘塔）&ndash;收费</a></li>
         <li><a href="#2通义法睿">2.通义法睿</a></li>
         <li><a href="#3得理法搜">3.得理法搜</a></li>
         <li><a href="#4星火法律咨询">4.星火法律咨询</a></li>
@@ -117,87 +102,87 @@
 </ul>
 <h2 id="国内法律行业的大语言模型对比">国内法律行业的大语言模型对比</h2>
 <table>
-<thead>
-<tr>
-<th style="text-align:left">大模型名称</th>
-<th style="text-align:left">日期</th>
-<th style="text-align:left">发布人</th>
-<th style="text-align:left">基础模型</th>
-<th style="text-align:left">推荐指数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">ChatLaw</td>
-<td style="text-align:left">2023-06-28</td>
-<td style="text-align:left">北京大学深圳信息工程学院</td>
-<td style="text-align:left">Anima-33B</td>
-<td style="text-align:left">4星</td>
-</tr>
-<tr>
-<td style="text-align:left">LaWGPT</td>
-<td style="text-align:left">2023-04-12</td>
-<td style="text-align:left">南京大学</td>
-<td style="text-align:left">LLaMA</td>
-<td style="text-align:left">4星</td>
-</tr>
-<tr>
-<td style="text-align:left">LexiLaw</td>
-<td style="text-align:left">2023-05-16</td>
-<td style="text-align:left">清华大学</td>
-<td style="text-align:left">ChatGlM 6B</td>
-<td style="text-align:left">2星</td>
-</tr>
-<tr>
-<td style="text-align:left">獬豸(LawGPT_zh)</td>
-<td style="text-align:left">2023-04-09</td>
-<td style="text-align:left">上海交通大学</td>
-<td style="text-align:left">ChatGlM 6B</td>
-<td style="text-align:left">3星</td>
-</tr>
-<tr>
-<td style="text-align:left">Lawyer LLaMA</td>
-<td style="text-align:left">2023-04-13</td>
-<td style="text-align:left">北京大学</td>
-<td style="text-align:left">LLaMA</td>
-<td style="text-align:left">2星</td>
-</tr>
-<tr>
-<td style="text-align:left">韩非(HanFei)</td>
-<td style="text-align:left">2023-05-30</td>
-<td style="text-align:left">香港中文大学</td>
-<td style="text-align:left">LLaMA</td>
-<td style="text-align:left">1星</td>
-</tr>
-<tr>
-<td style="text-align:left">lychee_law-律知</td>
-<td style="text-align:left">2023-07-13</td>
-<td style="text-align:left">德国萨尔大学,中国南京大学</td>
-<td style="text-align:left">GLM-10B</td>
-<td style="text-align:left">1星</td>
-</tr>
-<tr>
-<td style="text-align:left">智海-录问</td>
-<td style="text-align:left">2023-08-08</td>
-<td style="text-align:left">浙江大学,ali达摩院,华院计算</td>
-<td style="text-align:left">Baichuan-7B</td>
-<td style="text-align:left">1星</td>
-</tr>
-<tr>
-<td style="text-align:left">DISC-LawLLM</td>
-<td style="text-align:left">2023-09-26</td>
-<td style="text-align:left">复旦大学</td>
-<td style="text-align:left">Baichuan-13B-Base</td>
-<td style="text-align:left">1星</td>
-</tr>
-<tr>
-<td style="text-align:left">夫子•明察</td>
-<td style="text-align:left">2023-08-31</td>
-<td style="text-align:left">山东大学,浪潮云,中国政法大学</td>
-<td style="text-align:left">ChatGLM</td>
-<td style="text-align:left">1星</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th style="text-align: left">大模型名称</th>
+					<th style="text-align: left">日期</th>
+					<th style="text-align: left">发布人</th>
+					<th style="text-align: left">基础模型</th>
+					<th style="text-align: left">推荐指数</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">ChatLaw</td>
+					<td style="text-align: left">2023-06-28</td>
+					<td style="text-align: left">北京大学深圳信息工程学院</td>
+					<td style="text-align: left">Anima-33B</td>
+					<td style="text-align: left">4星</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">LaWGPT</td>
+					<td style="text-align: left">2023-04-12</td>
+					<td style="text-align: left">南京大学</td>
+					<td style="text-align: left">LLaMA</td>
+					<td style="text-align: left">4星</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">LexiLaw</td>
+					<td style="text-align: left">2023-05-16</td>
+					<td style="text-align: left">清华大学</td>
+					<td style="text-align: left">ChatGlM 6B</td>
+					<td style="text-align: left">2星</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">獬豸(LawGPT_zh)</td>
+					<td style="text-align: left">2023-04-09</td>
+					<td style="text-align: left">上海交通大学</td>
+					<td style="text-align: left">ChatGlM 6B</td>
+					<td style="text-align: left">3星</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">Lawyer LLaMA</td>
+					<td style="text-align: left">2023-04-13</td>
+					<td style="text-align: left">北京大学</td>
+					<td style="text-align: left">LLaMA</td>
+					<td style="text-align: left">2星</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">韩非(HanFei)</td>
+					<td style="text-align: left">2023-05-30</td>
+					<td style="text-align: left">香港中文大学</td>
+					<td style="text-align: left">LLaMA</td>
+					<td style="text-align: left">1星</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">lychee_law-律知</td>
+					<td style="text-align: left">2023-07-13</td>
+					<td style="text-align: left">德国萨尔大学,中国南京大学</td>
+					<td style="text-align: left">GLM-10B</td>
+					<td style="text-align: left">1星</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">智海-录问</td>
+					<td style="text-align: left">2023-08-08</td>
+					<td style="text-align: left">浙江大学,ali达摩院,华院计算</td>
+					<td style="text-align: left">Baichuan-7B</td>
+					<td style="text-align: left">1星</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">DISC-LawLLM</td>
+					<td style="text-align: left">2023-09-26</td>
+					<td style="text-align: left">复旦大学</td>
+					<td style="text-align: left">Baichuan-13B-Base</td>
+					<td style="text-align: left">1星</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">夫子•明察</td>
+					<td style="text-align: left">2023-08-31</td>
+					<td style="text-align: left">山东大学,浪潮云,中国政法大学</td>
+					<td style="text-align: left">ChatGLM</td>
+					<td style="text-align: left">1星</td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="国内法律大模型介绍">国内法律大模型介绍</h2>
 <h3 id="chatlaw-法律大模型">ChatLaw-法律大模型</h3>
@@ -261,7 +246,7 @@
 <li>简介：该项目由是由山东大学、浪潮云、中国政法大学联合研发，以 ChatGLM 为大模型底座，基于海量中文无监督司法语料（包括各类判决文书、法律法规等）与有监督司法微调数据（包括法律问答、类案检索）训练的中文司法大模型。该模型支持法条检索、案例分析、三段论推理判决以及司法对话等功能</li>
 </ul>
 <h2 id="法律ai应用">法律AI应用</h2>
-<h3 id="1-metalaw秘塔--收费">1. MetaLaw（秘塔）&ndash;收费</h3>
+<h3 id="1-metalaw秘塔收费">1. MetaLaw（秘塔）&ndash;收费</h3>
 <ul>
 <li>地址：https://www.meta.law/</li>
 <li><img src="/img/2022auto/2024-04-23-16-07-59.png" alt="MetaLaw"></li>
@@ -276,7 +261,7 @@
 <h3 id="2通义法睿">2.通义法睿</h3>
 <ul>
 <li>地址：https://tongyi.aliyun.com/farui</li>
-<li><img src="/img/2022auto/!%5B%E9%80%9A%E4%B9%89%E6%B3%95%E7%9D%BF%5D(/img/2022auto/2024-04-23-16-16-56.png).png" alt="通义法睿"></li>
+<li><img src="/img/2022auto/%21%5B%E9%80%9A%E4%B9%89%E6%B3%95%E7%9D%BF%5D%28/img/2022auto/2024-04-23-16-16-56.png%29.png" alt="通义法睿"></li>
 <li>通义法睿是阿里云旗下AI法律顾问,拥有法律领域理解和推理能力,能够基于自然语言与人对话、回答法律问题、推送裁判类案、辅助案情分析、生成法律文书、检索法律知识。</li>
 <li>背靠阿里ai全家桶，利用阿里通义千问能力的一个法律方向的助手。现在还有点弱，未来看阿里的资源投入了</li>
 </ul>
@@ -336,9 +321,8 @@
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

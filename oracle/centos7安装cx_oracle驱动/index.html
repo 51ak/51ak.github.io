@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">Centos7安装cx_Oracle驱动</span></h1>
@@ -86,13 +71,12 @@
 <li>一台cents7的机器上没有安装过oracle</li>
 <li>python脚本需要调用远程oracle数据库，需要cx_oracle数据库</li>
 </ul>
-<pre><code>python3.9 /data/script/datasec/test.py 
+<pre tabindex="0"><code>python3.9 /data/script/datasec/test.py 
 #产生报错
 ....
-  File &quot;/data/script/datasec/newSQL.py&quot;, line 3, in &lt;module&gt;
+  File &#34;/data/script/datasec/newSQL.py&#34;, line 3, in &lt;module&gt;
     import cx_Oracle
-ModuleNotFoundError: No module named 'cx_Oracle'
-
+ModuleNotFoundError: No module named &#39;cx_Oracle&#39;
 </code></pre><ul>
 <li>这个cx_Oracle驱动非常不好装</li>
 <li>以下是安装cx_Oracle的标准步骤</li>
@@ -104,16 +88,14 @@ ModuleNotFoundError: No module named 'cx_Oracle'
 <li>选择好后，需要用户名密码登陆</li>
 <li>下载和安装</li>
 </ul>
-<pre><code> wget &quot;https://download.oracle.com/otn/linux/instantclient/11204/oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm&quot;
+<pre tabindex="0"><code> wget &#34;https://download.oracle.com/otn/linux/instantclient/11204/oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm&#34;
 
 
 rpm -ivh oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm 
-
-
 </code></pre><ul>
 <li>安装完后，会有个目录：</li>
 </ul>
-<pre><code>ll /usr/lib/oracle/11.2/client64/lib/
+<pre tabindex="0"><code>ll /usr/lib/oracle/11.2/client64/lib/
 total 183252
 -rw-r--r-- 1 root root  53865194 Aug 25  2013 libclntsh.so.11.1
 -rw-r--r-- 1 root root   7996693 Aug 25  2013 libnnz11.so
@@ -123,11 +105,10 @@ total 183252
 -rw-r--r-- 1 root root   2091135 Aug 25  2013 ojdbc5.jar
 -rw-r--r-- 1 root root   2739616 Aug 25  2013 ojdbc6.jar
 -rw-r--r-- 1 root root     66779 Aug 25  2013 xstreams.jar
-
 </code></pre><ul>
 <li>添加一个软链</li>
 </ul>
-<pre><code>cd /usr/lib/oracle/11.2/client64/lib/
+<pre tabindex="0"><code>cd /usr/lib/oracle/11.2/client64/lib/
 
 $ ln -s libclntsh.so.11.1 libclntsh.so
 </code></pre><ul>
@@ -138,7 +119,7 @@ $ ln -s libclntsh.so.11.1 libclntsh.so
 <ul>
 <li>还是刚才的oracle下载页里，往下拉一屏，找到sdk的下载项，这次我们下载zip格式就行</li>
 </ul>
-<pre><code>wget https://download.oracle.com/otn/linux/instantclient/11204/instantclient-sdk-linux.x64-11.2.0.4.0.zip
+<pre tabindex="0"><code>wget https://download.oracle.com/otn/linux/instantclient/11204/instantclient-sdk-linux.x64-11.2.0.4.0.zip
 
 unzip instantclient-sdk-linux.x64-11.2.0.4.0.zip 
 Archive:  instantclient-sdk-linux.x64-11.2.0.4.0.zip
@@ -184,11 +165,10 @@ Archive:  instantclient-sdk-linux.x64-11.2.0.4.0.zip
   inflating: instantclient_11_2/sdk/SDK_README  
  extracting: instantclient_11_2/sdk/ottclasses.zip  
   inflating: instantclient_11_2/sdk/ott  
-
 </code></pre><ul>
 <li>将解压出来的<code>instantclient_11_2/sdk</code>copy到刚才安装客户端后出来的文件夹中</li>
 </ul>
-<pre><code>cp -r sdk /usr/lib/oracle/11.2/client64/lib/
+<pre tabindex="0"><code>cp -r sdk /usr/lib/oracle/11.2/client64/lib/
 
 ll /usr/lib/oracle/11.2/client64/lib/
 total 183252
@@ -201,12 +181,11 @@ total 183252
 -rw-r--r-- 1 root root   2739616 Aug 25  2013 ojdbc6.jar
 drwxr-xr-x 4 root root        84 Aug 25  2013 sdk
 -rw-r--r-- 1 root root     66779 Aug 25  2013 xstreams.jar
-
 </code></pre><ul>
 <li>这步没有安装，准确的说是下载解压Oracle_sdk文件,不需要验证</li>
 </ul>
 <h2 id="安装cx_oracle">安装cx_oracle</h2>
-<pre><code>export ORACLE_HOME=/usr/lib/oracle/11.2/client64/lib
+<pre tabindex="0"><code>export ORACLE_HOME=/usr/lib/oracle/11.2/client64/lib
  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ORACLE_HOME
 pip3.9 install cx_Oracle
 Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
@@ -215,26 +194,23 @@ Collecting cx_Oracle
      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 888.2/888.2 kB 9.9 MB/s eta 0:00:00
 Installing collected packages: cx_Oracle
 Successfully installed cx_Oracle-8.3.0
-
 </code></pre><ul>
 <li>验证,不报错就成功了：</li>
 </ul>
-<pre><code>$ python3.9
+<pre tabindex="0"><code>$ python3.9
 
 $ import cx_Oracle
-
 </code></pre><h2 id="cx_oracle配置">cx_oracle配置</h2>
 <ul>
 <li>安装好了cx_oracle，还没完</li>
 <li>要做以下配置</li>
 </ul>
-<pre><code># cat /etc/ld.so.conf.d/oracle.conf
+<pre tabindex="0"><code># cat /etc/ld.so.conf.d/oracle.conf
 cat: /etc/ld.so.conf.d/oracle.conf: No such file or directory
 
 # echo  /usr/lib/oracle/11.2/client64/lib  &gt; /etc/ld.so.conf.d/oracle.conf
 
 # ldconfig
-
 </code></pre><ul>
 <li>完成</li>
 </ul>
@@ -258,9 +234,8 @@ cat: /etc/ld.so.conf.d/oracle.conf: No such file or directory
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

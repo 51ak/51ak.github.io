@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL的行格式(Compact、Redundant、Dynamic和Compressed)</span></h1>
@@ -111,7 +96,7 @@
 </blockquote>
 <h2 id="行格式在哪里看怎么修改行格式">行格式在哪里看，怎么修改行格式</h2>
 <h3 id="查看">查看</h3>
-<pre><code>mysql&gt; show table status like '%dbooptest%' \G
+<pre tabindex="0"><code>mysql&gt; show table status like &#39;%dbooptest%&#39; \G
 *************************** 1. row ***************************
            Name: dbooptest
          Engine: InnoDB
@@ -133,34 +118,31 @@ Max_data_length: 0
         Comment: 测试
 1 row in set (0.00 sec)
 </code></pre><h3 id="修改">修改</h3>
-<pre><code>CREATE TABLE dbooptest (id int ....) ROW_FORMAT=Compact;
+<pre tabindex="0"><code>CREATE TABLE dbooptest (id int ....) ROW_FORMAT=Compact;
     
 ALTER TABLE 表名 ROW_FORMAT=Compressed; #注意不要在轻易在线上环境修改行格式,基本上等同于：作死！
-
 </code></pre><h3 id="查看当前默认的row_format">查看当前默认的row_format</h3>
-<pre><code>mysql&gt; show global variables like 'innodb_default_row_format';
+<pre tabindex="0"><code>mysql&gt; show global variables like &#39;innodb_default_row_format&#39;;
 +---------------------------+---------+
 | Variable_name             | Value   |
 +---------------------------+---------+
 | innodb_default_row_format | dynamic |
 +---------------------------+---------+
 1 row in set (0.00 sec)
-
 </code></pre><h2 id="代入开发者来思考怎么存储一条数据">代入开发者来思考怎么存储一条数据</h2>
 <p>理解compact格式的时候，你可以尝试代入Innnodb存储引擎的开发人员，怎么极限压缩存储空间。</p>
 <blockquote>
 <p>假定有这样一张表,</p>
 </blockquote>
-<pre><code>create table dbooptest(
+<pre tabindex="0"><code>create table dbooptest(
 id int unsigned  not null primary key ,
-username varchar(20) not null default '',
+username varchar(20) not null default &#39;&#39;,
 userdesc varchar(255)
-) ENGINE=InnoDB  COMMENT='测试表' ;
+) ENGINE=InnoDB  COMMENT=&#39;测试表&#39; ;
 
 
 # insert 一条记录
-insert into dbooptest (id,username,userdesc) values (1,'51ak',null);
-
+insert into dbooptest (id,username,userdesc) values (1,&#39;51ak&#39;,null);
 </code></pre><p>我们来思考如何减少存储空间</p>
 <ul>
 <li>直接用类似json的方式存？ <code>{id:1,username:&quot;51ak&quot;,userdesc:null}</code>
@@ -272,9 +254,8 @@ insert into dbooptest (id,username,userdesc) values (1,'51ak',null);
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

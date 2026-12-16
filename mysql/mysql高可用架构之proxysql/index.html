@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL高可用组件之ProxySQL</span></h1>
@@ -109,7 +94,7 @@
 </ul>
 <h2 id="proxysql初始化">ProxySQL初始化</h2>
 <h3 id="安装">安装</h3>
-<pre><code>wget https://github.com/sysown/proxysql/releases/download/v2.4.4/proxysql-2.4.4-1-centos7.x86_64.rpm
+<pre tabindex="0"><code>wget https://github.com/sysown/proxysql/releases/download/v2.4.4/proxysql-2.4.4-1-centos7.x86_64.rpm
 rpm -ivh proxysql-2.4.4-1-centos7.x86_64.rpm 
 产生报错：
   warning: proxysql-2.4.4-1-centos7.x86_64.rpm: Header V4 RSA/SHA512 Signature, key ID 8217c97e: NOKEY
@@ -123,9 +108,8 @@ rpm -ivh proxysql-2.4.4-1-centos7.x86_64.rpm
  yum install -y gnutls
 
 rpm -ivh proxysql-2.4.4-1-centos7.x86_64.rpm 
-
 </code></pre><h3 id="检查安装情况">检查安装情况</h3>
-<pre><code> rpm -ql proxysql
+<pre tabindex="0"><code> rpm -ql proxysql
 /etc/logrotate.d/proxysql
 /etc/proxysql.cnf
 /etc/systemd/system/proxysql-initial.service
@@ -133,20 +117,18 @@ rpm -ivh proxysql-2.4.4-1-centos7.x86_64.rpm
 /usr/bin/proxysql
 /usr/share/proxysql/tools/proxysql_galera_checker.sh
 /usr/share/proxysql/tools/proxysql_galera_writer.pl
-
 </code></pre><h3 id="配置proxysqlcnf">配置proxysql.cnf</h3>
-<pre><code class="language-#" data-lang="#">    admin_credentials=&quot;admin:Proxy2022&quot;
-    mysql_ifaces=&quot;0.0.0.0:8032&quot;
-    interfaces=&quot;0.0.0.0:3347&quot;
-    monitor_password=&quot;Monitor2022&quot;
+<pre tabindex="0"><code class="language-#" data-lang="#">    admin_credentials=&#34;admin:Proxy2022&#34;
+    mysql_ifaces=&#34;0.0.0.0:8032&#34;
+    interfaces=&#34;0.0.0.0:3347&#34;
+    monitor_password=&#34;Monitor2022&#34;
 
 
     vim /etc/systemd/system/proxysql.service
   #修改以下项
   PIDFile=/data/proxysql/proxysql.pid
-
 </code></pre><h3 id="启动">启动</h3>
-<pre><code>systemctl start proxysql.service
+<pre tabindex="0"><code>systemctl start proxysql.service
 
 ps -ef | grep proxysql
 netstat -anlp | grep proxysql
@@ -159,16 +141,15 @@ netstat -anlp | grep proxysql
 <li>mysql59(从)</li>
 <li>mysql60(从)</li>
 </ul>
-<pre><code>#mysql58上执行
-create user 'proxysql'@'%' identified  with  mysql_native_password  by 'pxoxy123456';
-grant all on *.* to 'proxysql'@'%' ;
+<pre tabindex="0"><code>#mysql58上执行
+create user &#39;proxysql&#39;@&#39;%&#39; identified  with  mysql_native_password  by &#39;pxoxy123456&#39;;
+grant all on *.* to &#39;proxysql&#39;@&#39;%&#39; ;
 
-create user 'monitor'@'%' identified with  mysql_native_password   by 'Monitor2022';
-grant select on *.* to 'monitor'@'%' ;
+create user &#39;monitor&#39;@&#39;%&#39; identified with  mysql_native_password   by &#39;Monitor2022&#39;;
+grant select on *.* to &#39;monitor&#39;@&#39;%&#39; ;
  
-
 </code></pre><h3 id="维护proxy中的节点信息">维护proxy中的节点信息</h3>
-<pre><code> mysql -uadmin -pProxy2022 -h127.0.0.1 -P8032
+<pre tabindex="0"><code> mysql -uadmin -pProxy2022 -h127.0.0.1 -P8032
 mysql: [Warning] Using a password on the command line interface can be insecure.
 Welcome to the MySQL monitor.  Commands end with ; or \g.
 Your MySQL connection id is 1
@@ -180,7 +161,7 @@ Oracle is a registered trademark of Oracle Corporation and/or its
 affiliates. Other names may be trademarks of their respective
 owners.
 
-Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+Type &#39;help;&#39; or &#39;\h&#39; for help. Type &#39;\c&#39; to clear the current input statement.
 
 mysql&gt; show databases;
 +-----+---------------+----------------------------------+
@@ -196,18 +177,18 @@ mysql&gt; show databases;
 
 
 insert into mysql_servers(hostgroup_id,hostname,port,weight,comment) values
-(33601,'192.168.0.58',3360,1,'Master')
-,(33602,'192.168.0.59',3360,1,'Slave1')
-,(33602,'192.168.0.60',3360,1,'Slave2');
+(33601,&#39;192.168.0.58&#39;,3360,1,&#39;Master&#39;)
+,(33602,&#39;192.168.0.59&#39;,3360,1,&#39;Slave1&#39;)
+,(33602,&#39;192.168.0.60&#39;,3360,1,&#39;Slave2&#39;);
 
- insert into mysql_users(username,password,default_hostgroup,transaction_persistent) values('proxysql','proxysql.123456',10,1);
+ insert into mysql_users(username,password,default_hostgroup,transaction_persistent) values(&#39;proxysql&#39;,&#39;proxysql.123456&#39;,10,1);
 
 
 
 
 insert into mysql_query_rules(rule_id,proxy_port,active,match_digest,destination_hostgroup,apply) values
-(33601,3360,1,'',33601,1),
-(33602,3360,1,'^select.*',33602,1);
+(33601,3360,1,&#39;&#39;,33601,1),
+(33602,3360,1,&#39;^select.*&#39;,33602,1);
 
 
 load mysql servers to run;
@@ -224,10 +205,8 @@ save mysql users to disk;
 
 load mysql query rules  to run;
 save mysql query rules  to disk;
-
-
 </code></pre><h3 id="验证proxy">验证proxy</h3>
-<pre><code>mysql  -h 127.0.0.1 -P 3360 -uproxysql -p 
+<pre tabindex="0"><code>mysql  -h 127.0.0.1 -P 3360 -uproxysql -p 
 
 Enter password: 
 Welcome to the MySQL monitor.  Commands end with ; or \g.
@@ -240,7 +219,7 @@ Oracle is a registered trademark of Oracle Corporation and/or its
 affiliates. Other names may be trademarks of their respective
 owners.
 
-Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+Type &#39;help;&#39; or &#39;\h&#39; for help. Type &#39;\c&#39; to clear the current input statement.
 
 select @@server_id ;
 </code></pre><h2 id="高可用架构">高可用架构</h2>
@@ -268,9 +247,8 @@ select @@server_id ;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

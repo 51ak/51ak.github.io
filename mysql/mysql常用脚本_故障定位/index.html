@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL常用脚本_故障定位</span></h1>
@@ -80,37 +65,34 @@
 
   <main>
     <h2 id="当前正在运行的sql">当前正在运行的SQL</h2>
-<pre><code>select id,user,db,info,Command,Time,State   from information_schema.processlist   where info is not null and user not in ('dba','repl') order by time desc limit 50;
+<pre tabindex="0"><code>select id,user,db,info,Command,Time,State   from information_schema.processlist   where info is not null and user not in (&#39;dba&#39;,&#39;repl&#39;) order by time desc limit 50;
 
 
 -- 杀连接
-select concat('kill ',id,';') as ids from  information_schema.processlist where 
+select concat(&#39;kill &#39;,id,&#39;;&#39;) as ids from  information_schema.processlist where 
 time&gt;50
 and info is not null 
-and user like '%'
-and db like '%' 
+and user like &#39;%&#39;
+and db like &#39;%&#39; 
 order by time desc ;
 
 -- 杀连接shell
-mysqlw  -h 127.0.0.1 -P 3306 -e &quot;select concat('kill ',id,';') as ids from  information_schema.processlist where db like 'dboop%' and user like '%' &quot; &gt;&gt;3306kill.txt 
-
-
+mysqlw  -h 127.0.0.1 -P 3306 -e &#34;select concat(&#39;kill &#39;,id,&#39;;&#39;) as ids from  information_schema.processlist where db like &#39;dboop%&#39; and user like &#39;%&#39; &#34; &gt;&gt;3306kill.txt 
 </code></pre><h2 id="排查连接">排查连接</h2>
-<pre><code>-- 连接数分组
-SELECT USER,DB,SUBSTRING_INDEX(HOST,':',1) AS IP,COUNT(1) AS Total FROM INFORMATION_SCHEMA.PROCESSLIST
-where user not in ('replication','dba','system user') AND HOST NOT LIKE '127.0.0.1%'
+<pre tabindex="0"><code>-- 连接数分组
+SELECT USER,DB,SUBSTRING_INDEX(HOST,&#39;:&#39;,1) AS IP,COUNT(1) AS Total FROM INFORMATION_SCHEMA.PROCESSLIST
+where user not in (&#39;replication&#39;,&#39;dba&#39;,&#39;system user&#39;) AND HOST NOT LIKE &#39;127.0.0.1%&#39;
  GROUP BY IP,DB,USER ORDER BY Total DESC;
 
 
 -- 活跃连接分组
-SELECT USER,DB,SUBSTRING_INDEX(HOST,':',1) AS IP,COUNT(1) AS Total FROM INFORMATION_SCHEMA.PROCESSLIST
-where user not in ('replication','dba','system user')  AND HOST NOT LIKE '127.0.0.1%' and info is not null
+SELECT USER,DB,SUBSTRING_INDEX(HOST,&#39;:&#39;,1) AS IP,COUNT(1) AS Total FROM INFORMATION_SCHEMA.PROCESSLIST
+where user not in (&#39;replication&#39;,&#39;dba&#39;,&#39;system user&#39;)  AND HOST NOT LIKE &#39;127.0.0.1%&#39; and info is not null
  GROUP BY IP,DB,USER ORDER BY Total DESC;
-
 </code></pre><h2 id="查阻塞">查阻塞</h2>
-<pre><code>MySQL8.0:
-select waiting_pid as '被阻塞的线程',waiting_query as '被阻塞的 SQL',blocking_pid as '阻塞线程',blocking_query as '阻塞 SQL',
-wait_age as '阻塞时间',sql_kill_blocking_query as '建议操作' from sys.innodb_lock_waits 
+<pre tabindex="0"><code>MySQL8.0:
+select waiting_pid as &#39;被阻塞的线程&#39;,waiting_query as &#39;被阻塞的 SQL&#39;,blocking_pid as &#39;阻塞线程&#39;,blocking_query as &#39;阻塞 SQL&#39;,
+wait_age as &#39;阻塞时间&#39;,sql_kill_blocking_query as &#39;建议操作&#39; from sys.innodb_lock_waits 
 where (UNIX_TIMESTAMP ()-UNIX_TIMESTAMP (wait_started)) &gt; 30
 
 MySQl5.x
@@ -159,9 +141,8 @@ ORDER BY
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

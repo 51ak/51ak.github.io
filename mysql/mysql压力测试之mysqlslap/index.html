@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL压力测试之MySQLslap</span></h1>
@@ -82,7 +67,7 @@
 
   <main>
     <h2 id="使用语法如下">使用语法如下：</h2>
-<pre><code>mysqlslap [options]
+<pre tabindex="0"><code>mysqlslap [options]
 </code></pre><h2 id="参数-options">参数 [options]</h2>
 <ul>
 <li>&ndash;auto-generate-sql, -a 自动生成测试表和数据，表示用mysqlslap工具自己生成的SQL脚本来测试并发压力。</li>
@@ -106,7 +91,7 @@
 <ul>
 <li>可以针对某些特定类型的语句进行测试， 例如：</li>
 </ul>
-<pre><code>mysqlslap --no-defaults  -h 127.0.0.1 -P 3307 --query=敏感列无索引where查询.sql --create-schema=db_test  --concurrency=10,20
+<pre tabindex="0"><code>mysqlslap --no-defaults  -h 127.0.0.1 -P 3307 --query=敏感列无索引where查询.sql --create-schema=db_test  --concurrency=10,20
 mysqlslap --no-defaults  -h 127.0.0.1 -P 3307 --query=敏感列有索引where查询.sql --create-schema=db_test  --concurrency=10,20
 mysqlslap --no-defaults  -h 127.0.0.1 -P 3307 --query=其他列where查询.sql --create-schema=db_test  --concurrency=10,20
 </code></pre><h2 id="缺点">缺点：</h2>
@@ -139,9 +124,8 @@ mysqlslap --no-defaults  -h 127.0.0.1 -P 3307 --query=其他列where查询.sql -
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

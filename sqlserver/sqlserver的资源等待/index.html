@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">SQLServer的资源等待</span></h1>
@@ -84,13 +69,12 @@
 
   <main>
     <h4 id="清除执行计划缓存">清除执行计划缓存</h4>
-<pre><code>DBCC SQLPERF ('sys.dm_os_wait_stats', CLEAR);
-
+<pre tabindex="0"><code>DBCC SQLPERF (&#39;sys.dm_os_wait_stats&#39;, CLEAR);
 </code></pre><ul>
 <li>开始重新统计</li>
 </ul>
 <h3 id="统计sql">统计SQL</h3>
-<pre><code>
+<pre tabindex="0"><code>
   select 
 
   a.[RowNum]
@@ -115,7 +99,7 @@ SELECT [RowNum]
       ,[AvgWait_S]
       ,[AvgRes_S]
       ,[AvgSig_S]
-  FROM [system].[dbo].[dba_WaitType_log] where addtime='2015-03-26 17:04:04.683'
+  FROM [system].[dbo].[dba_WaitType_log] where addtime=&#39;2015-03-26 17:04:04.683&#39;
   ) a left join (
   SELECT [RowNum]
       ,[WaitType]
@@ -127,14 +111,11 @@ SELECT [RowNum]
       ,[AvgWait_S]
       ,[AvgRes_S]
       ,[AvgSig_S]
-  FROM [system].[dbo].[dba_WaitType_log] where addtime='2015-03-26 16:48:00.483'
+  FROM [system].[dbo].[dba_WaitType_log] where addtime=&#39;2015-03-26 16:48:00.483&#39;
  ) b  on a.[WaitType]=b.[WaitType]
- DBCC loginfo('HotelOrder')
-
-
-
+ DBCC loginfo(&#39;HotelOrder&#39;)
 </code></pre><h3 id="资源等待">资源等待：</h3>
-<pre><code>waitstatus
+<pre tabindex="0"><code>waitstatus
 WITH [Waits] AS
     (SELECT
         [wait_type],
@@ -149,19 +130,19 @@ WITH [Waits] AS
             AS [RowNum]
     FROM sys.dm_os_wait_stats
     WHERE [wait_type] NOT IN (
-        N'CLR_SEMAPHORE',    N'LAZYWRITER_SLEEP',
-        N'RESOURCE_QUEUE',   N'SQLTRACE_BUFFER_FLUSH',
-        N'SLEEP_TASK',       N'SLEEP_SYSTEMTASK',
-        N'WAITFOR',          N'HADR_FILESTREAM_IOMGR_IOCOMPLETION',
-        N'CHECKPOINT_QUEUE', N'REQUEST_FOR_DEADLOCK_SEARCH',
-        N'XE_TIMER_EVENT',   N'XE_DISPATCHER_JOIN',
-        N'LOGMGR_QUEUE',     N'FT_IFTS_SCHEDULER_IDLE_WAIT',
-        N'BROKER_TASK_STOP', N'CLR_MANUAL_EVENT',
-        N'CLR_AUTO_EVENT',   N'DISPATCHER_QUEUE_SEMAPHORE',
-        N'TRACEWRITE',       N'XE_DISPATCHER_WAIT',
-        N'BROKER_TO_FLUSH',  N'BROKER_EVENTHANDLER',
-        N'FT_IFTSHC_MUTEX',  N'SQLTRACE_INCREMENTAL_FLUSH_SLEEP',
-        N'DIRTY_PAGE_POLL')
+        N&#39;CLR_SEMAPHORE&#39;,    N&#39;LAZYWRITER_SLEEP&#39;,
+        N&#39;RESOURCE_QUEUE&#39;,   N&#39;SQLTRACE_BUFFER_FLUSH&#39;,
+        N&#39;SLEEP_TASK&#39;,       N&#39;SLEEP_SYSTEMTASK&#39;,
+        N&#39;WAITFOR&#39;,          N&#39;HADR_FILESTREAM_IOMGR_IOCOMPLETION&#39;,
+        N&#39;CHECKPOINT_QUEUE&#39;, N&#39;REQUEST_FOR_DEADLOCK_SEARCH&#39;,
+        N&#39;XE_TIMER_EVENT&#39;,   N&#39;XE_DISPATCHER_JOIN&#39;,
+        N&#39;LOGMGR_QUEUE&#39;,     N&#39;FT_IFTS_SCHEDULER_IDLE_WAIT&#39;,
+        N&#39;BROKER_TASK_STOP&#39;, N&#39;CLR_MANUAL_EVENT&#39;,
+        N&#39;CLR_AUTO_EVENT&#39;,   N&#39;DISPATCHER_QUEUE_SEMAPHORE&#39;,
+        N&#39;TRACEWRITE&#39;,       N&#39;XE_DISPATCHER_WAIT&#39;,
+        N&#39;BROKER_TO_FLUSH&#39;,  N&#39;BROKER_EVENTHANDLER&#39;,
+        N&#39;FT_IFTSHC_MUTEX&#39;,  N&#39;SQLTRACE_INCREMENTAL_FLUSH_SLEEP&#39;,
+        N&#39;DIRTY_PAGE_POLL&#39;)
     )
 SELECT
     [W1].[wait_type] AS [WaitType], 
@@ -186,7 +167,7 @@ HAVING
     SUM ([W2].[Percentage]) - [W1].[Percentage] &lt; 95; -- percentage
 GO
  
--- DBCC SQLPERF (N'sys.dm_os_wait_stats', CLEAR);
+-- DBCC SQLPERF (N&#39;sys.dm_os_wait_stats&#39;, CLEAR);
 latchstatus
 WITH Latches AS
     (SELECT
@@ -198,7 +179,7 @@ WITH Latches AS
         ROW_NUMBER() OVER(ORDER BY wait_time_ms DESC) AS RowNum
     FROM sys.dm_os_latch_stats
     WHERE latch_class NOT IN (
-        'BUFFER')
+        &#39;BUFFER&#39;)
     )
 SELECT
     W1.latch_class AS LatchClass, 
@@ -214,7 +195,6 @@ GROUP BY W1.RowNum, W1.latch_class,
     W1.WaitS, W1.WaitCount, W1.Percentage
 HAVING SUM (W2.Percentage) - W1.Percentage &lt; 95; -- percentage
 GO
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -235,9 +215,8 @@ GO
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

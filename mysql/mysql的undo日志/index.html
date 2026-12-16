@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL的7种日志(三):UndoLog</span></h1>
@@ -117,7 +102,7 @@ Undo Log 在 MySQL InnoDB 存储引擎中用来实现多版本并发控制。事
 <h3 id="31-物理存储位置">3.1 物理存储位置</h3>
 <h4 id="找到具体存放的位置">找到具体存放的位置</h4>
 <p>MySQL5.6.3 之前的版本undolog存储在系统共享表空间里，后续的版本推荐存话在单独的文件中</p>
-<pre><code>mysql&gt; show global variables like '%undo%';
+<pre tabindex="0"><code>mysql&gt; show global variables like &#39;%undo%&#39;;
 +--------------------------+-------------------------+
 | Variable_name            | Value                   |
 +--------------------------+-------------------------+
@@ -129,7 +114,7 @@ Undo Log 在 MySQL InnoDB 存储引擎中用来实现多版本并发控制。事
 +--------------------------+-------------------------+
 5 rows in set (0.01 sec)
 </code></pre><p>在系统中查看</p>
-<pre><code>ll -h /data/mysql3306/innolog
+<pre tabindex="0"><code>ll -h /data/mysql3306/innolog
 total 4.9G
 -rw-r----- 1 mysql mysql 1.0G May 28 15:52 ib_logfile0
 -rw-r----- 1 mysql mysql 1.0G May 28 02:07 ib_logfile1
@@ -165,7 +150,7 @@ total 4.9G
 <p>此次分析，我们用到环境是MySQL8.0.24</p>
 <h4 id="解析undo_001文件">解析undo_001文件</h4>
 <p>通过自制的工具，扫描/data/mysql3306/innolog/undo_001 ,解析出文件信息如下</p>
-<pre><code>文件:/data/mysql3306/innolog/undo_001
+<pre tabindex="0"><code>文件:/data/mysql3306/innolog/undo_001
 解析文件成功，正在分析...
 共有491.0M,16k/页,共有31424页
  Page(0--&gt;1) 文件空间头:共1页,
@@ -191,7 +176,7 @@ total 4.9G
 </code></pre><p><img src="/img/2022/undolog001.png" alt="undolog001"></p>
 <p>这是一个线上系统的真实的undolog真实的物理存储状态。为了便于分析，下面建一个新实例3406，设置undo文件大小为20M,分析文件:/data/mysql3406/innolog/undo_001
 得到结果：</p>
-<pre><code>文件:/data/mysql3406/innolog/undo_001
+<pre tabindex="0"><code>文件:/data/mysql3406/innolog/undo_001
 解析文件成功，正在分析...
 共有10.0M,16k/页,共有640页
  Page(0--&gt;1) 文件空间头:共1页,
@@ -221,7 +206,7 @@ total 4.9G
 </ul>
 <h3 id="41-undo-log实现原子性和持久化的原理">4.1 undo log实现原子性和持久化的原理：</h3>
 <p>假设有dboop_test1、dboop_test2两张表，分别有两条数据为:1,2。</p>
-<pre><code>begin ;
+<pre tabindex="0"><code>begin ;
 update dboop_test1 set A=3 where A=1; 
 update dboop_test2 set B=4 where B=2; 
 ...
@@ -249,7 +234,7 @@ commit;
 </ul>
 <h3 id="41-undo-log-实现mvcc">4.1 undo log 实现mvcc</h3>
 <h4 id="事务a修改数据">事务A,修改数据：</h4>
-<pre><code>假定有这样一条数据
+<pre tabindex="0"><code>假定有这样一条数据
 
 select * from dboop_test1
 A,B
@@ -260,7 +245,7 @@ update  dboop_test1 set B=3 where A=1;
 select sleep(50000);
 commit;
 </code></pre><h4 id="事务b立即去读">事务B,立即去读：</h4>
-<pre><code>begin ;
+<pre tabindex="0"><code>begin ;
 select B from   dboop_test1 where A=1; 
 select sleep(10);
 select B from   dboop_test1 where A=1; 
@@ -306,9 +291,8 @@ commit;
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

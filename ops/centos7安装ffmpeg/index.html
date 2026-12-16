@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">Centos7安装ffmpeg</span></h1>
@@ -72,14 +57,14 @@
 
   <main>
     <h2 id="安装-epel">安装 EPEL</h2>
-<pre><code>yum install epel-release -y
+<pre tabindex="0"><code>yum install epel-release -y
 </code></pre><h2 id="安装nux-dextop-库">安装Nux Dextop 库</h2>
-<pre><code>rpm --import http://li.nux.ro/download/nux/RPM-GPG-KEY-nux.ro
+<pre tabindex="0"><code>rpm --import http://li.nux.ro/download/nux/RPM-GPG-KEY-nux.ro
 rpm -vhU http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-1.el7.nux.noarch.rpm
 </code></pre><h2 id="安装-ffmpeg">安装 FFmpeg</h2>
-<pre><code>yum install ffmpeg ffmpeg-devel -y
+<pre tabindex="0"><code>yum install ffmpeg ffmpeg-devel -y
 </code></pre><h2 id="安装验证">安装验证</h2>
-<pre><code>ffmpeg -version
+<pre tabindex="0"><code>ffmpeg -version
 </code></pre><ul>
 <li>安装成功</li>
 </ul>
@@ -103,9 +88,8 @@ rpm -vhU http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-1.
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

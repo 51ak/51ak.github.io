@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL常用脚本_binlog解析和回滚</span></h1>
@@ -85,17 +70,16 @@
   <main>
     <h2 id="解析binlog">解析binlog</h2>
 <h3 id="方法1mysqlbinlog">方法1:mysqlbinlog</h3>
-<pre><code>mysqlbinlog --no-defaults  --base64-output=decode-rows -vv  --database=dboop   --start-datetime='2020-10-11  00:00:00' --stop-datetime='2020-10-11  15:00:00'  mysql-bin.000075 &gt;75.sql
+<pre tabindex="0"><code>mysqlbinlog --no-defaults  --base64-output=decode-rows -vv  --database=dboop   --start-datetime=&#39;2020-10-11  00:00:00&#39; --stop-datetime=&#39;2020-10-11  15:00:00&#39;  mysql-bin.000075 &gt;75.sql
 
 常用参数
 database：只列出该数据库下的binlog数据，但无法过滤由触发器执行的SQL。
 base64-output=decode-rows -vv：显示具体 SQL 语句。
 skip-gtids=true：忽略 GTID 显示。
-
 </code></pre><ul>
 <li>输出结果</li>
 </ul>
-<pre><code># at 20001
+<pre tabindex="0"><code># at 20001
 #201011 12:04:09 server id 1  end_log_pos 20094 CRC32 0x2b305ac     Query    thread_id=53    exec_time=0    error_code=0
 SET TIMESTAMP=1651011012/*!*/;
 BEGIN
@@ -112,19 +96,18 @@ BEGIN
 <li>type:事件类型Query</li>
 </ul>
 <h3 id="方法2my2sql">方法2:my2sql</h3>
-<pre><code>wget https://www.dboop.com/download/my2sqlv2
+<pre tabindex="0"><code>wget https://www.dboop.com/download/my2sqlv2
 
-/data/my2sql/my2sqlv2   -user root -password 123456 -host 10.0.0.2   -port 3306  -databases dboop -tables test001   -mode repl -work-type 2sql  -start-file mysql-bin.000075 -start-datetime &quot;2020-10-11 15:00:00&quot; -stop-datetime &quot;2020-10-11 15:20:00&quot; -output-dir /data/my2sql/dbooptest/
+/data/my2sql/my2sqlv2   -user root -password 123456 -host 10.0.0.2   -port 3306  -databases dboop -tables test001   -mode repl -work-type 2sql  -start-file mysql-bin.000075 -start-datetime &#34;2020-10-11 15:00:00&#34; -stop-datetime &#34;2020-10-11 15:20:00&#34; -output-dir /data/my2sql/dbooptest/
 </code></pre><h2 id="反解binlog误删数据">反解binlog(误删数据)</h2>
 <ul>
 <li>方法1:my2sql</li>
 </ul>
-<pre><code>wget https://www.dboop.com/download/my2sqlv2
+<pre tabindex="0"><code>wget https://www.dboop.com/download/my2sqlv2
 
-/data/my2sql/my2sqlv2   -user root -password 123456 -host 10.0.02   -port 3306  -databases dboop -tables test001   -mode repl -work-type rollback  -start-file mysql-bin.000075 -start-datetime &quot;2020-10-11 15:00:00&quot; -stop-datetime &quot;2020-10-11 15:20:00&quot; -output-dir /data/my2sql/dbooptest/
+/data/my2sql/my2sqlv2   -user root -password 123456 -host 10.0.02   -port 3306  -databases dboop -tables test001   -mode repl -work-type rollback  -start-file mysql-bin.000075 -start-datetime &#34;2020-10-11 15:00:00&#34; -stop-datetime &#34;2020-10-11 15:20:00&#34; -output-dir /data/my2sql/dbooptest/
 
 -work-type 2sql
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -145,9 +128,8 @@ BEGIN
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

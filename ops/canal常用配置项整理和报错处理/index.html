@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">Canal常用配置项整理</span></h1>
@@ -72,7 +57,7 @@
 
   <main>
     <h2 id="配置模板">配置模板</h2>
-<pre><code>#################################################
+<pre tabindex="0"><code>#################################################
 # 支持gtid的实例，应该打开了。以前我们默认是false
 canal.instance.gtidon=true
 
@@ -118,31 +103,27 @@ canal.mq.partitionsNum=1 #我们用一个区，如果是分区
 #canal.mq.partitionsNum=1
 #canal.mq.maxRequestSize = 2097152
 #################################################
-
 </code></pre><h2 id="我们没用到的配置项">我们没用到的配置项</h2>
-<pre><code># 我们不依赖与canal做这个切换，这里用不着,事实上这几项也确实不好用
+<pre tabindex="0"><code># 我们不依赖与canal做这个切换，这里用不着,事实上这几项也确实不好用
 # 也有可能是我们没用明白
 #canal.instance.standby.address =
 #canal.instance.standby.journal.name =
 #canal.instance.standby.position =
 #canal.instance.standby.timestamp =
 #canal.instance.standby.gtid=
-
-
-
 </code></pre><h2 id="报错处理">报错处理：</h2>
 <ul>
 <li>服务端报错：The message is  bytes when serialized which is larger than the maximum request size</li>
 </ul>
-<pre><code>ERROR c.a.o.canal.connector.kafka.producer.CanalKafkaProducer - java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.RecordTooLargeException: The message is 1333054 bytes when serialized which is larger than the maximum request size you have configured with the max.request.size configuration.
+<pre tabindex="0"><code>ERROR c.a.o.canal.connector.kafka.producer.CanalKafkaProducer - java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.RecordTooLargeException: The message is 1333054 bytes when serialized which is larger than the maximum request size you have configured with the max.request.size configuration.
 </code></pre><blockquote>
 <p>处理：增加canal.mq.maxRequestSize ，默认是1M,改成2M试试</p>
 </blockquote>
-<pre><code>canal.mq.maxRequestSize = 2097152
+<pre tabindex="0"><code>canal.mq.maxRequestSize = 2097152
 </code></pre><ul>
 <li>客户端报错： the group has already rebalanced and assigned the partitions to another member</li>
 </ul>
-<pre><code>CommitFailedError: Commit cannot be completed since the group has already
+<pre tabindex="0"><code>CommitFailedError: Commit cannot be completed since the group has already
             rebalanced and assigned the partitions to another member.
             This means that the time between subsequent calls to poll()
             was longer than the configured max_poll_interval_ms, which
@@ -174,9 +155,8 @@ canal.mq.partitionsNum=1 #我们用一个区，如果是分区
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

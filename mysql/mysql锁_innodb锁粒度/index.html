@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">MySQL的锁:innodb锁粒度详解</span></h1>
@@ -226,11 +211,11 @@
 </ul>
 <h2 id="测试环境准备">测试环境准备</h2>
 <h5 id="准备脚本">准备脚本</h5>
-<pre><code>CREATE TABLE `dboop_locktest` (
+<pre tabindex="0"><code>CREATE TABLE `dboop_locktest` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `username` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `age` int NOT NULL DEFAULT '0',
-  `gender` tinyint NOT NULL DEFAULT '-1',
+  `username` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT &#39;&#39;,
+  `age` int NOT NULL DEFAULT &#39;0&#39;,
+  `gender` tinyint NOT NULL DEFAULT &#39;-1&#39;,
   PRIMARY KEY (`id`),
   KEY `idx_dboop_locktest_age` (`age`),
   KEY `idx_dboop_locktest_name` (`username`)
@@ -241,19 +226,18 @@
 
 insert into dboop_locktest(username,age,gender) 
 values
-('aaa',0,0),
-('bbb',5,1),
-('aaa',6,1),
-('bbb',7,1),
-('aaa',9,1),
-('ccc',10,0),
-('ddd',15,0),
-('eee',20,1),
-('fff',25,1)
+(&#39;aaa&#39;,0,0),
+(&#39;bbb&#39;,5,1),
+(&#39;aaa&#39;,6,1),
+(&#39;bbb&#39;,7,1),
+(&#39;aaa&#39;,9,1),
+(&#39;ccc&#39;,10,0),
+(&#39;ddd&#39;,15,0),
+(&#39;eee&#39;,20,1),
+(&#39;fff&#39;,25,1)
 ;
-
 </code></pre><h5 id="验证">验证</h5>
-<pre><code>select * from dboop_locktest;
+<pre tabindex="0"><code>select * from dboop_locktest;
 +----+----------+-----+--------+
 | id | username | age | gender |
 +----+----------+-----+--------+
@@ -267,12 +251,10 @@ values
 |  8 | eee      |  20 |      1 |
 |  9 | fff      |  25 |      1 |
 +----+----------+-----+--------+
-
-
 </code></pre><h2 id="例子1update不存在的数据有二级索引">例子1:update不存在的数据（有二级索引）</h2>
 <h3 id="事务1">事务1:</h3>
-<pre><code>begin ;
-update dboop_locktest set username='ggg' where age=4;
+<pre tabindex="0"><code>begin ;
+update dboop_locktest set username=&#39;ggg&#39; where age=4;
 </code></pre><h3 id="锁范围">锁范围</h3>
 <p>优化 2：索引上的等值查询，未命中，所在的Net-Key Lock，退化为GAP Lock 。</p>
 <p>根据lock_ordinary锁的定义，需要锁：</p>
@@ -280,23 +262,23 @@ update dboop_locktest set username='ggg' where age=4;
 <li>表dboop_locktest的ix锁</li>
 <li>age=4的二级索引对应的行（这里因为没有符合条件的记录）+（0～5]的间隙锁</li>
 </ul>
-<pre><code>+----------------+------------------------+-----------+-----------+-------------+-----------+
+<pre tabindex="0"><code>+----------------+------------------------+-----------+-----------+-------------+-----------+
 | OBJECT_NAME    | INDEX_NAME             | LOCK_TYPE | LOCK_MODE | LOCK_STATUS | LOCK_DATA |
 +----------------+------------------------+-----------+-----------+-------------+-----------+
 | dboop_locktest | NULL                   | TABLE     | IX        | GRANTED     | NULL      |
 | dboop_locktest | idx_dboop_locktest_age | RECORD    | X,GAP     | GRANTED     | 5, 2      |
 +----------------+------------------------+-----------+-----------+-------------+-----------+
 </code></pre><h3 id="事务2">事务2:</h3>
-<pre><code>insert into dboop_locktest(username,age,gender)  values ('bbb',-1,1); --成功
-insert into dboop_locktest(username,age,gender)  values ('bbb',1,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',2,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',3,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',4,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',5,1);  --成功
+<pre tabindex="0"><code>insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,-1,1); --成功
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,1,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,2,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,3,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,4,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,5,1);  --成功
 </code></pre><h2 id="例子2update数据命中二级索引">例子2:update数据（命中二级索引）</h2>
 <h3 id="事务1-1">事务1:</h3>
-<pre><code>begin ;
-update dboop_locktest set username='ggg' where age=15;
+<pre tabindex="0"><code>begin ;
+update dboop_locktest set username=&#39;ggg&#39; where age=15;
 </code></pre><h3 id="锁范围-1">锁范围</h3>
 <p>索引上的等值查询，如果命中唯一索引，退化为行锁。如果命中普通索引，左右两边的GAP Lock + Record Lock。</p>
 <p>根据lock_ordinary锁的定义，需要锁：</p>
@@ -306,7 +288,7 @@ update dboop_locktest set username='ggg' where age=15;
 <li>主键id=7的record锁</li>
 <li>左右两边的GAP Lock ，（15～20]</li>
 </ul>
-<pre><code>+----------------+------------------------+-----------+---------------+-------------+-----------+
+<pre tabindex="0"><code>+----------------+------------------------+-----------+---------------+-------------+-----------+
 | OBJECT_NAME    | INDEX_NAME             | LOCK_TYPE | LOCK_MODE     | LOCK_STATUS | LOCK_DATA |
 +----------------+------------------------+-----------+---------------+-------------+-----------+
 | dboop_locktest | NULL                   | TABLE     | IX            | GRANTED     | NULL      |
@@ -315,19 +297,18 @@ update dboop_locktest set username='ggg' where age=15;
 | dboop_locktest | idx_dboop_locktest_age | RECORD    | X,GAP         | GRANTED     | 20, 8     |
 +----------------+------------------------+-----------+---------------+-------------+-----------+
 </code></pre><h3 id="事务2-1">事务2:</h3>
-<pre><code>insert into dboop_locktest(username,age,gender)  values ('bbb',10,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',12,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',15,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',16,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',20,1);  --成功
-update dboop_locktest  set username='ggg' where id=7; --失败 
-update dboop_locktest  set username='ggg' where id=6; --成功
-update dboop_locktest  set username='ggg' where id=8; --成功
-
+<pre tabindex="0"><code>insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,10,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,12,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,15,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,16,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,20,1);  --成功
+update dboop_locktest  set username=&#39;ggg&#39; where id=7; --失败 
+update dboop_locktest  set username=&#39;ggg&#39; where id=6; --成功
+update dboop_locktest  set username=&#39;ggg&#39; where id=8; --成功
 </code></pre><h2 id="例子3update数据二级索引范围">例子3:update数据（二级索引范围）</h2>
 <h3 id="事务1-2">事务1:</h3>
-<pre><code>begin ;
-update dboop_locktest set username='ggg' where age&gt;=14 and age&lt;17 ;
+<pre tabindex="0"><code>begin ;
+update dboop_locktest set username=&#39;ggg&#39; where age&gt;=14 and age&lt;17 ;
 </code></pre><h3 id="锁范围-2">锁范围</h3>
 <ul>
 <li>索引在范围查询：
@@ -343,7 +324,7 @@ update dboop_locktest set username='ggg' where age&gt;=14 and age&lt;17 ;
 <li>主键id=7的record锁</li>
 <li>主键id=8的record锁</li>
 </ul>
-<pre><code>+----------------+------------------------+-----------+---------------+-------------+-----------+
+<pre tabindex="0"><code>+----------------+------------------------+-----------+---------------+-------------+-----------+
 | OBJECT_NAME    | INDEX_NAME             | LOCK_TYPE | LOCK_MODE     | LOCK_STATUS | LOCK_DATA |
 +----------------+------------------------+-----------+---------------+-------------+-----------+
 | dboop_locktest | NULL                   | TABLE     | IX            | GRANTED     | NULL      |
@@ -353,20 +334,19 @@ update dboop_locktest set username='ggg' where age&gt;=14 and age&lt;17 ;
 | dboop_locktest | PRIMARY                | RECORD    | X,REC_NOT_GAP | GRANTED     | 8         |
 +----------------+------------------------+-----------+---------------+-------------+-----------+
 </code></pre><h3 id="事务2-2">事务2:</h3>
-<pre><code>insert into dboop_locktest(username,age,gender)  values ('bbb',9,1); --成功
-insert into dboop_locktest(username,age,gender)  values ('bbb',10,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',12,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',15,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',16,1);  --失败 
-insert into dboop_locktest(username,age,gender)  values ('bbb',20,1);  --成功
-update dboop_locktest  set username='ggg' where id=7; --失败 
-update dboop_locktest  set username='ggg' where id=6; --成功
-update dboop_locktest  set username='ggg' where id=8; --失败
-
+<pre tabindex="0"><code>insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,9,1); --成功
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,10,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,12,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,15,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,16,1);  --失败 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,20,1);  --成功
+update dboop_locktest  set username=&#39;ggg&#39; where id=7; --失败 
+update dboop_locktest  set username=&#39;ggg&#39; where id=6; --成功
+update dboop_locktest  set username=&#39;ggg&#39; where id=8; --失败
 </code></pre><h2 id="例子3update数据无索引">例子3:update数据（无索引）</h2>
 <h3 id="事务1-3">事务1:</h3>
-<pre><code>begin ;
-update dboop_locktest set username='ggg' where  gender=1 ;
+<pre tabindex="0"><code>begin ;
+update dboop_locktest set username=&#39;ggg&#39; where  gender=1 ;
 </code></pre><h3 id="锁范围-3">锁范围</h3>
 <p>对无索引列的情况，需要对表中的所有行都加上lock_ordinary锁+最大间隙锁 = 锁全表记录</p>
 <p>根据lock_ordinary锁的定义，需要锁：</p>
@@ -375,7 +355,7 @@ update dboop_locktest set username='ggg' where  gender=1 ;
 <li>对表中所有行的lock_ordinary锁（包括gender&lt;&gt;1的行）</li>
 <li>对表dboop_locktest，id值最大到正无穷supremum pseudo-record锁，（14&ndash;无穷大）</li>
 </ul>
-<pre><code>+----------------+------------+-----------+-----------+-------------+------------------------+
+<pre tabindex="0"><code>+----------------+------------+-----------+-----------+-------------+------------------------+
 | OBJECT_NAME    | INDEX_NAME | LOCK_TYPE | LOCK_MODE | LOCK_STATUS | LOCK_DATA              |
 +----------------+------------+-----------+-----------+-------------+------------------------+
 | dboop_locktest | NULL       | TABLE     | IX        | GRANTED     | NULL                   |
@@ -393,15 +373,15 @@ update dboop_locktest set username='ggg' where  gender=1 ;
 | dboop_locktest | PRIMARY    | RECORD    | X         | GRANTED     | 14                     |
 +----------------+------------+-----------+-----------+-------------+------------------------+
 </code></pre><h3 id="事务2-3">事务2:</h3>
-<pre><code>insert into dboop_locktest(username,age,gender)  values ('bbb',11,1); 
-insert into dboop_locktest(username,age,gender)  values ('bbb',20,1); 
-insert into dboop_locktest(username,age,gender)  values ('bbb',25,0);
-insert into dboop_locktest(username,age,gender)  values ('bbb',300,0);
-insert into dboop_locktest(username,age,gender)  values ('bbb',-300,0);
-update dboop_locktest  set username='ggg' where id=7;
-update dboop_locktest  set username='ggg' where id=6; 
-update dboop_locktest  set username='ggg' where id=8; 
-insert into dboop_locktest(id,username,age,gender)  values (11,'bbb',11,1); 
+<pre tabindex="0"><code>insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,11,1); 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,20,1); 
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,25,0);
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,300,0);
+insert into dboop_locktest(username,age,gender)  values (&#39;bbb&#39;,-300,0);
+update dboop_locktest  set username=&#39;ggg&#39; where id=7;
+update dboop_locktest  set username=&#39;ggg&#39; where id=6; 
+update dboop_locktest  set username=&#39;ggg&#39; where id=8; 
+insert into dboop_locktest(id,username,age,gender)  values (11,&#39;bbb&#39;,11,1); 
 </code></pre><p>以上语句全部失败。</p>
 <p>&ndash;
 done</p>
@@ -425,9 +405,8 @@ done</p>
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

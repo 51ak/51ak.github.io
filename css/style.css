@@ -21,6 +21,7 @@ body {
   line-height: 1.8;
   color: var(--ink);
   background: #fdfdfb;
+  overflow-wrap: break-word;
 }
 
 /* ---- 顶栏 ---- */
@@ -42,8 +43,8 @@ header nav a:hover { background: rgba(255, 255, 255, .14); text-decoration: none
 .pull-right { float: right; }
 
 /* ---- 文章页 ---- */
-.article-meta { margin: 2.2rem 0 1rem; padding: 0; }
-.article-meta h1, h1 .title {
+.article-meta { margin: 1.8rem 0 1rem; padding: 0; }
+.article-meta h1, .content-wrapper h1, h1 .title {
   font-size: 1.75rem;
   line-height: 1.4;
   font-weight: 700;
@@ -150,6 +151,35 @@ table {
 table thead th { border-bottom: 1px solid var(--line); }
 th, td { padding: .45rem .7rem; font-size: .9375rem; }
 tr:nth-child(even) { background: var(--wash); }
+
+/* 分页 */
+.pagination {
+  margin: 2.2rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: .875rem;
+}
+.pagination a, .pagination span { padding: .25em .6em; }
+.pager-link { color: var(--accent); }
+.pager-status { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* 文末公众号订阅块 */
+.subscribe {
+  margin: 2.5rem 0 0;
+  text-align: center;
+  font-size: .8125rem;
+  color: var(--ink-soft);
+}
+.subscribe img {
+  display: block;
+  width: 300px;
+  margin: 0 auto .5rem;
+  padding: .25rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
 
 /* 强调色工具类（列表页标题高亮沿用） */
 .f_import { color: #d4506b; }

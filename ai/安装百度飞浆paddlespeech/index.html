@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">安装百度飞浆PaddleSpeech</span></h1>
@@ -72,19 +57,17 @@
 
   <main>
     <h2 id="安装">安装</h2>
-<pre><code>
+<pre tabindex="0"><code>
 pip3.9 install paddlepaddle -i https://mirror.baidu.com/pypi/simple
 pip3.9 install pytest-runner -i https://mirror.baidu.com/pypi/simple
 pip3.9 install paddlespeech -i https://mirror.baidu.com/pypi/simple
-
-</code></pre><h2 id="报错1importerror-lib64libstdcso6-version-glibcxx_3422-not-found">报错1:ImportError: /lib64/libstdc++.so.6: version `GLIBCXX_3.4.22' not found</h2>
+</code></pre><h2 id="报错1importerror-lib64libstdcso6-version-glibcxx_3422-not-found">报错1:ImportError: /lib64/libstdc++.so.6: version `GLIBCXX_3.4.22&rsquo; not found</h2>
 <ul>
 <li>解决：</li>
 </ul>
-<pre><code> find / -name &quot;libstdc++.so.6*&quot; #找到一个路径
+<pre tabindex="0"><code> find / -name &#34;libstdc++.so.6*&#34; #找到一个路径
  
 export LD_LIBRARY_PATH=/root/anaconda3/pkgs/libstdcxx-ng-8.2.0-hdf63c60_1/lib/:$LD_LIBRARY_PATH
-
 </code></pre><h2 id="报错2">报错2:</h2>
 
     <a href="/"> >> Home</a>
@@ -106,9 +89,8 @@ export LD_LIBRARY_PATH=/root/anaconda3/pkgs/libstdcxx-ng-8.2.0-hdf63c60_1/lib/:$
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

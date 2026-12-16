@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">快速用python,uv安装一个mcp服务</span></h1>
@@ -72,61 +57,56 @@
 
   <main>
     <h2 id="安装uv">安装uv</h2>
-<pre><code>
+<pre tabindex="0"><code>
 sudo -s
-curl &quot;https://dba.corp.shiqiao.com/static/download/install_uv.sh&quot; -o install_uv.sh
+curl &#34;https://dba.corp.shiqiao.com/static/download/install_uv.sh&#34; -o install_uv.sh
 sh install_uv.sh
 
 ln -s /Users/kouko/.local/bin/* /usr/local/bin
 
 exit
 </code></pre><h2 id="配置uv环境">配置uv环境</h2>
-<pre><code> uv python install 3.12
+<pre tabindex="0"><code> uv python install 3.12
  uv venv --python 3.12
  uv pip install mcp 
  uv python pin 3.12
-
 </code></pre><h2 id="制作简单mcp服务">制作简单mcp服务</h2>
-<pre><code>
+<pre tabindex="0"><code>
 from mcp.server.fastmcp import FastMCP
 
 # 创建一个启用调试模式的 MCP 服务器
-mcp = FastMCP(&quot;Demo&quot;, debug=True)
+mcp = FastMCP(&#34;Demo&#34;, debug=True)
 
 # 定义加法工具
 @mcp.tool()
 def add(a: int, b: int) -&gt; int:
-    &quot;&quot;&quot;Add two numbers&quot;&quot;&quot;
+    &#34;&#34;&#34;Add two numbers&#34;&#34;&#34;
     return a + b
 
 # 运行服务器
-if __name__ == &quot;__main__&quot;:
-    print(&quot;Starting MCP server in stdio mode&quot;)
-    mcp.run(transport=&quot;stdio&quot;)
-
+if __name__ == &#34;__main__&#34;:
+    print(&#34;Starting MCP server in stdio mode&#34;)
+    mcp.run(transport=&#34;stdio&#34;)
 </code></pre><h2 id="启动">启动</h2>
-<pre><code>uv pip install mcp 
+<pre tabindex="0"><code>uv pip install mcp 
 uv run mcp_server.py
-
-
 </code></pre><h2 id="应用">应用</h2>
 <ul>
 <li>在你的mcp服务串配置以下内容，就可以得到一个mcp服务可用了</li>
 </ul>
-<pre><code>{
-  &quot;mcpServers&quot;: {
-    &quot;mcp_dboop&quot;: {
-      &quot;command&quot;: &quot;uv&quot;,
-      &quot;args&quot;: [
-        &quot;--directory&quot;,
-        &quot;{这里替换成你的项目绝对路径}/mcp_dboop&quot;,
-        &quot;run&quot;,
-        &quot;mcp_server.py&quot;
+<pre tabindex="0"><code>{
+  &#34;mcpServers&#34;: {
+    &#34;mcp_dboop&#34;: {
+      &#34;command&#34;: &#34;uv&#34;,
+      &#34;args&#34;: [
+        &#34;--directory&#34;,
+        &#34;{这里替换成你的项目绝对路径}/mcp_dboop&#34;,
+        &#34;run&#34;,
+        &#34;mcp_server.py&#34;
       ]
     }
   }
 }
-
 </code></pre><p><img src="/img/2024/567000000567181745231819.png" alt="mcp_server"></p>
 
     <a href="/"> >> Home</a>
@@ -148,9 +128,8 @@ uv run mcp_server.py
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

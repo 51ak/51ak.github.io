@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">SQLServer联机重建或组织索引</span></h1>
@@ -82,7 +67,7 @@
 
   <main>
     <h3 id="索引维护-联机重建或组织索引">索引维护 联机重建或组织索引</h3>
-<pre><code>CREATE procedure [pr_auto_indexdefrag_online]
+<pre tabindex="0"><code>CREATE procedure [pr_auto_indexdefrag_online]
 as
 
 begin
@@ -94,31 +79,31 @@ declare @Db_name nvarchar(256)
 ,@PctFrag decimal
 ,@Defrag nvarchar(max)
 
-if exists(select 1 from sys.objects where object_id =object_id(N'#tmp')) Drop table #tmp;
-if exists(select 1 from sys.objects where object_id =object_id(N'#tmp_sub')) Drop table #tmp_sub;
+if exists(select 1 from sys.objects where object_id =object_id(N&#39;#tmp&#39;)) Drop table #tmp;
+if exists(select 1 from sys.objects where object_id =object_id(N&#39;#tmp_sub&#39;)) Drop table #tmp_sub;
 
 create table #tmp_sub(database_id int,dbname nvarchar(32),tablename nvarchar(128),index_type_desc nvarchar(128))
 create table #tmp(database_id int,dbname nvarchar(256),tablename nvarchar(256),indexname nvarchar(256),type_desc nvarchar(128),schemaname nvarchar(256),avgfragment decimal)
 
 ------找出 text、ntext、image、varchar(max)、nvarchar(max)、varbinary(max)、xml 或大型 CLR 类型的列
 
-exec sp_MSforeachdb 'insert into #tmp_sub(database_id,dbname,tablename,index_type_desc)
-select distinct c.database_id,''?'' dbname,b.name,''CLUSTERED''
+exec sp_MSforeachdb &#39;insert into #tmp_sub(database_id,dbname,tablename,index_type_desc)
+select distinct c.database_id,&#39;&#39;?&#39;&#39; dbname,b.name,&#39;&#39;CLUSTERED&#39;&#39;
 from
-sys.dm_db_index_physical_stats(DB_ID(''?''),NULL,NULL,NULL,''SAMPLED'') as a
+sys.dm_db_index_physical_stats(DB_ID(&#39;&#39;?&#39;&#39;),NULL,NULL,NULL,&#39;&#39;SAMPLED&#39;&#39;) as a
 join sys.tables as b on a.object_id=b.object_id
 join sys.databases as c on a.database_id=c.database_id
 join sys.all_columns d on d.object_id =a.object_id
-join sys.sysobjects e on d.object_id=e.id and e.xtype=''U''
+join sys.sysobjects e on d.object_id=e.id and e.xtype=&#39;&#39;U&#39;&#39;
 join sys.types f on d.user_type_id=f.user_type_id
-where b.type_desc=''USER_TABLE'' and b.is_ms_shipped=0 and (d.max_length =-1
-OR (f.name in (''image'',''text'',''ntext'',''xml'',''varbinary'',''binary'')))'
+where b.type_desc=&#39;&#39;USER_TABLE&#39;&#39; and b.is_ms_shipped=0 and (d.max_length =-1
+OR (f.name in (&#39;&#39;image&#39;&#39;,&#39;&#39;text&#39;&#39;,&#39;&#39;ntext&#39;&#39;,&#39;&#39;xml&#39;&#39;,&#39;&#39;varbinary&#39;&#39;,&#39;&#39;binary&#39;&#39;)))&#39;
 ---- d.max_length =-1 ( varchar(max) 如果表中有某列是这些类型，则重建索引会报错
 ----找出 所有库中的索引
 
-exec sp_MSforeachdb 'insert into #tmp(database_id,dbname,tablename,indexname,type_desc,schemaname,avgfragment)
-select distinct d.database_id,''?'' dbname,c.name,b.name,b.type_desc,e.name,a.avg_fragmentation_in_percent
-from sys.dm_db_index_physical_stats(DB_ID(''?''),NULL,NULL,NULL,''SAMPLED'') as a
+exec sp_MSforeachdb &#39;insert into #tmp(database_id,dbname,tablename,indexname,type_desc,schemaname,avgfragment)
+select distinct d.database_id,&#39;&#39;?&#39;&#39; dbname,c.name,b.name,b.type_desc,e.name,a.avg_fragmentation_in_percent
+from sys.dm_db_index_physical_stats(DB_ID(&#39;&#39;?&#39;&#39;),NULL,NULL,NULL,&#39;&#39;SAMPLED&#39;&#39;) as a
 join sys.indexes as b on a.object_id=b.object_id and a.index_id=b.index_id
 join sys.tables as c on a.object_id=c.object_id
 join sys.databases as d on a.database_id=d.database_id
@@ -127,8 +112,8 @@ join sys.sysobjects f on c.object_id=f.id
 join sys.all_columns g on f.id=g.object_id
 join sys.types h on g.user_type_id=h.user_type_id
 where a.avg_fragmentation_in_percent &gt;20
-and c.type=''U'' and f.xtype=''U''
-and c.is_ms_shipped=0 '
+and c.type=&#39;&#39;U&#39;&#39; and f.xtype=&#39;&#39;U&#39;&#39;
+and c.is_ms_shipped=0 &#39;
 
 declare frg_cur cursor for
 select dbname,tablename,indexname,
@@ -142,12 +127,12 @@ while @@FETCH_STATUS=0
 begin
 if @PctFrag between 20.0 and 40.0
 begin
-set @Defrag=N' ALTER INDEX '+@IndexName+' ON'+@Db_name+'.'+@SchemaName+'.'+ @TableName +' REORGANIZE'--重新组织索引页不删除索引
+set @Defrag=N&#39; ALTER INDEX &#39;+@IndexName+&#39; ON&#39;+@Db_name+&#39;.&#39;+@SchemaName+&#39;.&#39;+ @TableName +&#39; REORGANIZE&#39;--重新组织索引页不删除索引
 EXEC SP_EXECUTESQL @Defrag
 end
 else if @PctFrag&gt;40.0
 begin
-SET @Defrag=N' ALTER INDEX '+@IndexName+' ON'+@Db_name+'.'+@SchemaName+'.'+ @TableName +' REBUILD WITH (ONLINE = ON )'--联机重建索引。即不锁定表重新创建索引
+SET @Defrag=N&#39; ALTER INDEX &#39;+@IndexName+&#39; ON&#39;+@Db_name+&#39;.&#39;+@SchemaName+&#39;.&#39;+ @TableName +&#39; REBUILD WITH (ONLINE = ON )&#39;--联机重建索引。即不锁定表重新创建索引
 EXEC SP_EXECUTESQL @Defrag
 end
 fetch next from frg_cur into @Db_name,@TableName,@IndexName,@SchemaName,@PctFrag
@@ -158,7 +143,6 @@ deallocate frg_cur
 end
 
 set nocount off
-
 </code></pre>
     <a href="/"> >> Home</a>
   </main>
@@ -179,9 +163,8 @@ set nocount off
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 

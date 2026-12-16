@@ -25,45 +25,30 @@
   <script src="/js/highlight.min.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <nav>
-    <ul>
-      
-      
+    <ul id="site-nav">
       <li class="pull-left current">
         <a href="/">dboop.com</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/">首页</a>
       </li>
       
-      
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/categories/">分类</a>
       </li>
       
-
-      
-    <li class="pull-left ">
+      <li class="pull-left">
         <a href="/dba2019/">归档</a>
       </li>
       
-       
-      <li class="pull-left ">
-        <a href="/580top/html/mysql/l_13_1.htm">580top</a>
-      </li>
-      
-      <li class="pull-left ">
-        <a href="/run51ak">跑步</a>
-      </li>
-      <li class="pull-left ">
+      <li class="pull-left">
         <a href="/post/2000/aboutdboop.html">关于</a>
       </li>
-
+      
     </ul>
   </nav>
 </header>
-    <br/>
 
 <div class="article-meta">
 <h1><span class="title">透明数据加密测试</span></h1>
@@ -111,7 +96,7 @@
 <ul>
 <li>访问数据库得到的数据如下</li>
 </ul>
-<pre><code> mysqlw -h 127.0.2.30 -P 3401 dbsec -e &quot;select pumpid,tablename from ogg_pump  order by pumpid limit 10&quot;
+<pre tabindex="0"><code> mysqlw -h 127.0.2.30 -P 3401 dbsec -e &#34;select pumpid,tablename from ogg_pump  order by pumpid limit 10&#34;
 +--------+-------------------+
 | pumpid | tablename         |
 +--------+-------------------+
@@ -127,7 +112,7 @@
 |     10 | HSJ_FR_POSITION   |
 +--------+-------------------+
 
-mysqlw -h 127.0.2.30 -P 3401 dbsec -e &quot;select addtime,cpu,network_in from wc_host_arch  order by addtime limit 10&quot;
+mysqlw -h 127.0.2.30 -P 3401 dbsec -e &#34;select addtime,cpu,network_in from wc_host_arch  order by addtime limit 10&#34;
 +---------------------+------+------------+
 | addtime             | cpu  | network_in |
 +---------------------+------+------------+
@@ -148,14 +133,13 @@ ll -h
 total 2.1G
 -rw-r----- 1 mysql mysql 112K Oct  8 14:19 ogg_pump.ibd
 -rw-r----- 1 mysql mysql 2.1G Oct  8 14:39 wc_host_arch.ibd
-
 </code></pre><h3 id="加密后状态">加密后状态</h3>
 <ul>
 <li>采用闪电加密后得到一个proxy地址</li>
 <li>通过原连接串访问得到的和加密前是一样的</li>
 <li>通过proxy访问得到的数据如下</li>
 </ul>
-<pre><code>mysqlw -h 127.0.2.31 -P 5566 dbsec -e &quot;select pumpid,tablename from ogg_pump  order by pumpid limit 10&quot;
+<pre tabindex="0"><code>mysqlw -h 127.0.2.31 -P 5566 dbsec -e &#34;select pumpid,tablename from ogg_pump  order by pumpid limit 10&#34;
 +--------+-------------------+
 | pumpid | tablename         |
 +--------+-------------------+
@@ -172,7 +156,7 @@ total 2.1G
 +--------+-------------------+
 
 
-mysqlw -h 127.0.2.31 -P 5566 dbsec -e &quot;select addtime,cpu,network_in from wc_host_arch  order by addtime limit 10&quot;
+mysqlw -h 127.0.2.31 -P 5566 dbsec -e &#34;select addtime,cpu,network_in from wc_host_arch  order by addtime limit 10&#34;
 +---------------------+--------+------------+
 | addtime             | cpu    | network_in |
 +---------------------+--------+------------+
@@ -196,11 +180,11 @@ total 2.1G
 <li>数据对比下，加密后，数值类型变成：原数值加100，字符类型变成*</li>
 </ul>
 <h2 id="测试一表删除后重新创建同样的表加密规则是否可用">测试一：表删除后，重新创建同样的表，加密规则是否可用</h2>
-<pre><code>drop table ogg_pump;
+<pre tabindex="0"><code>drop table ogg_pump;
 
 mysqlw -h 127.0.2.30 -P 3401 dbsec &lt;ogg_pump.sql 
 
-mysqlw -h 127.0.2.31 -P 5566 dbsec -e &quot;select pumpid,tablename from ogg_pump  order by pumpid limit 10&quot;
+mysqlw -h 127.0.2.31 -P 5566 dbsec -e &#34;select pumpid,tablename from ogg_pump  order by pumpid limit 10&#34;
 +--------+-------------------+
 | pumpid | tablename         |
 +--------+-------------------+
@@ -219,9 +203,9 @@ mysqlw -h 127.0.2.31 -P 5566 dbsec -e &quot;select pumpid,tablename from ogg_pum
 <li>结论：删除重建后，加密规则还在（这是合理的，符合预期）</li>
 </ul>
 <h2 id="测试二列重命名后加密规则是否可用">测试二：列重命名后。加密规则是否可用</h2>
-<pre><code>mysqlw -h 127.0.2.31 -P 5566 dbsec -e &quot;alter table ogg_pump rename  column  tablename to tablename_new&quot;
+<pre tabindex="0"><code>mysqlw -h 127.0.2.31 -P 5566 dbsec -e &#34;alter table ogg_pump rename  column  tablename to tablename_new&#34;
 
-mysqlw -h 127.0.2.31 -P 5566 dbsec -e &quot;select pumpid,tablename_new from ogg_pump  order by pumpid limit 10&quot;
+mysqlw -h 127.0.2.31 -P 5566 dbsec -e &#34;select pumpid,tablename_new from ogg_pump  order by pumpid limit 10&#34;
 +--------+-------------------+
 | pumpid | tablename_new     |
 +--------+-------------------+
@@ -237,10 +221,10 @@ mysqlw -h 127.0.2.31 -P 5566 dbsec -e &quot;select pumpid,tablename_new from ogg
 |    110 | HSJ_FR_POSITION   |
 +--------+-------------------+
 
-mysqlw -h 127.0.2.31 -P 5566 dbsec -e &quot;alter table ogg_pump rename column tablename_new  to tablename&quot;
+mysqlw -h 127.0.2.31 -P 5566 dbsec -e &#34;alter table ogg_pump rename column tablename_new  to tablename&#34;
 
 
-mysqlw -h 127.0.2.31 -P 5566 dbsec -e &quot;select pumpid,tablename from ogg_pump  order by pumpid limit 10&quot;
+mysqlw -h 127.0.2.31 -P 5566 dbsec -e &#34;select pumpid,tablename from ogg_pump  order by pumpid limit 10&#34;
 +--------+-------------------+
 | pumpid | tablename         |
 +--------+-------------------+
@@ -262,17 +246,17 @@ mysqlw -h 127.0.2.31 -P 5566 dbsec -e &quot;select pumpid,tablename from ogg_pum
 <ul>
 <li>新建一个新实例：</li>
 </ul>
-<pre><code> mysqlw -h 127.0.2.27 -P 3405
+<pre tabindex="0"><code> mysqlw -h 127.0.2.27 -P 3405
 -- 建库
 create database dbsec_re ;
 -- 建表
  CREATE TABLE `ogg_pump` (
-  `pumpid` int NOT NULL AUTO_INCREMENT COMMENT 'AS the pump id',
-  `dbid` int NOT NULL DEFAULT '0',
-  `tableid` int NOT NULL DEFAULT '0',
-  `pumpname` varchar(50) NOT NULL DEFAULT '',
-  `dbname` varchar(50) NOT NULL DEFAULT '',
-  `tablename` varchar(100) NOT NULL DEFAULT '',
+  `pumpid` int NOT NULL AUTO_INCREMENT COMMENT &#39;AS the pump id&#39;,
+  `dbid` int NOT NULL DEFAULT &#39;0&#39;,
+  `tableid` int NOT NULL DEFAULT &#39;0&#39;,
+  `pumpname` varchar(50) NOT NULL DEFAULT &#39;&#39;,
+  `dbname` varchar(50) NOT NULL DEFAULT &#39;&#39;,
+  `tablename` varchar(100) NOT NULL DEFAULT &#39;&#39;,
   PRIMARY KEY (`pumpid`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 ;
 
@@ -293,7 +277,7 @@ ll
 ALTER TABLE ogg_pump IMPORT TABLESPACE;
 
 - 产生报错，无法挂载：
-2023-10-08T16:51:24.246220+08:00 1 [ERROR] [MY-012222] [InnoDB] Data file './dbsec_re/ogg_pump.ibd' uses page size 0, but the innodb_page_size start-up parameter is 16384
+2023-10-08T16:51:24.246220+08:00 1 [ERROR] [MY-012222] [InnoDB] Data file &#39;./dbsec_re/ogg_pump.ibd&#39; uses page size 0, but the innodb_page_size start-up parameter is 16384
 2023-10-08T16:51:24.246663+08:00 1 [ERROR] [MY-012592] [InnoDB] Operating system error number 2 in a file operation.
 2023-10-08T16:51:24.247073+08:00 1 [ERROR] [MY-012593] [InnoDB] The error means the system cannot find the path specified.
 
@@ -314,8 +298,8 @@ select * from ogg_pump;
 <ul>
 <li>主实例安装clone插件</li>
 </ul>
-<pre><code>
-mysql&gt; INSTALL PLUGIN clone SONAME 'mysql_clone.so';
+<pre tabindex="0"><code>
+mysql&gt; INSTALL PLUGIN clone SONAME &#39;mysql_clone.so&#39;;
 Query OK, 0 rows affected (0.05 sec)
 
 mysql&gt; show plugins;
@@ -331,17 +315,16 @@ mysql&gt; show plugins;
 </code></pre><ul>
 <li>3405实例</li>
 </ul>
-<pre><code>
-INSTALL PLUGIN clone SONAME 'mysql_clone.so';
+<pre tabindex="0"><code>
+INSTALL PLUGIN clone SONAME &#39;mysql_clone.so&#39;;
 Query OK, 0 rows affected (0.03 sec)
 
-mysql&gt; set global clone_valid_donor_list='127.0.2.30:3401';
+mysql&gt; set global clone_valid_donor_list=&#39;127.0.2.30:3401&#39;;
 Query OK, 0 rows affected (0.00 sec)
 
-mysql&gt;  CLONE INSTANCE FROM dba@'127.0.2.30':3401 identified by '************';
+mysql&gt;  CLONE INSTANCE FROM dba@&#39;127.0.2.30&#39;:3401 identified by &#39;************&#39;;
 
 克隆完成后，实例和数据验证无问题
-
 </code></pre><ul>
 <li>结论：闪电加密未影响到备份clone插件</li>
 </ul>
@@ -375,9 +358,8 @@ mysql&gt;  CLONE INSTANCE FROM dba@'127.0.2.30':3401 identified by '************
 
 
 
-<div style="margin-top:80px">
-<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" style="width:420px;" />
-<br />
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
 扫描上面的二维码，关注我的《数据库工作笔记》公众号
 </div>
 
