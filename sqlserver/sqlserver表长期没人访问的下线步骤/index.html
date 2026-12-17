@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="zh-cn">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sqlserver表长期没人访问的下线步骤| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261219" />
+  
+    
+    
+   
+    
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"K2Iiv8isAYH4TLPh",ck:"K2Iiv8isAYH4TLPh"})</script>
+  
+  
+      
+  </head>
+  <body>
+
+    <header>
+
+
+  <link rel="stylesheet" href="/css/atom-one-light.min.css">
+  <script src="/js/highlight.min.js"></script>
+  <script>hljs.initHighlightingOnLoad();</script>
+  <nav>
+    <ul id="site-nav">
+      <li class="pull-left current">
+        <a href="/">dboop.com</a>
+      </li>
+      
+      <li class="pull-left">
+        <a href="/">首页</a>
+      </li>
+      
+      <li class="pull-left">
+        <a href="/categories/">分类</a>
+      </li>
+      
+      <li class="pull-left">
+        <a href="/dba2019/">归档</a>
+      </li>
+      
+      <li class="pull-left">
+        <a href="/post/2000/aboutdboop.html">关于</a>
+      </li>
+      
+    </ul>
+  </nav>
+</header>
+
+<div class="article-meta">
+<h1><span class="title">sqlserver表长期没人访问的下线步骤</span></h1>
+</div>
+
+
+  <main>
+    <p>很多公司因为历史原因，需要下线SQLSERVER里的表或者库。在下线前需要排查确定这些表无人访问</p>
+<h1 id="下线步骤">下线步骤</h1>
+<ol>
+<li>整理库表的最后访问时间（一般是最近一个月的）</li>
+<li>改掉程序中对这些复制订阅表的从库访问（如果有）</li>
+<li>在测试环境sp_rename 这些表，加上指定后缀(_dbadel)</li>
+<li>如果有问题回滚sp_rename</li>
+<li>保留2周后备份删除</li>
+</ol>
+<h1 id="获得表的最后访问时间">获得表的最后访问时间</h1>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-SQL" data-lang="SQL"><span style="display:flex;"><span><span style="color:#66d9ef">IF</span> OBJECT_ID(<span style="color:#e6db74">&#39;tempdb.dbo.#tableused&#39;</span>, <span style="color:#e6db74">&#39;U&#39;</span>) <span style="color:#66d9ef">IS</span> <span style="color:#66d9ef">NULL</span> 
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">BEGIN</span> 
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">TABLE</span> <span style="color:#f92672">#</span>tableused
+</span></span><span style="display:flex;"><span>(
+</span></span><span style="display:flex;"><span>DBName VARCHAR(<span style="color:#ae81ff">100</span>) ,
+</span></span><span style="display:flex;"><span>TableName VARCHAR(<span style="color:#ae81ff">100</span>) ,
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">reads</span> BIGINT ,
+</span></span><span style="display:flex;"><span>writes bigint,
+</span></span><span style="display:flex;"><span>last_system_seek DATETIME ,
+</span></span><span style="display:flex;"><span>last_user_seek DATETIME ,
+</span></span><span style="display:flex;"><span>last_user_scan DATETIME ,
+</span></span><span style="display:flex;"><span>last_user_lookup DATETIME ,
+</span></span><span style="display:flex;"><span>last_user_update DATETIME ,
+</span></span><span style="display:flex;"><span>tableCreateTime DATETIME
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">END</span> 
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">EXEC</span> sp_msforeachdb <span style="color:#e6db74">&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">declare @dbname varchar(200);
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">select @dbname=&#39;&#39;?&#39;&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">if (@dbname not in (&#39;&#39;system&#39;&#39;) and db_id(@dbname)&gt;4) and @dbname not like &#39;&#39;%dbo%&#39;&#39;  --在这里排掉不需要统计的库
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">begin
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">execute
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">(
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#39;&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">use &#39;&#39;+ @dbname+&#39;&#39;;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">insert into #tableused
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">select &#39;&#39;&#39;&#39;&#39;&#39;+ @dbname+&#39;&#39;&#39;&#39;&#39;&#39;, 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">obj.name AS TableName , 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">sum(indUsage.user_seeks+indUsage.user_scans+indUsage.user_lookups) as  reads,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">sum(indUsage.user_updates) as writes, 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">max(indUsage.last_system_seek ) as last_system_seek , 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">max(indUsage.last_user_seek)   as last_user_seek,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">max(indUsage.last_user_scan)   as last_user_scan,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">max(indUsage.last_user_lookup) as last_user_lookup,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">max(indUsage.last_user_update  ) as last_user_update,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">min(obj.create_date) as create_date
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">FROM &#39;&#39;+ @dbname + &#39;&#39;.sys.indexes AS ind 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">INNER JOIN &#39;&#39;+ @dbname + &#39;&#39;.sys.objects AS obj ON ind.object_id = obj.object_id 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">LEFT JOIN &#39;&#39;+ @dbname + &#39;&#39;.sys.dm_db_index_usage_stats indUsage ON ind.object_id = indUsage.object_id AND indUsage.database_id=DB_ID(&#39;&#39;&#39;&#39;&#39;&#39;+ @dbname+&#39;&#39;&#39;&#39;&#39;&#39;)
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">AND ind.index_id = indUsage.index_id 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">WHERE obj.type &lt;&gt; &#39;&#39;&#39;&#39;S&#39;&#39;&#39;&#39; and is_ms_shipped=0  AND OBJECTPROPERTY(obj.object_id, &#39;&#39;&#39;&#39;isusertable&#39;&#39;&#39;&#39;) = 1 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">group by obj.name
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#39;&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">)
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">end
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> <span style="color:#f92672">#</span>tableused
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">DROP</span> <span style="color:#66d9ef">TABLE</span> <span style="color:#f92672">#</span>tableused
+</span></span></code></pre></div><h1 id="建一个任务用于每10分钟收集一次线上的访问情况">建一个任务，用于每10分钟收集一次线上的访问情况</h1>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;tasktype&gt;</span>sql_to_sql<span style="color:#f92672">&lt;/tasktype&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;from_server&gt;</span>group:sqlserver_onlineall<span style="color:#f92672">&lt;/from_server&gt;</span>		<span style="color:#75715e">&lt;!--数据源，推荐用--&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;to_server&gt;</span>link:db_infostatus<span style="color:#f92672">&lt;/to_server&gt;</span>			<span style="color:#75715e">&lt;!--目标实例--&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;step&gt;</span>							<span style="color:#75715e">&lt;!--可以多次定义的任务步骤--&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;from_sqlstr&gt;</span>
+</span></span><span style="display:flex;"><span>    select login_name,s.host_name,c.client_net_address,COUNT(0) host_count from Sys.dm_exec_requests r with(nolock) 
+</span></span><span style="display:flex;"><span>right outer join Sys.dm_exec_sessions s  with(nolock) on r.session_id = s.session_id right outer join Sys.dm_exec_connections c  with(nolock)
+</span></span><span style="display:flex;"><span>on s.session_id = c.session_id where s.session_id &gt;50 
+</span></span><span style="display:flex;"><span>and login_name not like &#39;%\%&#39;
+</span></span><span style="display:flex;"><span>group by host_name,login_name,client_net_address 
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&lt;/from_sqlstr&gt;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&lt;to_sqlstr&gt;</span>insert into info_sqlserver_process
+</span></span><span style="display:flex;"><span>(addtime,linkname,login_name,host_name,ipstr,thead_counts) values (&#39;{tasktime}&#39;,&#39;{linkname}&#39;,&#39;{0}&#39;,&#39;{1}&#39;,&#39;{2}&#39;,{3})
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/to_sqlstr&gt;</span> 
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/step&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;success&gt;&lt;/success&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;onerror&gt;&lt;/onerror&gt;</span>
+</span></span></code></pre></div><h1 id="建一个报表用来展示收集到的数据">建一个报表，用来展示收集到的数据</h1>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#75715e">&lt;!--每个报表都可以定义多个page用来展示和多个para用来接收用户输入--&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;page&gt;</span>
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&lt;viewtype&gt;</span>table<span style="color:#f92672">&lt;/viewtype&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;title&gt;</span>按库汇总<span style="color:#f92672">&lt;/title&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;connstr&gt;</span>link:db_infostatus<span style="color:#f92672">&lt;/connstr&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;sqlstr&gt;</span><span style="color:#75715e">&lt;![CDATA[
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">select login_name,
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">sum(thead_counts) as conn_counts
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"> from info_sqlserver_process 
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">where login_name not in (&#39;dba&#39;)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">group by login_name
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">order by conn_counts desc 
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">]]&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;/sqlstr&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;width&gt;</span>420px<span style="color:#f92672">&lt;/width&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/page&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;page&gt;</span>
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&lt;viewtype&gt;</span>table<span style="color:#f92672">&lt;/viewtype&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;title&gt;</span>按主机汇总<span style="color:#f92672">&lt;/title&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;connstr&gt;</span>link:db_infostatus<span style="color:#f92672">&lt;/connstr&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;sqlstr&gt;</span><span style="color:#75715e">&lt;![CDATA[
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">select 
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">concat(host_name,&#39;(&#39;,ipstr,&#39;)&#39;)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"> as hoststr,
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">sum(thead_counts) as conn_counts
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"> from info_sqlserver_process 
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">where login_name not in (&#39;dba&#39;)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">group by
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"> concat(host_name,&#39;(&#39;,ipstr,&#39;)&#39;)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">order by conn_counts desc 
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">]]&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;/sqlstr&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;width&gt;</span>420px<span style="color:#f92672">&lt;/width&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/page&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;page&gt;</span>
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&lt;viewtype&gt;</span>table<span style="color:#f92672">&lt;/viewtype&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;connstr&gt;</span>link:db_infostatus<span style="color:#f92672">&lt;/connstr&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;sqlstr&gt;</span><span style="color:#75715e">&lt;![CDATA[
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">select concat(host_name,&#39;(&#39;,ipstr,&#39;)&#39;) as hoststr,
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">login_name
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"> ,
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">sum(thead_counts) as tcount from info_sqlserver_process 
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">where login_name not in (&#39;dba&#39;)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">group by host_name,ipstr,
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"> login_name
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">]]&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;/sqlstr&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;width&gt;</span>720px<span style="color:#f92672">&lt;/width&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/page&gt;</span>
+</span></span></code></pre></div>
+    <a href="/"> >> Home</a>
+  </main>
+
+  <p class="author">51ak</p>
+<p class="date">2018/04/29</p>
+<p class="terms">
+  
+  
+  Categories: <a href="/categories/sqlserver">sqlserver</a> <a href="/categories/sql%E6%8A%80%E5%B7%A7">SQL技巧</a> 
+  
+  
+  
+  Tags: <a href="/tags/%E5%8E%9F%E5%88%9B">原创</a> 
+  
+  
+</p>
+
+
+
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
+扫描上面的二维码，关注我的《数据库工作笔记》公众号
+</div>
+
+    <footer>
+      
+<script>
+(function() {
+  function center_el(tagName) {
+    var tags = document.getElementsByTagName(tagName), i, tag;
+    for (i = 0; i < tags.length; i++) {
+      tag = tags[i];
+      var parent = tag.parentElement;
+      
+      if (parent.childNodes.length === 1) {
+        
+        if (parent.nodeName === 'A') {
+          parent = parent.parentElement;
+          if (parent.childNodes.length != 1) continue;
+        }
+        if (parent.nodeName === 'P') parent.style.textAlign = 'center';
+      }
+    }
+  }
+  var tagNames = ['img', 'embed', 'object'];
+  for (var i = 0; i < tagNames.length; i++) {
+    center_el(tagNames[i]);
+  }
+})();
+</script>
+
+      
+      <hr/>
+      Power by dboop.com Copyright 2019-2024
+      
+    </footer>
+  </body>
+</html>

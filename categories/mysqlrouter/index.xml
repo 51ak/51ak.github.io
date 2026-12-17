@@ -1,44 +1,31 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>mysqlrouter on dboop.com</title>
-    <link>/categories/mysqlrouter/</link>
-    <description>Recent content in mysqlrouter on dboop.com</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-cn</language>
-    <lastBuildDate>Fri, 03 May 2019 00:00:00 +0000</lastBuildDate>
-    
-	<atom:link href="/categories/mysqlrouter/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>Mysqlrouter在centos报错open_files_limit1024的限制</title>
-      <link>/post/2019/05/03/mysqlrouter%E5%9C%A8centos%E6%8A%A5%E9%94%99open_files_limit1024%E7%9A%84%E9%99%90%E5%88%B6/</link>
-      <pubDate>Fri, 03 May 2019 00:00:00 +0000</pubDate>
-      
-      <guid>/post/2019/05/03/mysqlrouter%E5%9C%A8centos%E6%8A%A5%E9%94%99open_files_limit1024%E7%9A%84%E9%99%90%E5%88%B6/</guid>
-      <description>YUM安装的Mysqlrouter在centos 会有open_files_limit 1024 的限制
-运行一段时间会报 limit 用超的报错.查看限制和解决方法如下
-查看限制 lsof -p 29198 jps ulimit -a lsof | wc -l  centos6需要编辑如下配置文件 vim /etc/init.d/mysqlrouter 增加以下信息 ulimit -HS -n 65535  然后运行如下命令生效。 service mysqlrouter restart
-centos7需要编辑如下配置文件，[Service]下添加以下配置信息 vi /usr/lib/systemd/system/mysqlrouter.service [Service] LimitCORE=infinity LimitNOFILE=65535 LimitNPROC=65535  然后运行如下命令生效。
-systemctl daemon-reload systemctl restart mysqlrouter.service</description>
-    </item>
-    
-    <item>
-      <title>搭建一套完整的Mysql5.7innodbcluster(GroupReplication&#43;mysqlrouter)</title>
-      <link>/post/2017/12/23/%E6%90%AD%E5%BB%BA%E4%B8%80%E5%A5%97%E5%AE%8C%E6%95%B4%E7%9A%84mysql5.7innodbclustergroupreplication-mysqlrouter/</link>
-      <pubDate>Sat, 23 Dec 2017 00:00:00 +0000</pubDate>
-      
-      <guid>/post/2017/12/23/%E6%90%AD%E5%BB%BA%E4%B8%80%E5%A5%97%E5%AE%8C%E6%95%B4%E7%9A%84mysql5.7innodbclustergroupreplication-mysqlrouter/</guid>
-      <description>先说三个大步骤：
-搭Mysql5.7 Group Replication ,配置成单主模式
-安装Mysqlshell,配innodbcluster
-安装Mysql-router
-第一步：搭Mysql5.7 Group Replication ,配置成单主模式
-为了节省步骤，我们用RPM方式安装
-yum install -y libaio yum install libnuma* -y rpm -qa | grep -i mysql # 这一步找到旧的mysql rpm -e mysql-libs-5.1.73-8.el6_8.x86_64 --nodeps #我测试的实例上只有这个，删了 rpm -ivh mysql-community-common-5.7.20-1.el6.x86_64.rpm rpm -ivh mysql-community-libs-5.7.20-1.el6.x86_64.rpm rpm -ivh mysql-community-devel-5.7.20-1.el6.x86_64.rpm rpm -ivh mysql-community-client-5.7.20-1.el6.x86_64.rpm rpm -ivh mysql-community-libs-compat-5.7.20-1.el6.x86_64.rpm rpm -ivh mysql-community-embedded-5.7.20-1.el6.x86_64.rpm rpm -ivh mysql-community-server-5.7.20-1.el6.x86_64.rpm rpm -qa | grep mysql　#验证  拷贝cnf.和服务文件
-cp mysqld33* /etc/init.d/ cp -r mysql33* /home/wokofo/  配置文件：</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Mysqlrouter on Classic</title>
+		<link>/categories/mysqlrouter/</link>
+		<description>Recent content in Mysqlrouter on Classic</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 03 May 2019 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/categories/mysqlrouter/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Mysqlrouter在centos报错open_files_limit1024的限制</title>
+				<link>/mysql/mysqlrouter%E5%9C%A8centos%E6%8A%A5%E9%94%99open_files_limit1024%E7%9A%84%E9%99%90%E5%88%B6/</link>
+				<pubDate>Fri, 03 May 2019 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysqlrouter%E5%9C%A8centos%E6%8A%A5%E9%94%99open_files_limit1024%E7%9A%84%E9%99%90%E5%88%B6/</guid>
+				<description>&lt;p&gt;YUM安装的Mysqlrouter在centos 会有open_files_limit  1024 的限制&lt;/p&gt;&#xA;&lt;p&gt;运行一段时间会报 limit 用超的报错.查看限制和解决方法如下&lt;/p&gt;&#xA;&lt;h4 id=&#34;查看限制&#34;&gt;查看限制&lt;/h4&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;lsof -p 29198&#xA;jps&#xA;ulimit -a&#xA;lsof | wc -l&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h4 id=&#34;centos6需要编辑如下配置文件&#34;&gt;centos6需要编辑如下配置文件&lt;/h4&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;vim /etc/init.d/mysqlrouter &#xA;增加以下信息&#xA;ulimit -HS -n 65535&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;然后运行如下命令生效。&#xA;service mysqlrouter restart&lt;/p&gt;&#xA;&lt;h4 id=&#34;centos7需要编辑如下配置文件service下添加以下配置信息&#34;&gt;centos7需要编辑如下配置文件，[Service]下添加以下配置信息&lt;/h4&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;vi /usr/lib/systemd/system/mysqlrouter.service&#xA;[Service]&#xA;LimitCORE=infinity&#xA;LimitNOFILE=65535&#xA;LimitNPROC=65535&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;然后运行如下命令生效。&lt;/p&gt;&#xA;&lt;p&gt;systemctl daemon-reload&#xA;systemctl restart mysqlrouter.service&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>搭建一套完整的Mysql5.7innodbcluster(GroupReplication&#43;mysqlrouter)</title>
+				<link>/mysql/%E6%90%AD%E5%BB%BA%E4%B8%80%E5%A5%97%E5%AE%8C%E6%95%B4%E7%9A%84mysql5.7innodbclustergroupreplication-mysqlrouter/</link>
+				<pubDate>Sat, 23 Dec 2017 00:00:00 +0000</pubDate>
+				<guid>/mysql/%E6%90%AD%E5%BB%BA%E4%B8%80%E5%A5%97%E5%AE%8C%E6%95%B4%E7%9A%84mysql5.7innodbclustergroupreplication-mysqlrouter/</guid>
+				<description>&lt;p&gt;先说三个大步骤：&lt;/p&gt;&#xA;&lt;p&gt;搭Mysql5.7 Group Replication ,配置成单主模式&lt;/p&gt;&#xA;&lt;p&gt;安装Mysqlshell,配innodbcluster&lt;/p&gt;&#xA;&lt;p&gt;安装Mysql-router&lt;/p&gt;&#xA;&lt;p&gt;第一步：搭Mysql5.7 Group Replication ,配置成单主模式&lt;/p&gt;&#xA;&lt;p&gt;为了节省步骤，我们用RPM方式安装&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;yum install -y libaio&#xA;&#xA;yum install libnuma* -y&#xA;rpm -qa | grep -i mysql # 这一步找到旧的mysql&#xA;rpm -e mysql-libs-5.1.73-8.el6_8.x86_64 --nodeps #我测试的实例上只有这个，删了&#xA;rpm -ivh mysql-community-common-5.7.20-1.el6.x86_64.rpm&#xA;rpm -ivh mysql-community-libs-5.7.20-1.el6.x86_64.rpm &#xA;rpm -ivh mysql-community-devel-5.7.20-1.el6.x86_64.rpm &#xA;rpm -ivh mysql-community-client-5.7.20-1.el6.x86_64.rpm &#xA;rpm -ivh mysql-community-libs-compat-5.7.20-1.el6.x86_64.rpm&#xA;rpm -ivh mysql-community-embedded-5.7.20-1.el6.x86_64.rpm&#xA;rpm -ivh mysql-community-server-5.7.20-1.el6.x86_64.rpm&#xA;rpm -qa | grep mysql　#验证&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;拷贝cnf.和服务文件&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;cp mysqld33* /etc/init.d/&#xA;cp -r mysql33* /home/wokofo/&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;配置文件：&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;[mysqld]&#xA;#skip-grant-tables=1&#xA;datadir=/home/wokofo/mysql3306/data&#xA;socket=/home/wokofo/mysql3306/mysql.sock&#xA;log-error=/home/wokofo/mysql3306/mysqld.log&#xA;pid-file=/home/wokofo/mysql3306/mysqld.pid&#xA;port=3306&#xA;symbolic-links=0&#xA;user = mysql&#xA;server_id = 6&#xA;skip_ssl&#xA;&#xA;gtid_mode = ON&#xA;enforce_gtid_consistency = ON&#xA;master_info_repository = TABLE&#xA;relay_log_info_repository = TABLE&#xA;binlog_checksum = NONE&#xA;log_slave_updates = ON&#xA;log_bin = binlog&#xA;binlog_format = ROW&#xA;expire_logs_days=7&#xA;relay_log=relay-log&#xA;character_set_server=utf8mb4&#xA;max_connections=10000&#xA;open_files_limit=10000&#xA;slow_query_log=1&#xA;&#xA;long_query_time=1.000&#xA;skip_name_resolve=on&#xA;sql_mode=NO_ENGINE_SUBSTITUTION,NO_AUTO_CREATE_USER&#xA;max_allowed_packet=20480000&#xA;&#xA;transaction_write_set_extraction = XXHASH64&#xA;loose-group_replication_group_name=&amp;#34;81125aaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa&amp;#34;&#xA;loose-group_replication_start_on_boot=off&#xA;loose-group_replication_local_address=&amp;#34;172.16.81.127:13306&amp;#34;&#xA;loose-group_replication_group_seeds=&amp;#34;172.16.81.125:13306,172.16.81.126:13306,172.16.81.127:13306&amp;#34;&#xA;loose-group_replication_ip_whitelist = &amp;#34;127.0.0.1,172.16.0.1/16&amp;#34;&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;启动服务:&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

@@ -41,5 +41,12 @@
 				<guid>/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3/</guid>
 				<description>&lt;p&gt;MySQL用page页来管理和存储数据文件，这些page页是如何被组织起来的，真实的数据(data,index) 真实是怎么存放在ibd文件和内存中的呢，了解存储格式，将帮助我们更好的理解MySQL是如何工作的，从而更好的理解其他数据库知识点（索引，MVCC,等等），本视频中我将利用Python脚本把这些难以理解的数据页解析出来并图形化展示给大家，望大家知其然而知其所以然&lt;/p&gt;&#xA;&lt;p&gt;视频较长，分两段录制，录制时音量较小，注意控制下声音大小。&lt;/p&gt;&#xA;&#xA;&lt;div style=&#34;position:relative; padding-bottom:75%; width:100%; height:0&#34;&gt;&#xA;    &lt;iframe src=&#34;//player.bilibili.com/player.html?bvid=BV1dB4y187Tw&amp;amp;page=&#34; scrolling=&#34;no&#34; border=&#34;0&#34; frameborder=&#34;no&#34; framespacing=&#34;0&#34; allowfullscreen=&#34;true&#34; style=&#34;position:absolute; height: 100%; width: 100%;&#34;&gt;&lt;/iframe&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;p&gt;核心问题：MySQL（*innodb)是如何组织，存储表数据的？&lt;/p&gt;&#xA;&lt;p&gt;innodb单表最大能到多少，为什么？&lt;/p&gt;&#xA;&lt;p&gt;为什么innodb数据文件的大小始终可以被16384整除？&lt;/p&gt;&#xA;&lt;p&gt;int 和bigint 差别有多大?&lt;/p&gt;&#xA;&lt;p&gt;varchar(10) 和varchar(100) 差别有多大？varchar(1000)呢? TEXT 呢?&lt;/p&gt;&#xA;&lt;p&gt;1页(page)=基本单位，存储和读取的核心，每页大小默认：16k&lt;/p&gt;&#xA;&lt;p&gt;1区(extend)=64页,64*16k=1M&lt;/p&gt;&#xA;&lt;p&gt;1组(space)=256区, 256*1M=256M&lt;/p&gt;&#xA;&lt;p&gt;每个page都有个编号，整型最大 2^32 x 16k = 64T （单表大小上限）&lt;/p&gt;&#xA;&lt;p&gt;下面是分析.idb文件的脚本，执行结果截图&#xA;&lt;img src=&#34;/img/2020/mysqlinnopage01.jpeg&#34; alt=&#34;mysqlinnopage01&#34;&gt;&lt;/p&gt;</description>
 			</item>
+			<item>
+				<title>mysql中的锁</title>
+				<link>/mysql/mysql%E4%B8%AD%E7%9A%84%E9%94%81/</link>
+				<pubDate>Thu, 14 Nov 2019 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql%E4%B8%AD%E7%9A%84%E9%94%81/</guid>
+				<description>&lt;p&gt;开个坑，准备写mysql的锁&lt;/p&gt;</description>
+			</item>
 	</channel>
 </rss>

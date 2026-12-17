@@ -27,5 +27,19 @@
 				<guid>/mysql/mysql%E7%9A%84%E4%BA%8B%E5%8A%A1id_trx_id/</guid>
 				<description>&lt;h2 id=&#34;什么是事务idtrx_id&#34;&gt;什么是事务id(trx_id)&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;可以理解为MySQL官方存储引擎innodb维护的一个全局自增变量:max_trx_id,&lt;/li&gt;&#xA;&lt;li&gt;一个6字节长度的整数。(max_trx_id如果一直增长，理论上也是有溢出的可能性的，超过2的48次方后，会重新从0开始，这时候会破坏事务的顺序规则)&lt;/li&gt;&#xA;&lt;li&gt;每当一个事务开始时，需要申请一个新的trx_id值时，就获取max_trx_id的最新值，然后将max_trx_id值加1。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;事务id的作用&#34;&gt;事务id的作用&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;主要是用来记录事务开始的顺序&lt;/li&gt;&#xA;&lt;li&gt;会用在各种事务冲突和mvcc中&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;如何查看事务id&#34;&gt;如何查看事务id&lt;/h2&gt;&#xA;&lt;h3 id=&#34;查看当前事务的trx_id&#34;&gt;查看当前事务的trx_id&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt; select TRX_ID from INFORMATION_SCHEMA.INNODB_TRX where TRX_MYSQL_THREAD_ID = CONNECTION_ID()&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;查看当前的事务id列表活动&#34;&gt;查看当前的事务id列表（活动)&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt; select TRX_ID from INFORMATION_SCHEMA.INNODB_TRX &#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;查看当前的事务id列表活动非活动&#34;&gt;查看当前的事务id列表（活动+非活动)&lt;/h3&gt;&#xA;&lt;p&gt;看innodb status 的TRANSACTIONS 部分&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;show engine innodb status \G&#xA;# 找到这一部分 TRANSACTIONS 部分&#xA;&#xA;&#xA;TRANSACTIONS&#xA;Trx id counter 2419 -- 当前最大事务 ID&#xA;Purge done for trx&amp;#39;s n:o &amp;lt; 2419 undo n:o &amp;lt; 0 state: running but idle&#xA;History list length 0&#xA;LIST OF TRANSACTIONS FOR EACH SESSION:&#xA;---TRANSACTION 421658589187480, not started&#xA;0 lock struct(s), heap size 1136, 0 row lock(s)&#xA;---TRANSACTION 421658589186624, not started&#xA;0 lock struct(s), heap size 1136, 0 row lock(s)&#xA;---TRANSACTION 421658589185768, not started&#xA;0 lock struct(s), heap size 1136, 0 row lock(s)&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;上面是我搭的测试环境，所以没有活跃事务， 需要注意的是几个事务id都非常大（例：421658589187480） 这个后面会解释说明&lt;/p&gt;</description>
 			</item>
+			<item>
+				<title>mysql中的锁</title>
+				<link>/mysql/mysql%E4%B8%AD%E7%9A%84%E9%94%81/</link>
+				<pubDate>Thu, 14 Nov 2019 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql%E4%B8%AD%E7%9A%84%E9%94%81/</guid>
+				<description>&lt;p&gt;开个坑，准备写mysql的锁&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>mysql事务隔离级别(查看和修改)</title>
+				<link>/mysql/mysql%E4%BA%8B%E5%8A%A1%E9%9A%94%E7%A6%BB%E7%BA%A7%E5%88%AB%E6%9F%A5%E7%9C%8B%E5%92%8C%E4%BF%AE%E6%94%B9/</link>
+				<pubDate>Thu, 01 Mar 2018 00:00:00 +0000</pubDate>
+				<guid>/mysql/mysql%E4%BA%8B%E5%8A%A1%E9%9A%94%E7%A6%BB%E7%BA%A7%E5%88%AB%E6%9F%A5%E7%9C%8B%E5%92%8C%E4%BF%AE%E6%94%B9/</guid>
+				<description>&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;#查&#xA;select @@tx_isolation;  #当前会话&#xA;&#xA;select @@global.tx_isolation; #系统默认&#xA;&#xA;show global variables like &amp;#39;%iso%&amp;#39;; #系统默认&#xA;&#xA;#改&#xA;&#xA;set tx_isolation=&amp;#39;read-committed&amp;#39;; #设置当前会话隔离级别&#xA;&#xA;set global transaction isolation level read committed; #设置系统&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;关于隔离级别的理解:&lt;/p&gt;&#xA;&lt;p&gt;1.read uncommitted&lt;/p&gt;&#xA;&lt;p&gt;可以看到未提交的数据（脏读），&lt;/p&gt;&#xA;&lt;p&gt;2.read committed&lt;/p&gt;&#xA;&lt;p&gt;读取提交的数据。但是，可能多次读取的数据结果不一致（不可重复读，幻读）。用读写的观点就是：读取的行数据，可以写。&lt;/p&gt;&#xA;&lt;p&gt;3.repeatable read(MySQL默认隔离级别)&lt;/p&gt;&#xA;&lt;p&gt;可以重复读取，但有幻读。读写观点：读取的数据行不可写，但是可以往表中新增数据。在MySQL中，其他事务新增的数据，看不到，不会产生幻读。采用多版本并发控制（MVCC）机制解决幻读问题。&lt;/p&gt;&#xA;&lt;p&gt;4.serializable&lt;/p&gt;&#xA;&lt;p&gt;可读，不可写。像Java中的锁，写数据必须等待另一个事务结束。&lt;/p&gt;</description>
+			</item>
 	</channel>
 </rss>
