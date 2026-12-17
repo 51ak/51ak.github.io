@@ -1,5 +1,5 @@
 /* dboop.com — 极简阅读样式（单文件，无字体/图片/JS 依赖）
-   身份：莓红顶栏 + 浅色纸面；排版：44rem 阅读列，16px/1.8 中文正文 */
+   身份：莓红顶栏 + 浅色纸面；排版：1280px 版心（原站宽度），16px/1.8 中文正文 */
 :root {
   color-scheme: only light;
   --ink: #2a2a2e;
@@ -12,7 +12,7 @@
 * { box-sizing: border-box; }
 
 body {
-  max-width: 44rem;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 1.25rem 4rem;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
