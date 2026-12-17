@@ -78,12 +78,20 @@ p.terms { font-size: .8125rem; color: var(--ink-soft); }
   background: var(--wash);
   border: 1px solid var(--line);
   border-radius: 6px;
-  padding: .7rem 1rem;
-  font-size: .875rem;
+  padding: .9rem 1.2rem;
+  max-width: 40rem;
+  font-size: .9375rem;
   margin: 1.4rem 0;
 }
-#TableOfContents ul, #TOC ul { list-style: none; margin: .15rem 0; padding-left: 1.1rem; }
-#TableOfContents a, #TOC a { color: var(--ink-soft); }
+#TableOfContents ul, #TOC ul { list-style: none; margin: 0; padding: 0; }
+#TableOfContents li, #TOC li { padding: .18rem 0; }
+#TableOfContents ul ul, #TOC ul ul { padding-left: 1.3rem; margin-top: .1rem; }
+#TableOfContents a, #TOC a { color: var(--ink); }
+#TableOfContents > ul > li > a, #TOC > ul > li > a { font-weight: 500; }
+#TableOfContents ul ul a, #TOC ul ul a {
+  color: #55555c;
+  font-size: .875rem;
+}
 #TableOfContents a:hover, #TOC a:hover { color: var(--accent-deep); }
 
 /* 首页 / 栏目列表 */
