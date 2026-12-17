@@ -1952,12 +1952,5 @@
 				<guid>/mysql/mysql%E5%A4%A7%E6%89%B9%E9%87%8F%E6%9B%B4%E6%96%B0%E8%A7%84%E8%8C%83%E6%96%87%E6%A1%A3%E6%89%B9%E9%87%8Fupdate-select/</guid>
 				<description>&lt;p&gt;业务上操作一批数据行，包括定期数据清理（delete）、初始化数据（insert）、&#xA;批量数据订正/修复（update）、业务数据导出/查询（select）。以上这些操作&#xA;若是涉及的数据量在 1 万行以下，通常没有问题。但超过一定数量级仍采用一个&#xA;SQL 进行处理，就会导致数据库出现主从延迟、IO 负载大、数据库响应超时甚至&#xA;没有响应的情况。&#xA;所以，对于大数据量（1 万行以上）的数据进行操作时，可以采用批量的方式。&#xA;原则：批量处理数据；事务大小合适；数据处理要可控。&#xA;给 RD 的建议，这些建议都是最安全且高效的，可以保证不影响线上数据库正常&#xA;运行，以及主从同步没有延迟，当然具体量值还要视情况而定：&#xA;对于 insert/update/delete，每次处理 200 行数据，执行 commit，之后 sleep 1&#xA;秒&#xA;对于 select，每次查询 1000 行数据，之后 sleep1 秒&#xA;下面举几个例子来说明如何来做。&#xA;注：例子中都是类 SQL，有些字段不存在，具体 SQL 视表而定，这个不要太较真&#xA;儿。&#xA;###例子 1：数据表 iknow_accuse_user_item 要根据字段 accuse_time 清理 3 个月&#xA;前的数据&#xA;注：accuse_time 必须是索引字段，禁止全表扫描&#xA;#####批量删除方法 1：&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;begin;&#xA;delete from iknow_accuse_user_item&#xA;where accuse_time &amp;lt; ‘3-month-ago’ limit 200;&#xA;commit;&#xA;select sleep(1);&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;重复上面的代码。。。。&#xA;#####批量删除方法 2：&#xA;首先在备库或者从业务前端获取要删除数据行的主键值，&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;select itemid&#xA;from iknow_accuse_user_item&#xA;where accuse_time &amp;lt; ‘3-month-ago’ limit 200;&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;然后根据主键 itemid 进行删除，&lt;/p&gt;</description>
 			</item>
-			<item>
-				<title></title>
-				<link>/ai/stock/</link>
-				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-				<guid>/ai/stock/</guid>
-				<description></description>
-			</item>
 	</channel>
 </rss>
