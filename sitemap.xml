@@ -17,9 +17,6 @@
     <loc>/categories/%E6%97%A5%E8%AE%B0/</loc>
     <lastmod>2026-06-17T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/ai/</loc>
-    <lastmod>2026-03-31T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/ai/</loc>
     <lastmod>2026-03-31T00:00:00+00:00</lastmod>
   </url><url>
@@ -110,13 +107,7 @@
     <loc>/book/%E6%9C%89%E8%B6%A3%E7%9A%84%E6%95%B0%E6%8D%AE_%E4%B8%89%E5%9B%BD.%E8%9C%80%E5%9B%BD%E4%BA%94%E8%99%8E%E5%B0%86%E6%95%B0%E6%8D%AE%E7%9B%98%E7%82%B9/</loc>
     <lastmod>2025-03-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/deepseek/</loc>
-    <lastmod>2025-02-18T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/ai/deepseek%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99%E5%8C%85%E6%95%B4%E7%90%86%E6%89%93%E5%8C%85%E4%B8%8B%E8%BD%BD/</loc>
-    <lastmod>2025-02-18T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E8%B5%84%E6%BA%90%E4%B8%8B%E8%BD%BD/</loc>
     <lastmod>2025-02-18T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/book/%E6%9C%89%E8%B6%A3%E7%9A%84%E6%95%B0%E6%8D%AE_%E5%A9%9A%E6%81%8Bapp%E6%95%B0%E6%8D%AE%E7%9B%98%E7%82%B9/</loc>
@@ -170,9 +161,6 @@
     <loc>/ops/centos7%E5%AE%89%E8%A3%85ffmpeg/</loc>
     <lastmod>2024-09-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/contos/</loc>
-    <lastmod>2024-09-24T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/ops/python%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E5%AE%89%E8%A3%85%E5%92%8C%E9%85%8D%E7%BD%AE/</loc>
     <lastmod>2024-09-24T00:00:00+00:00</lastmod>
   </url><url>
@@ -183,9 +171,6 @@
     <lastmod>2024-09-14T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/dba/%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%81%E7%A7%BB%E6%B5%81%E7%A8%8B%E5%9B%BE/</loc>
-    <lastmod>2024-09-14T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E7%94%BB%E5%9B%BE/</loc>
     <lastmod>2024-09-14T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/book/%E4%BB%8E%E5%BB%B6%E8%BF%9F%E9%80%80%E4%BC%91%E5%88%B0%E8%80%81%E6%97%A0%E6%89%80%E4%BE%9D/</loc>
@@ -224,9 +209,6 @@
     <loc>/dba/dtcc%E5%8F%82%E4%BC%9A%E8%80%85%E8%A7%86%E8%A7%92%E6%88%91%E5%9C%A82024%E6%95%B0%E6%8D%AE%E5%BA%93%E6%8A%80%E6%9C%AF%E5%A4%A7%E4%BC%9A%E7%9A%84%E4%BD%93%E9%AA%8C/</loc>
     <lastmod>2024-08-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BC%9A%E8%AE%AE/</loc>
-    <lastmod>2024-08-26T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/oracle/centos7%E5%AE%89%E8%A3%85cx_oracle%E9%A9%B1%E5%8A%A8/</loc>
     <lastmod>2024-07-30T00:00:00+00:00</lastmod>
   </url><url>
@@ -239,7 +221,7 @@
     <loc>/book/%E7%BD%91%E4%B8%8A%E7%9C%8B%E5%88%B0%E7%9A%84%E4%B8%80%E4%BA%9B%E9%9D%A2%E8%AF%95%E9%A2%98%E9%9B%86%E5%90%88/</loc>
     <lastmod>2024-07-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E8%B5%84%E6%BA%90/</loc>
+    <loc>/categories/%E5%B7%A5%E4%BD%9C%E6%8A%80%E8%83%BD/</loc>
     <lastmod>2024-07-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/ai/%E8%83%BD%E6%BA%90%E4%B8%8Eai/</loc>
@@ -275,9 +257,6 @@
     <loc>/dba/mysql%E5%92%8Coracle%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84%E4%B8%80%E4%BA%9B%E5%AE%A1%E8%AE%A1%E8%A6%81%E6%B1%82/</loc>
     <lastmod>2024-03-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E6%93%8D%E4%BD%9C%E8%A7%84%E8%8C%83/</loc>
-    <lastmod>2024-03-11T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/ai/sora%E6%9D%A5%E8%A2%ADopenai%E5%85%AC%E5%8F%B8%E6%98%AF%E5%90%A6%E5%8F%88%E5%BC%80%E5%90%AF%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90%E8%A7%86%E9%A2%91%E6%96%B0%E7%AF%87%E7%AB%A0/</loc>
     <lastmod>2024-02-20T00:00:00+00:00</lastmod>
   </url><url>
@@ -302,9 +281,6 @@
     <loc>/categories/%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/</loc>
     <lastmod>2024-01-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/ogg/</loc>
-    <lastmod>2024-01-18T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/oracle/%E5%88%A9%E7%94%A8oraclegoldengateogg-%E4%BB%8Eoracle%E5%90%8C%E6%AD%A5%E6%95%B0%E6%8D%AE%E5%88%B0mysql/</loc>
     <lastmod>2024-01-18T00:00:00+00:00</lastmod>
   </url><url>
@@ -315,9 +291,6 @@
     <lastmod>2024-01-05T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/dba/8%E7%A7%8D%E5%B8%B8%E7%94%A8%E4%BA%8E%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/</loc>
-    <lastmod>2024-01-02T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86/</loc>
     <lastmod>2024-01-02T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/oracle/oracle%E5%A4%84%E7%90%86%E5%BD%92%E6%A1%A3%E6%97%A5%E5%BF%97archivelog%E7%A9%BA%E9%97%B4%E6%8A%A5%E8%AD%A6/</loc>
@@ -345,9 +318,6 @@
     <lastmod>2023-11-27T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/ops/python%E6%8A%A5%E9%94%99modulenotfound_no_module_named_lzma/</loc>
-    <lastmod>2023-11-23T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E6%8A%A5%E9%94%99/</loc>
     <lastmod>2023-11-23T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/ai/%E5%AE%89%E8%A3%85%E7%99%BE%E5%BA%A6%E9%A3%9E%E6%B5%86paddlespeech/</loc>
@@ -400,9 +370,6 @@
   </url><url>
     <loc>/book/2023%E4%BA%94%E5%B2%B3%E7%99%BB%E5%B1%B1%E6%97%85%E8%A1%8C%E7%B3%BB%E5%88%97%E4%B9%8B%E5%8D%8E%E5%B1%B1%E5%B5%A9%E5%B1%B1%E7%AF%87/</loc>
     <lastmod>2023-10-16T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E5%B7%A5%E4%BD%9C%E6%8A%80%E8%83%BD/</loc>
-    <lastmod>2023-10-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/dba/%E6%95%B0%E6%8D%AE%E5%8A%A0%E5%AF%86%E6%B5%8B%E8%AF%95/</loc>
     <lastmod>2023-10-08T00:00:00+00:00</lastmod>
@@ -470,9 +437,6 @@
     <loc>/ai/%E5%8C%97%E5%A4%A7%E6%B3%95%E5%BE%8B%E5%A4%A7%E6%A8%A1%E5%9E%8Bchatlaw/</loc>
     <lastmod>2023-07-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/langchain/</loc>
-    <lastmod>2023-07-05T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/ai/langchain%E7%9A%84%E7%94%9F%E6%80%81%E9%93%BE%E5%BC%80%E6%BA%90%E4%BA%A7%E5%93%81/</loc>
     <lastmod>2023-07-05T00:00:00+00:00</lastmod>
   </url><url>
@@ -512,9 +476,6 @@
     <loc>/oracle/oracle%E5%A2%9E%E5%8A%A0%E8%A1%A8%E5%AE%A1%E8%AE%A1/</loc>
     <lastmod>2023-05-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/postgresql/</loc>
-    <lastmod>2023-04-26T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/dba/postgresql%E7%9A%84%E5%AE%89%E8%A3%85%E6%96%87%E6%A1%A3centos7/</loc>
     <lastmod>2023-04-26T00:00:00+00:00</lastmod>
   </url><url>
@@ -522,9 +483,6 @@
     <lastmod>2023-04-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B42%E9%85%8D%E7%BD%AE%E5%92%8C%E5%8F%98%E5%8C%96/</loc>
-    <lastmod>2023-04-20T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/mysql%E5%8D%87%E7%BA%A7/</loc>
     <lastmod>2023-04-20T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/ops/linux%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%A6%82%E4%BD%95%E7%A7%91%E5%AD%A6%E7%9A%84%E8%AE%BF%E9%97%AE%E5%9B%BD%E5%A4%96%E7%9A%84googlegitpypi%E7%AD%89%E7%AB%99%E7%82%B9/</loc>
@@ -557,9 +515,6 @@
     <loc>/ai/chatgpt%E5%90%91%E5%B7%A6%E7%99%BE%E5%BA%A6%E6%96%87%E5%BF%83%E4%B8%80%E8%A8%80%E5%90%91%E5%8F%B3/</loc>
     <lastmod>2023-03-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E6%96%87%E5%BF%83%E4%B8%80%E8%A8%80/</loc>
-    <lastmod>2023-03-28T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/ai/%E7%99%BE%E5%BA%A6%E6%96%87%E5%BF%83%E4%B8%80%E8%A8%80%E5%8F%91%E5%B8%83%E4%BC%9A%E8%A7%82%E5%90%8E%E6%84%9F%E7%9C%8B%E5%A5%BD%E7%99%BE%E5%BA%A6/</loc>
     <lastmod>2023-03-16T00:00:00+00:00</lastmod>
   </url><url>
@@ -580,9 +535,6 @@
   </url><url>
     <loc>/book/%E6%9C%89%E8%B6%A3%E7%9A%84%E6%95%B0%E6%8D%AE_%E6%B5%B7%E5%BA%95%E5%85%89%E7%BC%86/</loc>
     <lastmod>2023-02-20T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/ppt/</loc>
-    <lastmod>2023-02-17T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/ai/%E6%8E%A2%E7%B4%A2chatgpt/</loc>
     <lastmod>2023-02-17T00:00:00+00:00</lastmod>
@@ -617,22 +569,13 @@
     <loc>/ops/%E5%B0%86%E6%B2%A1%E6%9C%89parentid%E7%9A%84%E4%BA%8C%E7%BB%B4%E8%A1%A8%E8%BD%AC%E6%8D%A2%E6%88%90json%E7%9A%84%E6%A0%91%E7%8A%B6%E7%BB%93%E6%9E%84python%E7%89%88/</loc>
     <lastmod>2023-01-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/binlog/</loc>
-    <lastmod>2022-12-27T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/mysql/mysql%E7%9A%84binlog%E6%97%A5%E5%BF%97/</loc>
     <lastmod>2022-12-27T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/mongodb/</loc>
-    <lastmod>2022-12-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/dba/mongodb%E6%80%A7%E8%83%BD%E7%9B%91%E6%8E%A7%E6%8C%87%E6%A0%87%E8%AF%A6%E7%BB%86%E8%A7%A3%E9%87%8A/</loc>
     <lastmod>2022-12-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/categories/nosql/</loc>
-    <lastmod>2022-12-08T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E7%9B%91%E6%8E%A7/</loc>
     <lastmod>2022-12-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/book/%E8%B6%85%E8%B6%8A%E6%9C%9F%E5%BE%85%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/</loc>
@@ -686,9 +629,6 @@
     <loc>/mysql/mysql%E7%9A%84%E4%BA%8B%E5%8A%A1%E9%9A%94%E7%A6%BB%E7%BA%A7%E5%88%AB%E5%92%8Cmvcc/</loc>
     <lastmod>2022-07-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/undolog/</loc>
-    <lastmod>2022-07-28T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/categories/%E4%BA%8B%E5%8A%A1/</loc>
     <lastmod>2022-07-28T00:00:00+00:00</lastmod>
   </url><url>
@@ -715,9 +655,6 @@
   </url><url>
     <loc>/dba/nebula%E6%80%A7%E8%83%BD%E7%9B%91%E6%8E%A7/</loc>
     <lastmod>2022-06-23T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/slowlog/</loc>
-    <lastmod>2022-06-17T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/dba/nebula%E6%85%A2%E6%9F%A5%E8%AF%A2%E7%9B%91%E6%8E%A7/</loc>
     <lastmod>2022-06-17T00:00:00+00:00</lastmod>
@@ -767,13 +704,7 @@
     <loc>/dba/dba%E5%B7%A5%E4%BD%9C%E8%83%BD%E5%8A%9B/</loc>
     <lastmod>2022-02-22T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E8%AF%84%E4%BB%B7%E6%A0%87%E5%87%86/</loc>
-    <lastmod>2022-02-22T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/mysql/mysql%E5%A4%8D%E5%88%B6%E6%95%85%E9%9A%9C%E8%A7%A3%E5%86%B3_%E5%A4%A7%E4%BA%8B%E5%8A%A1%E5%8D%A1%E4%BD%8F/</loc>
-    <lastmod>2022-02-18T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E5%A4%A7%E4%BA%8B%E5%8A%A1/</loc>
     <lastmod>2022-02-18T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/mysql/mysql5.7%E5%8D%87%E7%BA%A7%E5%88%B08.0%E7%9A%84%E5%8F%98%E6%9B%B41sql%E8%AF%AD%E6%B3%95/</loc>
@@ -823,9 +754,6 @@
   </url><url>
     <loc>/dba/%E5%AD%A4%E5%B2%9B%E5%A4%87%E4%BB%BD%E6%9C%BA%E5%92%8C%E5%8B%92%E7%B4%A2%E7%97%85%E6%AF%92/</loc>
     <lastmod>2021-09-22T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/mac/</loc>
-    <lastmod>2021-07-27T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/ops/macos%E9%87%8C%E7%9A%84grepawksed%E7%AD%89%E5%91%BD%E4%BB%A4%E4%B8%8D%E5%A5%BD%E7%94%A8%E6%80%8E%E4%B9%88%E5%8A%9E/</loc>
     <lastmod>2021-07-27T00:00:00+00:00</lastmod>
@@ -890,6 +818,9 @@
     <loc>/book/2020%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</loc>
     <lastmod>2021-02-09T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>/categories/binlog/</loc>
+    <lastmod>2021-01-15T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>/dba/mysqlbinlogquestion/</loc>
     <lastmod>2021-01-15T00:00:00+00:00</lastmod>
   </url><url>
@@ -902,16 +833,10 @@
     <loc>/dba/gaibangpk/</loc>
     <lastmod>2020-12-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/drop-table/</loc>
-    <lastmod>2020-11-26T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/dba/droptable/</loc>
     <lastmod>2020-11-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/mysql/mysql%E7%9A%84%E8%A1%8C%E6%A0%BC%E5%BC%8Fcompact_redundant_dynamic_compressed/</loc>
-    <lastmod>2020-06-18T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E5%8E%9F%E7%90%86/</loc>
     <lastmod>2020-06-18T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/mysql/mysql%E7%9A%84%E4%BA%8B%E5%8A%A1id_trx_id/</loc>
@@ -953,25 +878,10 @@
     <loc>/sqlserver/windowscluster%E9%9B%86%E7%BE%A4%E8%84%91%E8%A3%82%E9%97%AE%E9%A2%98%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/</loc>
     <lastmod>2020-01-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/windowscluter/</loc>
-    <lastmod>2020-01-12T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/mysql/mysql%E7%BB%9F%E8%AE%A1%E4%BF%A1%E6%81%AF/</loc>
     <lastmod>2019-12-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E4%BC%98%E5%8C%96/</loc>
-    <lastmod>2019-12-08T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E7%B4%A2%E5%BC%95/</loc>
-    <lastmod>2019-12-08T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/dboop/</loc>
-    <lastmod>2019-12-03T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/dba/%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96%E5%8A%A8%E6%80%81%E8%B6%8B%E5%8A%BF%E5%9B%BE/</loc>
-    <lastmod>2019-12-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E5%8F%AF%E8%A7%86%E5%8C%96/</loc>
     <lastmod>2019-12-03T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/mysql/mysql%E4%B8%AD%E7%9A%84%E9%94%81/</loc>
@@ -1016,9 +926,6 @@
     <loc>/ops/socket-timeout-exception%E5%92%8C%E5%B8%B8%E8%A7%81%E7%BD%91%E7%BB%9C%E4%B8%A2%E5%8C%85%E6%83%85%E5%86%B5-%E7%AC%94%E8%AE%B0/</loc>
     <lastmod>2019-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E7%BD%91%E7%BB%9C/</loc>
-    <lastmod>2019-07-26T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/categories/mysql%E9%AB%98%E5%8F%AF%E7%94%A8/</loc>
     <lastmod>2019-05-27T00:00:00+00:00</lastmod>
   </url><url>
@@ -1028,26 +935,11 @@
     <loc>/book/20190511/</loc>
     <lastmod>2019-05-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E4%B8%AA%E4%BA%BA%E8%AE%B0%E4%BA%8B/</loc>
-    <lastmod>2019-05-11T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/mysql/mysql5.7%E5%A4%8D%E5%88%B6%E5%BB%BA%E8%AE%AE/</loc>
     <lastmod>2019-05-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E5%A4%8D%E5%88%B6/</loc>
-    <lastmod>2019-05-07T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/io/</loc>
-    <lastmod>2019-05-05T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/mysql/mysql%E5%A4%8D%E5%88%B6%E6%85%A2%E5%8E%9F%E5%9B%A0%E5%AE%9A%E4%BD%8D%E7%A3%81%E7%9B%98io%E7%93%B6%E9%A2%88centos/</loc>
     <lastmod>2019-05-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/mgr/</loc>
-    <lastmod>2019-05-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/mysqlrouter/</loc>
-    <lastmod>2019-05-03T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/mysql/mysqlrouter%E5%9C%A8centos%E6%8A%A5%E9%94%99open_files_limit1024%E7%9A%84%E9%99%90%E5%88%B6/</loc>
     <lastmod>2019-05-03T00:00:00+00:00</lastmod>
@@ -1061,23 +953,14 @@
     <loc>/categories/sql%E8%AF%AD%E6%B3%95/</loc>
     <lastmod>2019-05-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E5%88%86%E9%A1%B5/</loc>
-    <lastmod>2019-05-02T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/sqlserver/sqlserver%E4%B8%8A%E7%BA%BF%E8%A7%84%E8%8C%83%E5%87%86%E5%85%A5%E6%9D%A1%E4%BE%8B/</loc>
     <lastmod>2019-04-02T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/sqlserver/sqlserver%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8E%E8%A1%A8%E6%A0%BC%E4%BA%92%E7%9B%B8%E8%BD%AC%E6%8D%A2%E7%9A%84%E5%87%BD%E6%95%B0%E5%92%8C%E6%96%B9%E6%B3%95/</loc>
     <lastmod>2019-04-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E4%B8%8A%E7%BA%BF/</loc>
-    <lastmod>2019-04-02T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/mysql/mysqlinnodb_flush_log_at_trx_commit%E5%8F%82%E6%95%B0/</loc>
     <lastmod>2019-04-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/ha/</loc>
-    <lastmod>2019-03-12T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/mysql/mysql%E5%88%A0%E9%99%A4%E5%A4%A7%E8%A1%A8%E7%9A%84%E5%8D%B1%E9%99%A9%E6%93%8D%E4%BD%9C%E5%A6%82%E4%BD%95%E5%8C%96%E8%A7%A3/</loc>
     <lastmod>2019-03-12T00:00:00+00:00</lastmod>
@@ -1085,22 +968,13 @@
     <loc>/mysql/python%E5%AE%9E%E7%8E%B0%E7%9A%84mysql%E6%95%85%E9%9A%9C%E6%A3%80%E6%B5%8B%E5%92%8C%E8%BD%AC%E7%A7%BB%E8%84%9A%E6%9C%AC_%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF/</loc>
     <lastmod>2019-03-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/dbcc/</loc>
-    <lastmod>2019-03-02T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/sqlserver/sqlserver%E6%89%A7%E8%A1%8C%E8%AE%A1%E5%88%92%E7%BC%93%E5%AD%98/</loc>
     <lastmod>2019-03-02T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/mysql/mysql%E5%B9%B6%E5%8F%91%E6%8E%A7%E5%88%B6%E7%9B%B8%E5%85%B3%E5%8F%82%E6%95%B0innodb_thread_concurrencyinnodb_concurrency_ticketsinnodb_adaptive_max_sleep_delay/</loc>
     <lastmod>2019-02-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E9%AB%98%E5%B9%B6%E5%8F%91/</loc>
-    <lastmod>2019-02-20T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/ops/%E8%B0%88%E8%B0%88%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%90%E7%BB%B4%E8%87%AA%E5%8A%A8%E5%8C%96/</loc>
-    <lastmod>2018-11-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E8%BF%90%E7%BB%B4%E8%87%AA%E5%8A%A8%E5%8C%96/</loc>
     <lastmod>2018-11-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/mysql/mysql%E4%B8%ADfound_rows%E5%87%BD%E6%95%B0sql_calc_found_rows%E7%9A%84%E9%85%8D%E5%90%88-2018%E7%89%88/</loc>
@@ -1154,15 +1028,6 @@
     <loc>/mysql/mysql%E4%B8%ADsql%E8%AF%AD%E5%8F%A5%E7%9A%84%E4%B8%80%E4%BA%9B%E5%86%99%E6%B3%95%E6%8A%80%E5%B7%A7/</loc>
     <lastmod>2017-10-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/sql/</loc>
-    <lastmod>2017-10-08T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E5%87%BD%E6%95%B0/</loc>
-    <lastmod>2017-10-08T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E6%8A%80%E5%B7%A7/</loc>
-    <lastmod>2017-10-08T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/dba/%E5%85%B3%E7%B3%BB%E5%9E%8B%E6%95%B0%E6%8D%AE%E5%BA%93%E6%98%AF%E6%80%8E%E4%B9%88%E5%B7%A5%E4%BD%9C%E7%9A%844%E6%95%B0%E7%BB%84.%E6%A0%91.%E5%93%88%E5%B8%8C%E8%A1%A8/</loc>
     <lastmod>2017-09-12T00:00:00+00:00</lastmod>
   </url><url>
@@ -1172,22 +1037,13 @@
     <loc>/dba/%E5%85%B3%E7%B3%BB%E5%9E%8B%E6%95%B0%E6%8D%AE%E5%BA%93%E6%98%AF%E6%80%8E%E4%B9%88%E5%B7%A5%E4%BD%9C%E7%9A%843%E5%90%88%E5%B9%B6%E6%8E%92%E5%BA%8F/</loc>
     <lastmod>2017-09-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/%E6%8E%92%E5%BA%8F/</loc>
-    <lastmod>2017-09-11T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/dba/%E5%85%B3%E7%B3%BB%E5%9E%8B%E6%95%B0%E6%8D%AE%E5%BA%93%E6%98%AF%E6%80%8E%E4%B9%88%E5%B7%A5%E4%BD%9C%E7%9A%842%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6/</loc>
     <lastmod>2017-09-10T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/dba/%E5%85%B3%E7%B3%BB%E5%9E%8B%E6%95%B0%E6%8D%AE%E5%BA%93%E6%98%AF%E6%80%8E%E4%B9%88%E5%B7%A5%E4%BD%9C%E7%9A%841%E5%BC%95%E8%A8%80/</loc>
     <lastmod>2017-09-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/categories/markdown/</loc>
-    <lastmod>2017-08-12T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/book/markdown%E5%8D%9A%E5%AE%A2%E8%AF%AD%E6%B3%95%E7%A4%BA%E4%BE%8B/</loc>
-    <lastmod>2017-08-12T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E5%8D%9A%E5%AE%A2%E8%AF%AD%E6%B3%95/</loc>
     <lastmod>2017-08-12T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/dba/redis%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83%E6%96%87%E6%A1%A3-20170522%E7%89%88/</loc>
@@ -1197,9 +1053,6 @@
     <lastmod>2017-02-23T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/mysql/mysql%E7%AE%80%E5%8D%95%E9%9D%A2%E8%AF%95%E9%A2%98%E5%BA%94%E5%B1%8A%E7%94%9F/</loc>
-    <lastmod>2016-03-18T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/%E9%9D%A2%E8%AF%95%E9%A2%98/</loc>
     <lastmod>2016-03-18T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/mysql/mysql%E5%A4%A7%E6%89%B9%E9%87%8F%E6%9B%B4%E6%96%B0%E8%A7%84%E8%8C%83%E6%96%87%E6%A1%A3%E6%89%B9%E9%87%8Fupdate-select/</loc>
