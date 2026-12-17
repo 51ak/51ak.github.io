@@ -79,7 +79,6 @@ p.terms { font-size: .8125rem; color: var(--ink-soft); }
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: .9rem 1.2rem;
-  max-width: 40rem;
   font-size: .9375rem;
   margin: 1.4rem 0;
 }
