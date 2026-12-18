@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MySQL5.7升级到8.0(一):SQL语法变化| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261220" />
+    <title>MySQL5.7升级到8.0(一):SQL语法变化| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261221" />
   
     
     
@@ -76,7 +76,7 @@
 <p>不常用 外键的名字在整个 schema 中必须唯一;</p>
 </li>
 <li>
-<p>常用 <!-- raw HTML omitted --> 支持公共表表达式cte, 窗口函数<!-- raw HTML omitted --></p>
+<p>常用 <strong>支持公共表表达式cte, 窗口函数</strong></p>
 <blockquote>
 <p>不再支持5.6，5.7 的土方法实现递规这种写法废了！不能再用了</p>
 </blockquote>
@@ -90,7 +90,7 @@ volume, dateFROM(SELECT * from table_001 WHERE fdate &lt;= &#39;2022-02-16&#39; 
 <p>不常用 支持备份锁(backup lock)</p>
 </li>
 <li>
-<p>常用 <!-- raw HTML omitted --> 使用 select xxx into outfile xx from xxx 语法导出数据, select xx from xxx into outfile .. 语法可能废弃;<!-- raw HTML omitted --></p>
+<p>常用 <strong>使用 select xxx into outfile xx from xxx 语法导出数据, select xx from xxx into outfile .. 语法可能废弃;</strong></p>
 </li>
 <li>
 <p>DBA常用 使用 set password for &hellip; = &rsquo;&rsquo; 修改用户密码, password(..) 语法已经废弃;</p>
@@ -130,9 +130,7 @@ volume, dateFROM(SELECT * from table_001 WHERE fdate &lt;= &#39;2022-02-16&#39; 
 </li>
 </ul>
 <p>对业务有影响的关键字有：
-<!-- raw HTML omitted -->
-&lsquo;CUME_DIST&rsquo;,&lsquo;DENSE_RANK&rsquo;,&lsquo;EMPTY&rsquo;,&lsquo;EXCEPT&rsquo;,&lsquo;FIRST_VALUE&rsquo;,&lsquo;GROUPING&rsquo;,&lsquo;GROUPS&rsquo;,&lsquo;JSON_TABLE&rsquo;,&lsquo;LAG&rsquo;,&lsquo;LAST_VALUE&rsquo;,&lsquo;LATERAL&rsquo;,&lsquo;LEAD&rsquo;,&lsquo;NTH_VALUE&rsquo;,&lsquo;NTILE&rsquo;,&lsquo;OF&rsquo;,&lsquo;OVER&rsquo;,&lsquo;PERCENT_RANK&rsquo;,&lsquo;RANK&rsquo;,&lsquo;RECURSIVE&rsquo;,&lsquo;ROW_NUMBER&rsquo;,&lsquo;SYSTEM&rsquo;,&lsquo;WINDOW&rsquo;
-<!-- raw HTML omitted --></p>
+<strong>&lsquo;CUME_DIST&rsquo;,&lsquo;DENSE_RANK&rsquo;,&lsquo;EMPTY&rsquo;,&lsquo;EXCEPT&rsquo;,&lsquo;FIRST_VALUE&rsquo;,&lsquo;GROUPING&rsquo;,&lsquo;GROUPS&rsquo;,&lsquo;JSON_TABLE&rsquo;,&lsquo;LAG&rsquo;,&lsquo;LAST_VALUE&rsquo;,&lsquo;LATERAL&rsquo;,&lsquo;LEAD&rsquo;,&lsquo;NTH_VALUE&rsquo;,&lsquo;NTILE&rsquo;,&lsquo;OF&rsquo;,&lsquo;OVER&rsquo;,&lsquo;PERCENT_RANK&rsquo;,&lsquo;RANK&rsquo;,&lsquo;RECURSIVE&rsquo;,&lsquo;ROW_NUMBER&rsquo;,&lsquo;SYSTEM&rsquo;,&lsquo;WINDOW&rsquo;</strong></p>
 <p>附：
 我们查表/字段是否用到8.0关键字的SQL</p>
 <pre tabindex="0"><code>select c.linkname,c.dbver,b.dbname,a.table_name,a.COLUMN_NAME from info_columns  a 
@@ -176,36 +174,8 @@ and c.dbver not like &#39;8%&#39;
 </div>
 
     <footer>
-      
-<script>
-(function() {
-  function center_el(tagName) {
-    var tags = document.getElementsByTagName(tagName), i, tag;
-    for (i = 0; i < tags.length; i++) {
-      tag = tags[i];
-      var parent = tag.parentElement;
-      
-      if (parent.childNodes.length === 1) {
-        
-        if (parent.nodeName === 'A') {
-          parent = parent.parentElement;
-          if (parent.childNodes.length != 1) continue;
-        }
-        if (parent.nodeName === 'P') parent.style.textAlign = 'center';
-      }
-    }
-  }
-  var tagNames = ['img', 'embed', 'object'];
-  for (var i = 0; i < tagNames.length; i++) {
-    center_el(tagNames[i]);
-  }
-})();
-</script>
-
-      
       <hr/>
       Power by dboop.com Copyright 2019-2024
-      
     </footer>
   </body>
 </html>

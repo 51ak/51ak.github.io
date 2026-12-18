@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>分布式一致性协议:raft协议| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261220" />
+    <title>分布式一致性协议:raft协议| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261221" />
   
     
     
@@ -166,7 +166,7 @@
 <blockquote>
 <p>If two identical, deterministic processes begin in the same state and get the same inputs in the same order, they will produce the same output and end in the same state.</p>
 </blockquote>
-<p>简单来说：<!-- raw HTML omitted -->相同的初识状态 + 相同的输入 = 相同的结束状态<!-- raw HTML omitted -->。</p>
+<p>简单来说：<strong>相同的初识状态 + 相同的输入 = 相同的结束状态</strong>。</p>
 <p>引文中有一个很重要的词deterministic，就是说不同节点要以相同且确定性的函数来处理输入，而不要引入一下不确定的值，比如本地时间等。如何保证所有节点 get the same inputs in the same order，使用replicated log是一个很不错的注意，log具有持久化、保序的特点，是大多数分布式系统的基石。</p>
 <h3 id="log-entry"> log entry</h3>
 <p>因此，可以这么说，在raft中，leader将客户端请求（command）封装到一个个log entry，将这些log entries复制（replicate）到所有follower节点，然后大家按相同顺序应用（apply）log entry中的command，则状态肯定是一致的。</p>
@@ -209,7 +209,7 @@
 为了实现这个安全性目标，raft算法规定：</li>
 </ol>
 <ul>
-<li>对leader election增加约束条件：如果某个server的log中缺少某个已提交日志，则不允许这个server当leader；(<!-- raw HTML omitted -->我们将在下一节《挑选最好的领导者》中了解为什么可以这么做？<!-- raw HTML omitted -->)</li>
+<li>对leader election增加约束条件：如果某个server的log中缺少某个已提交日志，则不允许这个server当leader；(<strong>我们将在下一节《挑选最好的领导者》中了解为什么可以这么做？</strong>)</li>
 <li>必须改变对committed的定义：前面说的已过半即是committed，这是不够的；有时候我们必须延迟committed，直到我们认为安全了才能committed；所谓的安全，就是说我们认为能够保证后续leader有这条日志；如何保证这个延迟呢</li>
 </ul>
 <p><img src="/img/2022/raft10.png" alt="raft协议：日志安全性" title="raft协议:日志安全性"></p>
@@ -226,7 +226,7 @@
 <li>s2又挂了，s5又从选举中获胜(s3,s4,s5三票），并且尝试将@3的日志覆盖s2，s3的日志，那么刚才commit的日志就丢了，这是不能允许的，所以上一步骤不能commit.</li>
 </ul>
 <p>为了保证raft的commit的记录一定不会消失，我们必须还要修改已有的提交规则！
-<!-- raw HTML omitted -->leader必须看到至少一条来自leader term（即leader的current term）的日志也存在于大多数的server上；<!-- raw HTML omitted -->
+<strong>leader必须看到至少一条来自leader term（即leader的current term）的日志也存在于大多数的server上；</strong>
 即当新leader看到某条来自之前term的日志已经存在于大多数server上时，它不能再认为这条日志是committed了，必须等到来自其自身term的第一条日志也存在于大多数server上，才能认为之前term的那条日志是committed的；这其实相当于一种leader change场景下的延迟commitment吧，或者换种思路，相当于将上一个term时期的日志的commitment与当前term时期的commitment绑定在了一起。</p>
 <h4 id="appendentries-一致性检查">AppendEntries 一致性检查</h4>
 <ul>
@@ -371,36 +371,8 @@ S1是term2时期的leader，刚把日志4复制到S2、S3成功，立马宣布�
 </div>
 
     <footer>
-      
-<script>
-(function() {
-  function center_el(tagName) {
-    var tags = document.getElementsByTagName(tagName), i, tag;
-    for (i = 0; i < tags.length; i++) {
-      tag = tags[i];
-      var parent = tag.parentElement;
-      
-      if (parent.childNodes.length === 1) {
-        
-        if (parent.nodeName === 'A') {
-          parent = parent.parentElement;
-          if (parent.childNodes.length != 1) continue;
-        }
-        if (parent.nodeName === 'P') parent.style.textAlign = 'center';
-      }
-    }
-  }
-  var tagNames = ['img', 'embed', 'object'];
-  for (var i = 0; i < tagNames.length; i++) {
-    center_el(tagNames[i]);
-  }
-})();
-</script>
-
-      
       <hr/>
       Power by dboop.com Copyright 2019-2024
-      
     </footer>
   </body>
 </html>

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>微调有必要做吗？微调还是RAG?| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261220" />
+    <title>微调有必要做吗？微调还是RAG?| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261221" />
   
     
     
@@ -273,15 +273,15 @@
 			<tr>
 					<td>全参数微调</td>
 					<td>高</td>
-					<td>- 能够捕捉到数据的细微特征<!-- raw HTML omitted -->- 模型性能通常较好</td>
-					<td>- 需要大量计算资源<!-- raw HTML omitted -->- 训练时间长<!-- raw HTML omitted -->- 容易过拟合</td>
+					<td>- 能够捕捉到数据的细微特征；模型性能通常较好</td>
+					<td>- 需要大量计算资源；训练时间长；容易过拟合</td>
 					<td>- 所有参数都参与训练</td>
-					<td>- 需要大量标注数据<!-- raw HTML omitted -->- 适用于对模型性能要求极高的场景</td>
+					<td>- 需要大量标注数据；适用于对模型性能要求极高的场景</td>
 			</tr>
 			<tr>
 					<td>LoRA</td>
 					<td>中</td>
-					<td>- 减少参数量，节省计算资源<!-- raw HTML omitted -->- 保持模型性能</td>
+					<td>- 减少参数量，节省计算资源；保持模型性能</td>
 					<td>- 可能不如全参数微调的性能</td>
 					<td>- 仅对部分参数进行微调</td>
 					<td>- 资源有限但需要微调的场景</td>
@@ -289,7 +289,7 @@
 			<tr>
 					<td>QLoRA</td>
 					<td>中</td>
-					<td>- 比LoRA更灵活<!-- raw HTML omitted -->- 可以更好地捕捉数据特征</td>
+					<td>- 比LoRA更灵活；可以更好地捕捉数据特征</td>
 					<td>- 计算资源需求比LoRA高</td>
 					<td>- 通过量化来减少参数量</td>
 					<td>- 需要在保持性能的同时减少参数量的场景</td>
@@ -297,15 +297,15 @@
 			<tr>
 					<td>RAG</td>
 					<td>可高可低</td>
-					<td>- 能够进行检索增强学习<!-- raw HTML omitted -->- 可以处理长文本和复杂任务</td>
-					<td>- 需要额外的检索系统<!-- raw HTML omitted -->- 训练复杂度增加</td>
+					<td>- 能够进行检索增强学习；可以处理长文本和复杂任务</td>
+					<td>- 需要额外的检索系统；训练复杂度增加</td>
 					<td>- 结合检索和生成</td>
 					<td>- 需要处理大量信息和复杂查询的场景</td>
 			</tr>
 			<tr>
 					<td>ICL</td>
 					<td>低</td>
-					<td>- 通过对比学习提高模型鲁棒性<!-- raw HTML omitted -->- 可以处理不同的数据分布</td>
+					<td>- 通过对比学习提高模型鲁棒性；可以处理不同的数据分布</td>
 					<td>- 需要设计合适的对比样本</td>
 					<td>- 通过对比学习进行微调</td>
 					<td>- 需要提高模型泛化能力的场景</td>
@@ -338,36 +338,8 @@
 </div>
 
     <footer>
-      
-<script>
-(function() {
-  function center_el(tagName) {
-    var tags = document.getElementsByTagName(tagName), i, tag;
-    for (i = 0; i < tags.length; i++) {
-      tag = tags[i];
-      var parent = tag.parentElement;
-      
-      if (parent.childNodes.length === 1) {
-        
-        if (parent.nodeName === 'A') {
-          parent = parent.parentElement;
-          if (parent.childNodes.length != 1) continue;
-        }
-        if (parent.nodeName === 'P') parent.style.textAlign = 'center';
-      }
-    }
-  }
-  var tagNames = ['img', 'embed', 'object'];
-  for (var i = 0; i < tagNames.length; i++) {
-    center_el(tagNames[i]);
-  }
-})();
-</script>
-
-      
       <hr/>
       Power by dboop.com Copyright 2019-2024
-      
     </footer>
   </body>
 </html>

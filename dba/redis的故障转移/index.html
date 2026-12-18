@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>redis高可用模式双比| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261220" />
+    <title>redis高可用模式双比| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261221" />
   
     
     
@@ -75,7 +75,44 @@
   <main>
     <h2 id="redis高可用模式">redis高可用模式</h2>
 <p>常见的高可用模式对比：</p>
-<!-- raw HTML omitted -->
+<table>
+	<thead>
+			<tr>
+					<th>高可用模式</th>
+					<th>起始版本</th>
+					<th>节点数</th>
+					<th>写入</th>
+					<th>自动故障转移</th>
+					<th>分布式</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>主从复制</td>
+					<td>1.0</td>
+					<td>2+</td>
+					<td>单点写入</td>
+					<td>否</td>
+					<td>否</td>
+			</tr>
+			<tr>
+					<td>Sentinel</td>
+					<td>2.8</td>
+					<td>3+</td>
+					<td>单点写入</td>
+					<td>是</td>
+					<td>否</td>
+			</tr>
+			<tr>
+					<td>Cluster</td>
+					<td>3.0</td>
+					<td>3+</td>
+					<td>多点写入</td>
+					<td>是</td>
+					<td>是</td>
+			</tr>
+	</tbody>
+</table>
 <h2 id="主从复制时代">主从复制时代</h2>
 <p>主从复制，是指将一台Redis服务器的数据，复制到其他的Redis服务器。前者称为主节点(Master)，后者称为从节点(Slave)；数据的复制是单向的，只能由主节点到从节点。</p>
 <h4 id="主从复制的优点">主从复制的优点</h4>
@@ -168,36 +205,8 @@ user{666}fin=&hellip;</p>
 </div>
 
     <footer>
-      
-<script>
-(function() {
-  function center_el(tagName) {
-    var tags = document.getElementsByTagName(tagName), i, tag;
-    for (i = 0; i < tags.length; i++) {
-      tag = tags[i];
-      var parent = tag.parentElement;
-      
-      if (parent.childNodes.length === 1) {
-        
-        if (parent.nodeName === 'A') {
-          parent = parent.parentElement;
-          if (parent.childNodes.length != 1) continue;
-        }
-        if (parent.nodeName === 'P') parent.style.textAlign = 'center';
-      }
-    }
-  }
-  var tagNames = ['img', 'embed', 'object'];
-  for (var i = 0; i < tagNames.length; i++) {
-    center_el(tagNames[i]);
-  }
-})();
-</script>
-
-      
       <hr/>
       Power by dboop.com Copyright 2019-2024
-      
     </footer>
   </body>
 </html>

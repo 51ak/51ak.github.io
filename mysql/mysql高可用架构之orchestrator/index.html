@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MySQL高可用组件之orchestrator| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261220" />
+    <title>MySQL高可用组件之orchestrator| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261221" />
   
     
     
@@ -559,7 +559,7 @@ orchestrator-client -c downtimed
 <li>PreFailoverProcesses：在orch进行恢复操作之前立即执行。在这个过程中任何的失败（非零退出代码）都会终止恢复。提示：这使得有机会根据系统的某些内部状态中止恢复。</li>
 <li>PostMasterFailoverProcesses：在主恢复成功结束时执行。</li>
 <li>PostIntermediateMasterFailoverProcesses：在中间主恢复成功结束时执行。</li>
-<li><!-- raw HTML omitted -->PostFailoverProcesses<!-- raw HTML omitted -->：在任何成功的恢复结束时执行（包括以及补充到PostMasterFailoverProcesses、PostIntermediateMasterFailoverProcesses）。</li>
+<li><code>PostFailoverProcesses</code>：在任何成功的恢复结束时执行（包括以及补充到PostMasterFailoverProcesses、PostIntermediateMasterFailoverProcesses）。</li>
 <li>PostUnsuccessfulFailoverProcesses：在任何不成功的恢复结束时执行。</li>
 <li>PostGracefulTakeoverProcesses：在有计划地、优雅地主库切换的时候会执行，在旧主库位于新主库之后执行。</li>
 </ul>
@@ -622,36 +622,8 @@ fi
 </div>
 
     <footer>
-      
-<script>
-(function() {
-  function center_el(tagName) {
-    var tags = document.getElementsByTagName(tagName), i, tag;
-    for (i = 0; i < tags.length; i++) {
-      tag = tags[i];
-      var parent = tag.parentElement;
-      
-      if (parent.childNodes.length === 1) {
-        
-        if (parent.nodeName === 'A') {
-          parent = parent.parentElement;
-          if (parent.childNodes.length != 1) continue;
-        }
-        if (parent.nodeName === 'P') parent.style.textAlign = 'center';
-      }
-    }
-  }
-  var tagNames = ['img', 'embed', 'object'];
-  for (var i = 0; i < tagNames.length; i++) {
-    center_el(tagNames[i]);
-  }
-})();
-</script>
-
-      
       <hr/>
       Power by dboop.com Copyright 2019-2024
-      
     </footer>
   </body>
 </html>

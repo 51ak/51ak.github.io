@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>活动 on Classic</title>
+		<link>/tags/%E6%B4%BB%E5%8A%A8/</link>
+		<description>Recent content in 活动 on Classic</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 26 Aug 2024 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/tags/%E6%B4%BB%E5%8A%A8/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>2024数据库技术大会DTCC上我的分享</title>
+				<link>/share/2024%E6%95%B0%E6%8D%AE%E5%BA%93%E6%8A%80%E6%9C%AF%E5%A4%A7%E4%BC%9Adtcc%E4%B8%8A%E6%88%91%E7%9A%84%E5%88%86%E4%BA%AB/</link>
+				<pubDate>Mon, 26 Aug 2024 00:00:00 +0000</pubDate>
+				<guid>/share/2024%E6%95%B0%E6%8D%AE%E5%BA%93%E6%8A%80%E6%9C%AF%E5%A4%A7%E4%BC%9Adtcc%E4%B8%8A%E6%88%91%E7%9A%84%E5%88%86%E4%BA%AB/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;/img/2024/dtcc01.jpg&#34; alt=&#34;DTCC参会者视角1&#34;&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;2024年数据库技术大会8月24日在北京成功举行&lt;/li&gt;&#xA;&lt;li&gt;今年第十五届&lt;/li&gt;&#xA;&lt;li&gt;是参与最深的一届&lt;/li&gt;&#xA;&lt;li&gt;现场聆听了很多场的技术分享&lt;/li&gt;&#xA;&lt;li&gt;还受邀做了一场数据安全的分享&lt;/li&gt;&#xA;&lt;li&gt;感谢itpub的辛苦组织与坚持&lt;/li&gt;&#xA;&lt;li&gt;给DBA提供了这么好的交流学习平台&lt;/li&gt;&#xA;&lt;li&gt;这是发自内心的&lt;/li&gt;&#xA;&lt;li&gt;每年能攒这么多的DBA在一起&lt;/li&gt;&#xA;&lt;li&gt;非常难得&lt;/li&gt;&#xA;&lt;li&gt;在会场会能见到很多老朋友&lt;/li&gt;&#xA;&lt;li&gt;有的朋友可能是一年能见到一次的朋友&lt;/li&gt;&#xA;&lt;li&gt;也遇到并结识了很多新的朋友&lt;/li&gt;&#xA;&lt;li&gt;真的可谓收获满满&lt;/li&gt;&#xA;&lt;li&gt;分享一下此次的个人参会体验&lt;/li&gt;&#xA;&lt;li&gt;以及介绍一下我自己的分享主题&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;国产数据库在收缩&#34;&gt;国产数据库在收缩&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;相比与前两年的火热&lt;/li&gt;&#xA;&lt;li&gt;今年的国产数据库面孔在变少&lt;/li&gt;&#xA;&lt;li&gt;信创的热度依旧很高&lt;/li&gt;&#xA;&lt;li&gt;但随着信创的推进&lt;/li&gt;&#xA;&lt;li&gt;部分单位已经完成了信创&lt;/li&gt;&#xA;&lt;li&gt;而另一些信创可能正在进行中&lt;/li&gt;&#xA;&lt;li&gt;前两年不断的涌现的新的数据库类型和创业公司&lt;/li&gt;&#xA;&lt;li&gt;在减少&lt;/li&gt;&#xA;&lt;li&gt;相比与前几年几乎每个大厂都在推新的数据库&lt;/li&gt;&#xA;&lt;li&gt;tidb,ob,gaussDB&amp;hellip;&lt;/li&gt;&#xA;&lt;li&gt;今年行业趋向收缩到几个大的国产db&lt;/li&gt;&#xA;&lt;li&gt;这也意味着&lt;/li&gt;&#xA;&lt;li&gt;未来再进入这个门槛的公司应该不多了&lt;/li&gt;&#xA;&lt;li&gt;已有的这些厂商都拿到了自己的“地盘”&lt;/li&gt;&#xA;&lt;li&gt;新势力不会再大量涌现了&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;向量和时序&#34;&gt;向量和时序&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;因为这两种类型的库&lt;/li&gt;&#xA;&lt;li&gt;我们都有在尝试&lt;/li&gt;&#xA;&lt;li&gt;但是没有推&lt;/li&gt;&#xA;&lt;li&gt;使用度几乎是0&lt;/li&gt;&#xA;&lt;li&gt;所以格外关注这两个类型的库的发展状况&lt;/li&gt;&#xA;&lt;li&gt;自己也在平衡&lt;/li&gt;&#xA;&lt;li&gt;是否有必要在合适的时机引进和推广这类数据库&lt;/li&gt;&#xA;&lt;li&gt;引进成本和推广代价是否值得&lt;/li&gt;&#xA;&lt;li&gt;流窜了几个向量和时序的专场&lt;/li&gt;&#xA;&lt;li&gt;也和同行交流&lt;/li&gt;&#xA;&lt;li&gt;在特定场景下&lt;/li&gt;&#xA;&lt;li&gt;是非常有价值的&lt;/li&gt;&#xA;&lt;li&gt;我认可这件事&lt;/li&gt;&#xA;&lt;li&gt;并打算后续尝试开始正式的试用&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/dtcc02.jpg&#34; alt=&#34;DTCC参会者视角2&#34;&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;务实和务虚&#34;&gt;务实和务虚&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;新技术的快速引进和推广&lt;/li&gt;&#xA;&lt;li&gt;你会在各个会场都听到各种高大上的解决方案&lt;/li&gt;&#xA;&lt;li&gt;至少80%的专场都在聊新的技术方案&lt;/li&gt;&#xA;&lt;li&gt;似乎传统的dba工作已经不在大家的视线范围内了&lt;/li&gt;&#xA;&lt;li&gt;这样确实很高大上&lt;/li&gt;&#xA;&lt;li&gt;但是相比与这些高大上&lt;/li&gt;&#xA;&lt;li&gt;每个公司有特定的系统架构和环境&lt;/li&gt;&#xA;&lt;li&gt;很多方案不一定能适配其他的场景&lt;/li&gt;&#xA;&lt;li&gt;我更感兴趣的是基本的事&lt;/li&gt;&#xA;&lt;li&gt;如何做好一个小目标&lt;/li&gt;&#xA;&lt;li&gt;如何优化好一个小环节&lt;/li&gt;&#xA;&lt;li&gt;这样的分享需要耐心的找&lt;/li&gt;&#xA;&lt;li&gt;以及一点点运气&lt;/li&gt;&#xA;&lt;li&gt;这些dba日常工作中遇到的那点事&lt;/li&gt;&#xA;&lt;li&gt;怎么去优化和解决&lt;/li&gt;&#xA;&lt;li&gt;是很有参考价值的&lt;/li&gt;&#xA;&lt;li&gt;比如多融合库的在dba这边应该怎么选&lt;/li&gt;&#xA;&lt;li&gt;比如快手上k8s的原因&lt;/li&gt;&#xA;&lt;li&gt;等等&amp;hellip;&lt;/li&gt;&#xA;&lt;li&gt;会在一定时间内&lt;/li&gt;&#xA;&lt;li&gt;成为我们决定问题时的一个参考方向&lt;/li&gt;&#xA;&lt;li&gt;其中有一场DBdoctor的分享&lt;/li&gt;&#xA;&lt;li&gt;是我很想去听的分享&lt;/li&gt;&#xA;&lt;li&gt;可惜因为时间关系&lt;/li&gt;&#xA;&lt;li&gt;没有在现场&lt;/li&gt;&#xA;&lt;li&gt;后期只能从ppt里看看了&lt;/li&gt;&#xA;&lt;li&gt;而说到务实&lt;/li&gt;&#xA;&lt;li&gt;不得不提一下&lt;/li&gt;&#xA;&lt;li&gt;DBA之夜里林春老师了&lt;/li&gt;&#xA;&lt;li&gt;分享dba从业20年经历的时候&lt;/li&gt;&#xA;&lt;li&gt;林老师超认真的在说他们是如何辛苦的解决去O问题&lt;/li&gt;&#xA;&lt;li&gt;怎么加班，怎么熬夜&lt;/li&gt;&#xA;&lt;li&gt;怎么去想办法&lt;/li&gt;&#xA;&lt;li&gt;得得的说了好久&lt;/li&gt;&#xA;&lt;li&gt;非常的生动和具体&lt;/li&gt;&#xA;&lt;li&gt;这真的是投身一线才有的体会&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;&lt;img src=&#34;/img/2024/dtcc03.jpg&#34; alt=&#34;DTCC参会者视角3&#34;&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

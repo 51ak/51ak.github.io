@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="zh-cn">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>如何提升公司内网Token利用率/效率| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261221" />
+  
+    
+    
+   
+    
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"K2Iiv8isAYH4TLPh",ck:"K2Iiv8isAYH4TLPh"})</script>
+  
+  
+      
+  </head>
+  <body>
+
+    <header>
+
+
+  <link rel="stylesheet" href="/css/atom-one-light.min.css">
+  <script src="/js/highlight.min.js"></script>
+  <script>hljs.initHighlightingOnLoad();</script>
+  <nav>
+    <ul id="site-nav">
+      <li class="pull-left current">
+        <a href="/">dboop.com</a>
+      </li>
+      
+      <li class="pull-left">
+        <a href="/">首页</a>
+      </li>
+      
+      <li class="pull-left">
+        <a href="/categories/">分类</a>
+      </li>
+      
+      <li class="pull-left">
+        <a href="/post/2000/aboutdboop.html">关于</a>
+      </li>
+      
+    </ul>
+  </nav>
+</header>
+
+<div class="article-meta">
+<h1><span class="title">如何提升公司内网Token利用率/效率</span></h1>
+</div>
+
+
+  <main>
+    <p><img src="/img/2026/20260508-token-1.png" alt="我们的算力token都真的用起来了吗"></p>
+<p>网关跑起来三个月之后，我们回头看了一眼账单，发现一个尴尬的事实：钱没少花，但一大半 Token 花在了不值得的地方——有人用最强的推理模型问&quot;今天星期几&quot;，有人写个正则也要触发深度思考。</p>
+<p>算力和 Token，真的用起来了吗？这个问题值得每个上了内网 AI 的公司认真问一遍。利用率低不是浪费一点钱的事，它意味着你买的最贵的算力，被最便宜的任务占着。</p>
+<h2 id="第一层按任务分级建不同的路由组">第一层：按任务分级，建不同的路由组</h2>
+<p>解决思路不复杂：不同的任务，分配不同算力的模型。落到网关上就是建不同的路由组：</p>
+<ul>
+<li><strong>复杂任务</strong> → Claude 4 Opus：最高质量，24 元/百万 Token；</li>
+<li><strong>普通任务</strong> → GLM5.1：性价比高，1.5 元/百万 Token；</li>
+<li><strong>简单任务</strong> → MiniMax 2.7：0 元，内网白嫖。</li>
+</ul>
+<p>同样是出一百万 Token，三条路成本差出一个数量级。把&quot;用什么模型&quot;的选择权交给路由组，利用率的第一桶金就挖到了。</p>
+<h2 id="第二层用户不选怎么办">第二层：用户不选怎么办</h2>
+<p>理想很美，但现实是大多数人根本不看模型名——哪个顺手用哪个，默认的、排前面的就用。靠用户自觉分级是不可能的，所以要有制度加机制三件套：</p>
+<ol>
+<li><strong>制定模型选择规范</strong>：什么任务用什么组，写成明文，新人入职就讲；</li>
+<li><strong>制定费用限额</strong>：按小时/天/周设限额，超了熔断，兜底；</li>
+<li><strong>对话复杂度智能评分</strong>：让系统替用户做选择——这是真正的关键。</li>
+</ol>
+<p><img src="/img/2026/20260508-token-3.png" alt="智能请求分流机制图"></p>
+<p>我们的做法是每个请求进来先过一道语义分析：意图深度、逻辑密度、约束条件、多轮依赖这些维度综合打一个认知分（0-10），再映射到四个能级——</p>
+<ul>
+<li>0~2.5：闲聊寒暄，轻量推理单元就够了；</li>
+<li>2.5~5：标准问答，均衡算力通道；</li>
+<li>5~7.5：多步规划/代码/结构化分析，高并发推理通道；</li>
+<li>7.5~10：定理证明、复杂逻辑推导，才动用预留重型的认知资源。</li>
+</ul>
+<p>几个细节值得说：纯社交寒暄会直接扣分压档，避免&quot;你好谢谢&quot;也触发深度思考；上下文衰减权重让最近几轮对话占比最高，更早的消息指数递减；阈值还会根据会话历史自适应校准，高峰时段自动提升推理倾向（因为用户耐心更低，响应速度比完美答案重要），连续简单请求时自动降低门槛（预热效应）。</p>
+<p>有了这套评分，用户完全无感——他们照常提问，系统在背后悄悄把请求分到了对的通道，还能根据渠道健康度和延迟反馈动态升级/降级。</p>
+<h2 id="第三层程序员-token-不够用怎么办">第三层：程序员 Token 不够用怎么办</h2>
+<p><img src="/img/2026/20260508-token-4.png" alt="CodePlan 动态路由机制图"></p>
+<p>分级之后还会剩一类问题：程序员群体的用量天然大，配额总不够。硬加配额是懒办法，我们做了三件事：</p>
+<p><strong>CodePlan 资源池</strong>：给编码类流量单独划池，和日常对话互不挤占。</p>
+<p><strong>限额自动检查和熔断</strong>：后台线程每 60 秒查一遍各供应商的余量，health_score 就取余量百分比——100% 权重正常，60% 降权到 0.6，20% 降到 0.2，0% 直接跳过该渠道。连续失败 5 次触发熔断，60 秒后半开试探恢复；可重试的错误（429、5xx）自动沿 P10 → P5 → P1 优先级降级重试。程序员跑到一半断了比慢更难受，这套机制保证池子快见底时是&quot;逐渐变慢&quot;而不是&quot;突然不可用&quot;。</p>
+<p><strong>错峰调度</strong>：wiki 编译、文档批处理这类不急的任务，统一排到凌晨跑，把白天的峰值算力让给活人。</p>
+<h2 id="小结">小结</h2>
+<p>回头看，提升 Token 利用率没有一招致命的银弹，它是三层叠加：</p>
+<ul>
+<li>制度上，按任务分级建路由组，让贵的模型只干贵的事；</li>
+<li>机制上，限额兜底加智能评分，替不做选择的用户做对选择；</li>
+<li>资源上，CodePlan 独立池加熔断降级加错峰调度，把有限的余量榨干净。</li>
+</ul>
+<p>其中智能评分是分水岭——前两层任何公司都能做，第三层做完之后，你会发现利用率的天花板又抬高一截：系统开始比用户更清楚该用什么模型。</p>
+
+    <a href="/"> >> Home</a>
+  </main>
+
+  <p class="author">51ak</p>
+<p class="date">2026/05/20</p>
+<p class="terms">
+  
+  
+  Categories: <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD">人工智能</a> 
+  
+  
+  
+  Tags: <a href="/tags/%E5%8E%9F%E5%88%9B">原创</a> 
+  
+  
+</p>
+
+
+
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
+扫描上面的二维码，关注我的《数据库工作笔记》公众号
+</div>
+
+    <footer>
+      <hr/>
+      Power by dboop.com Copyright 2019-2024
+    </footer>
+  </body>
+</html>

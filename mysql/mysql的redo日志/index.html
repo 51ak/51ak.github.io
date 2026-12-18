@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MySQL的7种日志(二):RedoLog| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261220" />
+    <title>MySQL的7种日志(二):RedoLog| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261221" />
   
     
     
@@ -85,19 +85,19 @@
 <h2 id="1几个问题">1.几个问题</h2>
 <h3 id="redolog和binlog一样记录的是数据修改后的记录区别是什么存在的意义是什么">redolog和binlog一样记录的是数据修改后的记录。区别是什么，存在的意义是什么？</h3>
 <ul>
-<li>如果不要redolog，直接修改数据行不行？ 答：<!-- raw HTML omitted --> 可以，但是随机读写性能差<!-- raw HTML omitted --></li>
-<li>先写redolog还是先改数据？答：<!-- raw HTML omitted -->先写内存里的数据，再写redolog，再写binlog，再写磁盘里的数据<!-- raw HTML omitted --></li>
-<li>先写redolog还是先写binlog? 答：<!-- raw HTML omitted -->先写redolog,再写binlog<!-- raw HTML omitted --></li>
-<li>如果写完redolog，还没来得写binlog时就停电了,怎么办？答：<!-- raw HTML omitted -->修改不要了，从undolog中回滚数据<!-- raw HTML omitted --></li>
-<li>如果写完redolog,binlog时还没来得数据落盘就停电了,怎么办？答：<!-- raw HTML omitted -->重做redolog，提交数据。修改有效<!-- raw HTML omitted --></li>
+<li>如果不要redolog，直接修改数据行不行？ 答：<strong>可以，但是随机读写性能差</strong></li>
+<li>先写redolog还是先改数据？答：<strong>先写内存里的数据，再写redolog，再写binlog，再写磁盘里的数据</strong></li>
+<li>先写redolog还是先写binlog? 答：<strong>先写redolog,再写binlog</strong></li>
+<li>如果写完redolog，还没来得写binlog时就停电了,怎么办？答：<strong>修改不要了，从undolog中回滚数据</strong></li>
+<li>如果写完redolog,binlog时还没来得数据落盘就停电了,怎么办？答：<strong>重做redolog，提交数据。修改有效</strong></li>
 </ul>
 <h3 id="redolog和undolog的关系">redolog和undolog的关系</h3>
 <ul>
-<li>答：<!-- raw HTML omitted -->redolog用来恢复丢失数据（恢复到最后一次提交位置）也称之为前滚操作，undolog是用来回滚到之前的版本，称之为回滚操作<!-- raw HTML omitted --></li>
+<li>答：<strong>redolog用来恢复丢失数据（恢复到最后一次提交位置）也称之为前滚操作，undolog是用来回滚到之前的版本，称之为回滚操作</strong></li>
 </ul>
 <h3 id="relaylog的作用">relaylog的作用</h3>
 <ul>
-<li>答：<!-- raw HTML omitted -->redolog是用来做崩溃恢复使用的，这种崩溃恢复不需要我们人为的参与，MySQL自己内部自己实现了这种崩溃恢复的功能，我们只管享受这种功能给我们带来的服务即可，这种服务给我们的感受就是：MySQL数据库异常宕机的时候，重启服务之后，数据库中之前提交的记录都不会丢失数据仍然可以正常恢复，不管这种提交的记录是否已经更到具体的表所对应的磁盘page也中。<!-- raw HTML omitted --></li>
+<li>答：<strong>redolog是用来做崩溃恢复使用的，这种崩溃恢复不需要我们人为的参与，MySQL自己内部自己实现了这种崩溃恢复的功能，我们只管享受这种功能给我们带来的服务即可，这种服务给我们的感受就是：MySQL数据库异常宕机的时候，重启服务之后，数据库中之前提交的记录都不会丢失数据仍然可以正常恢复，不管这种提交的记录是否已经更到具体的表所对应的磁盘page也中。</strong></li>
 </ul>
 <h2 id="2修改数据的流程">2.修改数据的流程</h2>
 <ul>
@@ -111,7 +111,7 @@
 <ul>
 <li>按页组织数据，一些关联近的数据存放在一个页中，MySQL中默认一页是16k</li>
 <li>读取和修改数据都是需要先把页加载到内存中,MySQL是放到innodb_buffer_pool中</li>
-<li>先改内存，再<!-- raw HTML omitted -->合适的时候<!-- raw HTML omitted -->再写入磁盘</li>
+<li>先改内存，再<strong>合适的时候</strong>再写入磁盘</li>
 <li>先改日志再改数据</li>
 <li>日志也是先写内存中的日志buffer，再合适的时候刷入磁盘</li>
 </ul>
@@ -188,36 +188,8 @@ done</p>
 </div>
 
     <footer>
-      
-<script>
-(function() {
-  function center_el(tagName) {
-    var tags = document.getElementsByTagName(tagName), i, tag;
-    for (i = 0; i < tags.length; i++) {
-      tag = tags[i];
-      var parent = tag.parentElement;
-      
-      if (parent.childNodes.length === 1) {
-        
-        if (parent.nodeName === 'A') {
-          parent = parent.parentElement;
-          if (parent.childNodes.length != 1) continue;
-        }
-        if (parent.nodeName === 'P') parent.style.textAlign = 'center';
-      }
-    }
-  }
-  var tagNames = ['img', 'embed', 'object'];
-  for (var i = 0; i < tagNames.length; i++) {
-    center_el(tagNames[i]);
-  }
-})();
-</script>
-
-      
       <hr/>
       Power by dboop.com Copyright 2019-2024
-      
     </footer>
   </body>
 </html>

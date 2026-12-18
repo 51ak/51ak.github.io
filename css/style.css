@@ -109,9 +109,11 @@ a:hover { color: var(--accent-deep); text-decoration: underline; }
 /* 图片：全局自适应（含文末公众号二维码，内联 width 也会被 max-width 钳制） */
 img { max-width: 100%; height: auto; }
 iframe, video { max-width: 100%; }
+/* 文章正文图片默认左对齐，宽度上限 1020px（与 100% 取小值，窄屏不溢出） */
+main img { max-width: min(100%, 1020px); }
 main p > img:only-child {
   display: block;
-  margin: 1.4rem auto;
+  margin: 1.4rem 0;
   padding: .25rem;
   background: #fff;
   border: 1px solid var(--line);
@@ -149,7 +151,7 @@ blockquote {
   color: #4a4a4f;
 }
 table {
-  margin: 1.2rem auto;
+  margin: 1.2rem 0;
   width: fit-content;
   max-width: 100%;
   display: block;
@@ -177,14 +179,14 @@ tr:nth-child(even) { background: var(--wash); }
 /* 文末公众号订阅块 */
 .subscribe {
   margin: 2.5rem 0 0;
-  text-align: center;
+  text-align: left;
   font-size: .8125rem;
   color: var(--ink-soft);
 }
 .subscribe img {
   display: block;
   width: 300px;
-  margin: 0 auto .5rem;
+  margin: 0 0 .5rem;
   padding: .25rem;
   background: #fff;
   border: 1px solid var(--line);

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>从零写一个兼容MySQL/Oracle的Proxy中件间（三）:MySQL协议捕获和转发| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261220" />
+    <title>从零写一个兼容MySQL/Oracle的Proxy中件间（三）:MySQL协议捕获和转发| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261221" />
   
     
     
@@ -65,7 +65,6 @@
 <a href="https://www.dboop.com/proxy/%E4%BB%8E%E9%9B%B6%E5%86%99%E4%B8%80%E4%B8%AA%E5%85%BC%E5%AE%B9mysqloracle%E7%9A%84proxy%E4%B8%AD%E4%BB%B6%E9%97%B41/">从零写一个兼容MySQL/Oracle的Proxy中件间（一）《初识Oracle的通信协议》</a>
 <a href="https://www.dboop.com/proxy/%E4%BB%8E%E9%9B%B6%E5%86%99%E4%B8%80%E4%B8%AA%E5%85%BC%E5%AE%B9mysqloracle%E7%9A%84proxy%E4%B8%AD%E4%BB%B6%E9%97%B42/">从零写一个兼容MySQL/Oracle的Proxy中件间（二）:SQL捕获和改写</a></p>
 <h2 id="1过去的两天我们实现了以下功能">1.过去的两天我们实现了以下功能]</h2>
-<!-- raw HTML omitted -->
 <ul>
 <li>Oracle登录捕获：捕获了Oracle通信协议中的用户登录包</li>
 <li>Oracle用户解析：抓到了用户传用户名和密码的内容（密码是加密串）</li>
@@ -73,13 +72,11 @@
 <li>OracleSQL日志：分析这些包，把SQL语句拿出来，记到日志里。</li>
 <li>OracleSQL改写：用户发起的SQL 经过中间层改写到了服务端收到的是另一个SQL执行返回结果。</li>
 </ul>
-<!-- raw HTML omitted -->
-<!-- raw HTML omitted -->
+<p>今天要做的是</p>
 <ul>
 <li>MySQL兼容：增加配置文件，使中件间可以支持两种数据库</li>
 <li>MySQL协议解析：将经过proxy的MySQL包里的SQL语句解析出来，记录到日志</li>
 </ul>
-<!-- raw HTML omitted -->
 <p>开始动手：</p>
 <h2 id="步骤一中件间可以同时支持mysql和oracle">步骤一：中件间可以同时支持MySQL和Oracle</h2>
 <p>中件间的配置应该放在哪，理论上是想放在MySQL或zk里，当配置有变更的时候，中件间获得变更，但这个实现有点麻烦，可能得写好久，就先一个本地的配置文件</p>
@@ -232,36 +229,8 @@ if __name__ == &#34;__main__&#34;:
 </div>
 
     <footer>
-      
-<script>
-(function() {
-  function center_el(tagName) {
-    var tags = document.getElementsByTagName(tagName), i, tag;
-    for (i = 0; i < tags.length; i++) {
-      tag = tags[i];
-      var parent = tag.parentElement;
-      
-      if (parent.childNodes.length === 1) {
-        
-        if (parent.nodeName === 'A') {
-          parent = parent.parentElement;
-          if (parent.childNodes.length != 1) continue;
-        }
-        if (parent.nodeName === 'P') parent.style.textAlign = 'center';
-      }
-    }
-  }
-  var tagNames = ['img', 'embed', 'object'];
-  for (var i = 0; i < tagNames.length; i++) {
-    center_el(tagNames[i]);
-  }
-})();
-</script>
-
-      
       <hr/>
       Power by dboop.com Copyright 2019-2024
-      
     </footer>
   </body>
 </html>

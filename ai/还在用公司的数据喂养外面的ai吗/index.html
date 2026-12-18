@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="zh-cn">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>还在用公司的数据&quot;喂养&quot;外面的AI吗？| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261221" />
+  
+    
+    
+   
+    
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"K2Iiv8isAYH4TLPh",ck:"K2Iiv8isAYH4TLPh"})</script>
+  
+  
+      
+  </head>
+  <body>
+
+    <header>
+
+
+  <link rel="stylesheet" href="/css/atom-one-light.min.css">
+  <script src="/js/highlight.min.js"></script>
+  <script>hljs.initHighlightingOnLoad();</script>
+  <nav>
+    <ul id="site-nav">
+      <li class="pull-left current">
+        <a href="/">dboop.com</a>
+      </li>
+      
+      <li class="pull-left">
+        <a href="/">首页</a>
+      </li>
+      
+      <li class="pull-left">
+        <a href="/categories/">分类</a>
+      </li>
+      
+      <li class="pull-left">
+        <a href="/post/2000/aboutdboop.html">关于</a>
+      </li>
+      
+    </ul>
+  </nav>
+</header>
+
+<div class="article-meta">
+<h1><span class="title">还在用公司的数据&quot;喂养&quot;外面的AI吗？</span></h1>
+</div>
+
+
+  <main>
+    <p><img src="/img/2026/20260508-feed-1.png" alt="还在用公司的数据喂养外面的AI吗"></p>
+<p>先说一个我观察到的日常：写周报，贴进去；看不懂的合同条款，贴进去；客户名单做个分析，贴进去；连没发布的产品方案，也贴进去。</p>
+<p>用的人觉得只是&quot;问个问题&quot;，但每一次粘贴，都是把公司内部数据推过企业边界，送到了别人的服务器上。数据出去之后去了哪、存多久、会不会被拿去训练，没人说得清。等出了事再回头查，往往连哪几段话贴出去过都还原不出来。</p>
+<h2 id="数据的两条路">数据的两条路</h2>
+<p><img src="/img/2026/20260508-feed-2.png" alt="企业数据留在内网还是流向外部"></p>
+<p>企业数据只有两种走法：留在内网，或者流向外部。</p>
+<p>走内网这条路，员工和系统通过企业应用访问本地 GPU 集群，跑的是自己部署的模型——Qwen、MiniMax、DeepSeek 都有开源版本，数据库、ERP、CRM、文档知识库全部留在墙内，数据不出企业，安全可控。</p>
+<p>走外部这条路，同样的数据要经过互联网才能到达云端大模型服务。中间每一段链路，都意味着一次外部传输与存储，存在风险和不确定性。</p>
+<p>很多人有个误区，觉得&quot;我不说公司名就不算泄密&quot;。但大模型不缺一个公司名，它缺的是你们的具体业务：你们的价格体系、客户构成、内部流程。这些拼起来，才是真正值钱的东西。</p>
+<h2 id="一笔账本地到底划不划算">一笔账：本地到底划不划算</h2>
+<p>反对自建的理由通常只有一个——贵。前期买机器、部署运维，都是实打实的投入，而外采模型按量付费，用多少花多少，看起来轻。</p>
+<p>但这笔账不能只看第一期。把两种方式的累计成本画在一条时间轴上，情况就反过来了：</p>
+<p><img src="/img/2026/20260508-feed-3.png" alt="成本对比：使用量越大，越早回本"></p>
+<p>设 F 为本地部署的一次性投入，M 为每月固定运维成本，P 为外采单价，T 为每月 Token 用量。两条成本线相交的时刻就是拐点：</p>
+<p><strong>t = F ÷ (P × T − M)</strong></p>
+<p>代入几个典型用量：每月 1 亿 Token，约 3 个月回本；每月 10 亿，约 6 个月；每月 50 亿，约 12 个月。用量越大，拐点越早——外采是斜率不变的直线，一直涨；自建是一次性爬坡，之后趋于平缓。</p>
+<p>当然这个公式也有边界：当 P × T ≤ M 时，说明用量太小，外采成本始终更低，没必要自建。真正要小心的反而是中间状态——用量已经明显超过拐点，却还在按量付钱，等于一边承担数据出域的风险，一边多交钱。</p>
+<h2 id="我的看法">我的看法</h2>
+<p>安全和成本这两个理由，其实指向同一个动作：把 AI 搬回内网。开源模型这两年追得很快，Qwen、DeepSeek 的能力对多数企业内部场景已经够用，剩下的门槛主要是 GPU 和运维——这恰好是技术团队的本职工作。</p>
+<p>员工是不会停止用 AI 的，堵是堵不住的。与其让大家偷偷往外贴数据，不如在公司内部给一个安全的好用的入口，这才是唯一行得通的解法。</p>
+
+    <a href="/"> >> Home</a>
+  </main>
+
+  <p class="author">51ak</p>
+<p class="date">2026/05/20</p>
+<p class="terms">
+  
+  
+  Categories: <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD">人工智能</a> 
+  
+  
+  
+  Tags: <a href="/tags/%E5%8E%9F%E5%88%9B">原创</a> 
+  
+  
+</p>
+
+
+
+<div class="subscribe" id="subscribe-box">
+<img src="/img/dbaweixin.jpeg" alt="《数据库工作笔记》公众号" />
+扫描上面的二维码，关注我的《数据库工作笔记》公众号
+</div>
+
+    <footer>
+      <hr/>
+      Power by dboop.com Copyright 2019-2024
+    </footer>
+  </body>
+</html>

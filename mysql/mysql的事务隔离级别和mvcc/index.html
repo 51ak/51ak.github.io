@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MySQL的事务隔离和MVCC| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261220" />
+    <title>MySQL的事务隔离和MVCC| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261221" />
   
     
     
@@ -93,9 +93,9 @@
   <main>
     <h2 id="0前言为什么要写这篇文章">0.前言:为什么要写这篇文章？</h2>
 <h3 id="事务隔离和mvcc的重要性">事务隔离和mvcc的重要性</h3>
-<p>不同于很多MySQL的原理，只需要DBA掌握，事务对于研发人员也是必须掌握的知识点和原理。并发程度越高，数据库里的锁和事务越明显，越重要。所以：<!-- raw HTML omitted -->数据库事务和mvcc是研发和DBA都要熟练掌握的<!-- raw HTML omitted --></p>
+<p>不同于很多MySQL的原理，只需要DBA掌握，事务对于研发人员也是必须掌握的知识点和原理。并发程度越高，数据库里的锁和事务越明显，越重要。所以：<strong>数据库事务和mvcc是研发和DBA都要熟练掌握的</strong></p>
 <h3 id="另一方面的原因是现有的资料对mvcc写得不够直观">另一方面的原因是现有的资料对mvcc写得不够直观</h3>
-<p>现有的对mvcc原理的讲解停留在画图阶段，我觉得<!-- raw HTML omitted -->光画图还不够，要实打实的一个字节一个字节的看MySQL真实的数据文件是怎么实现的<!-- raw HTML omitted -->。利用自研的<code>MySQL数据文件分析工具</code>（ 参考：<a href="/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3/">innodb存储格式</a> )。可以很直观的把mvcc实现的底层逻辑给展示出来。</p>
+<p>现有的对mvcc原理的讲解停留在画图阶段，我觉得<strong>光画图还不够，要实打实的一个字节一个字节的看MySQL真实的数据文件是怎么实现的</strong>。利用自研的<code>MySQL数据文件分析工具</code>（ 参考：<a href="/mysql/mysql%E5%8E%9F%E7%90%86_innodb%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3/">innodb存储格式</a> )。可以很直观的把mvcc实现的底层逻辑给展示出来。</p>
 <blockquote>
 <p>以下两篇文章，可以协助你更好的理解本章节的内容</p>
 </blockquote>
@@ -133,7 +133,7 @@ insert into dboopuser(userid,age,username,userimg) values(9535,29,&#39;zhangsan0
 <pre tabindex="0"><code>ll /data/mysql3406/data/dboop_test
 total 80
 -rw-r----- 1 mysql mysql 114688 Jul 28 20:19 dboopuser.ibd
-</code></pre><p>注意这里的文件大小：<!-- raw HTML omitted -->114688<!-- raw HTML omitted -->  用它除以16384（16k) 刚好等于 <!-- raw HTML omitted -->7<!-- raw HTML omitted --></p>
+</code></pre><p>注意这里的文件大小：<strong>114688</strong>  用它除以16384（16k) 刚好等于 <strong>7</strong></p>
 <p>因为MySQL是用页来组织文件的，所以这里用了7页，每页16k。</p>
 <h4 id="图解用可视化工具查看这个文件">图解：用可视化工具查看这个文件</h4>
 <p><img src="/img/2022/innodb_mvcc01.png" alt="innodb_mvcc01"></p>
@@ -444,36 +444,8 @@ mysql&gt; select * from dboopuser;
 </div>
 
     <footer>
-      
-<script>
-(function() {
-  function center_el(tagName) {
-    var tags = document.getElementsByTagName(tagName), i, tag;
-    for (i = 0; i < tags.length; i++) {
-      tag = tags[i];
-      var parent = tag.parentElement;
-      
-      if (parent.childNodes.length === 1) {
-        
-        if (parent.nodeName === 'A') {
-          parent = parent.parentElement;
-          if (parent.childNodes.length != 1) continue;
-        }
-        if (parent.nodeName === 'P') parent.style.textAlign = 'center';
-      }
-    }
-  }
-  var tagNames = ['img', 'embed', 'object'];
-  for (var i = 0; i < tagNames.length; i++) {
-    center_el(tagNames[i]);
-  }
-})();
-</script>
-
-      
       <hr/>
       Power by dboop.com Copyright 2019-2024
-      
     </footer>
   </body>
 </html>

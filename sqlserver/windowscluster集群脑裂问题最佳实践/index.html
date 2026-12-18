@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>windowsCluster集群脑裂问题最佳实践| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261220" />
+    <title>windowsCluster集群脑裂问题最佳实践| dboop.com</title><link rel="stylesheet" href="/css/style.css?id=20261221" />
   
     
     
@@ -105,8 +105,7 @@ Line 19124: 00000c0c.000021c8::2015/11/06-16:06:05.162 WARN  [PULLER dboopawo91]
 Line 19125: 00000c0c.000021c8::2015/11/06-16:06:05.162 ERR   [NODE] Node 7: Connection to Node 5 is broken. Reason GracefulClose(1226)&#39; because of &#39;channel to remote endpoint fe80::d1be:1295:374e:f3b1%19:~33451~ is closed&#39;
 </code></pre><h1 id="定位问题">定位问题</h1>
 <p>1135错误显示网络设备故障，请首先联系网络方检查下相关网络硬件的状态，包括网卡，网线，交换机；</p>
-<p>最终定位于：<!-- raw HTML omitted -->TCP/IP的新特性，比如SNP feature（将cpu的东西offload 到网卡上，减轻cpu 负载，如果兼容性有问题，会产生比较奇怪的问题）
-<!-- raw HTML omitted --></p>
+<p>最终定位于：<strong>TCP/IP的新特性，比如SNP feature（将cpu的东西offload 到网卡上，减轻cpu 负载，如果兼容性有问题，会产生比较奇怪的问题）</strong></p>
 <h1 id="解决问题-windowscluster集群网络配置最佳实践">解决问题 (windowsCluster集群网络配置最佳实践)</h1>
 <ol>
 <li>按照我们的最佳实践，在节点主机上关闭TCP offloading功能，此操作不需要重启，</li>
@@ -181,36 +180,8 @@ netsh int ip set global taskoffload=disabled
 </div>
 
     <footer>
-      
-<script>
-(function() {
-  function center_el(tagName) {
-    var tags = document.getElementsByTagName(tagName), i, tag;
-    for (i = 0; i < tags.length; i++) {
-      tag = tags[i];
-      var parent = tag.parentElement;
-      
-      if (parent.childNodes.length === 1) {
-        
-        if (parent.nodeName === 'A') {
-          parent = parent.parentElement;
-          if (parent.childNodes.length != 1) continue;
-        }
-        if (parent.nodeName === 'P') parent.style.textAlign = 'center';
-      }
-    }
-  }
-  var tagNames = ['img', 'embed', 'object'];
-  for (var i = 0; i < tagNames.length; i++) {
-    center_el(tagNames[i]);
-  }
-})();
-</script>
-
-      
       <hr/>
       Power by dboop.com Copyright 2019-2024
-      
     </footer>
   </body>
 </html>
